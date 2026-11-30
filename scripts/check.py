@@ -234,7 +234,7 @@ def main():
     # figure wrong with nothing to show it.
     suites = sorted(f.split('/')[0] for f in walk({'.mjs'}) if f.endswith('/tests/core.mjs'))
     built = read('how-its-built.html')
-    shown = re.search(r'<b id="nTested">(\d+)</b>', built)
+    shown = re.search(r'<span id="nTested">(\d+)</span>', built)
     check("How it's built states the number of tested tools", shown is not None
           and int(shown.group(1)) == len(suites),
           'the page says %s, there are %d suites (%s)'

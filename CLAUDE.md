@@ -256,7 +256,9 @@ sentence. `scripts/check.py` fails if the number of tested tools it states
 differs from the `*/tests/core.mjs` files on disk, or if a suite is not
 linked. When a tool gains a test suite, add it to the page. Its other figures
 (107 faults injected, 573 accessibility failures) are dated history taken
-from this file; change them only from a record here.
+from this file; change them only from a record here. The owner asked for it
+to read plainly: no slogan title, no stat tiles, no sentence that ends on a
+moral. Keep it that way when adding to it.
 
 ## The landing page is a notebook index, and what it says is checked
 

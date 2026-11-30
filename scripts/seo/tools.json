@@ -189,7 +189,7 @@
     {
       "file": "how-its-built.html",
       "name": "How it's built · Experiments",
-      "tagline": "How these tools are specified, tested against outside references and kept secure and accessible, with a link to every test."
+      "tagline": "What each tool is checked against, with a link to every test."
     }
   ]
 }
