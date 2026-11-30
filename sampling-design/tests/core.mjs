@@ -133,5 +133,23 @@ ok('fewer clusters than strata is refused', !!SD.draw(demo, 3, 20, 1).error);
   ok('a cluster smaller than the take is interviewed in full', !!a && a.take === 8 && a.p2 === 1);
 }
 
+// ---- the Census 2011 frame
+// The page carries data/census2011-rural-districts.csv in its core block.
+// tools/build_frame.py wrote it, after checking the source's district totals
+// against the published national 24,95,01,663 households.
+{ const file = fs.readFileSync(path.join(here, '..', 'data', 'census2011-rural-districts.csv'), 'utf8');
+  ok('the page carries the frame file unchanged', SD.FRAME_2011 === file);
+  const rows = file.trim().split('\n').slice(1).map(l => l.split(',')), by = st => rows.filter(r => r[0] === st);
+  ok('92 districts: 38 in Bihar, 24 in Jharkhand, 30 in Odisha', rows.length === 92 && by('Bihar').length === 38 && by('Jharkhand').length === 24 && by('Odisha').length === 30);
+  const tot = st => by(st).reduce((a, r) => a + +r[2], 0);
+  ok('state totals of rural households', tot('Bihar') === 16862940 && tot('Jharkhand') === 4729369 && tot('Odisha') === 8089987);
+  ok('the strata example uses the same totals', /Bihar, 16862940, 0\.48\nJharkhand, 4729369, 0\.48\nOdisha, 8089987, 0\.44/.test(html));
+  [[0.356, 0.48], [0.35, 0.48], [0.268, 0.44]].forEach(([p, s]) => ok(`sd for a rate of ${p} rounds to ${s}`, Math.sqrt(p * (1 - p)).toFixed(2) === s.toFixed(2)));
+  const units = rows.map((r, i) => ({ id: r[1], size: +r[2], stratum: r[0], order: i }));
+  const d = SD.draw(units, 12, 20, 20261110);
+  ok('twelve districts, at least one in each state', d.rows.length === 12 && d.strata.length === 3 && d.strata.every(x => x.k >= 1));
+  near('the weights add back to the three states\' rural households', d.estimate, 16862940 + 4729369 + 8089987, 1e-6);
+  ok('no district is selected twice', new Set(d.rows.map(x => x.id)).size === 12); }
+
 if (errors.length) { console.error(`FAIL: ${errors.length} of ${checks} checks`); errors.slice(0, 20).forEach(e => console.error('  - ' + e)); process.exit(1); }
 console.log(`OK: ${checks} checks of the sampling arithmetic.`);

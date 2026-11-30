@@ -258,7 +258,7 @@ reference, and that much of the code is written with Claude. Keep that
 sentence. `scripts/check.py` fails if the number of tested tools it states
 differs from the `*/tests/core.mjs` files on disk, or if a suite is not
 linked. When a tool gains a test suite, add it to the page. Its other figures
-(168 faults injected, 573 accessibility failures) are dated history taken
+(171 faults injected, 573 accessibility failures) are dated history taken
 from this file; change them only from a record here. The owner asked for it
 to read plainly: no slogan title, no stat tiles, no sentence that ends on a
 moral. Keep it that way when adding to it.
@@ -326,6 +326,15 @@ to the test in the same commit. Thirteen faults were injected into the core
 one at a time (the design effect, the finite population correction, the
 response rate, a one-sided quantile, the stratum cap, certainty selections,
 the second-stage probability, the seed) and the test fails on each.
+
+Since 30 November 2026 its first example frame is real: rural households in
+the 92 districts of Bihar, Jharkhand and Odisha, Census 2011, in
+`sampling-design/data/census2011-rural-districts.csv`, written by
+`tools/build_frame.py` from a GitHub scrape of the Primary Census Abstract
+(pigshell/india-census-2011 at 68d0624). The script pins the file and stops
+unless its district totals add to the published 24,95,01,663 households. The
+page carries the CSV in its core block and the test checks the two are the
+same. The invented 60-village frame stays as the second example.
 
 `fiscal-incidence` is built the same way, with `fiscal-incidence/tests/core.mjs`
 and eleven injected faults. One of them passed at first: with ten groups of

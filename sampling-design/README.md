@@ -38,8 +38,17 @@ N_h/n_h and the standard error of the overall mean under each,
 
 ## Drawing clusters
 
-Upload a CSV with one row per cluster, or use the invented example of 60
-villages in four districts. Choose the cluster column, the measure of size and
+Upload a CSV with one row per cluster, or use one of two examples. The first is
+real: rural households in each of the 92 districts of Bihar, Jharkhand and
+Odisha in the 2011 Census, with the state as the stratum
+(`data/census2011-rural-districts.csv`). `tools/build_frame.py` wrote it from
+`pca-full.csv` in github.com/pigshell/india-census-2011 at 68d0624, a scrape of
+the Primary Census Abstract; the script pins the file's SHA-256 and refuses to
+write unless its district totals add to the published national 24,95,01,663
+households, which they do exactly. The second is invented: 60 villages in four
+districts, one large enough to be taken with certainty. The strata example
+uses the same three states, with standard deviations from their NFHS-6
+stunting rates. Choose the cluster column, the measure of size and
 an optional stratum column. The draw is systematic sampling with probability
 proportional to size in file order (Cochran section 9A.9):
 
