@@ -258,7 +258,7 @@ reference, and that much of the code is written with Claude. Keep that
 sentence. `scripts/check.py` fails if the number of tested tools it states
 differs from the `*/tests/core.mjs` files on disk, or if a suite is not
 linked. When a tool gains a test suite, add it to the page. Its other figures
-(153 faults injected, 573 accessibility failures) are dated history taken
+(160 faults injected, 573 accessibility failures) are dated history taken
 from this file; change them only from a record here. The owner asked for it
 to read plainly: no slogan title, no stat tiles, no sentence that ends on a
 moral. Keep it that way when adding to it.
@@ -485,9 +485,19 @@ not to quote state regular wages. The 1.75% casual gap is largest for women in
 July to September 2019 and its cause was not found.
 
 `robustness-value` was chosen over Oster's delta because delta's reference
-implementation is Stata's `psacalc`, which could not be run. The default
-covariate example on that page uses t-statistics derived from the bounds the
-paper reports, and its README says so.
+implementation is Stata's `psacalc`, which could not be run. Since 30
+November 2026 the page opens on an Indian example: stunting on women's
+schooling and drinking water across 34 states, from NFHS-6 (2023-24), in
+`robustness-value/data/nfhs6-states.csv` (copied from how-india-lives at
+618c11c; `data/README.md` gives the sources). The test refits it and holds it
+to statsmodels and PySensemakr (`tests/nfhs6-reference.json`), and checks that
+the bias formula, given rural consumption's two partial R² values, reproduces
+the regression that includes consumption. That identity is exact for one
+omitted variable, which is why it is a test and not a tolerance. PySensemakr
+refuses alpha = 1 and needs plain floats and an array t; the point robustness
+value is checked against the closed form. Darfur is the second example. Its
+covariate t-statistics are derived from the bounds the paper reports, and the
+README says so.
 
 A new tool's card gets its dates only after the tool has a commit, because
 `scripts/card-dates.py` reads them from git: commit the tool, run the script,

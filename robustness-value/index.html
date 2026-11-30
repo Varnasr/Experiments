@@ -88,10 +88,12 @@
 <div>
   <div class="panel">
     <h2>From the regression table</h2>
-    <label for="est">Coefficient on the treatment</label><input type="number" id="est" value="0.09731582" step="any">
-    <label for="se">Its standard error</label><input type="number" id="se" value="0.02325654" step="any" min="0">
-    <label for="df">Residual degrees of freedom</label><input type="number" id="df" value="783" step="1" min="2">
-    <p class="mini">Observations minus the number of coefficients estimated, the intercept included. The example is the effect of direct exposure to violence on support for peace in Darfur, from Hazlett (2020).</p>
+    <p><button type="button" class="secondary" id="exIndia">India: schooling and stunting across states</button> <button type="button" class="secondary" id="exDarfur">Darfur: violence and support for peace</button></p>
+    <label for="est">Coefficient on the treatment</label><input type="number" id="est" step="any">
+    <label for="se">Its standard error</label><input type="number" id="se" step="any" min="0">
+    <label for="df">Residual degrees of freedom</label><input type="number" id="df" step="1" min="2">
+    <p class="mini">Observations minus the number of coefficients estimated, the intercept included.</p>
+    <p class="mini" id="exNote"></p>
     <div class="row">
       <div><label for="q">Share of the estimate to explain away</label><input type="number" id="q" value="1" step="0.05" min="0.01"></div>
       <div><label for="alpha">Significance level</label><input type="number" id="alpha" value="0.05" step="0.01" min="0.001" max="0.5"></div>
@@ -99,14 +101,15 @@
   </div>
   <div class="panel">
     <h2>A covariate to compare against (optional)</h2>
-    <label for="tD">Its t-statistic in the regression of the treatment on the controls</label><input type="number" id="tD" value="2.680" step="any">
-    <label for="dfD">Residual degrees of freedom of that regression</label><input type="number" id="dfD" value="784" step="1" min="2">
-    <label for="tY">Its t-statistic in the main regression</label><input type="number" id="tY" value="-9.789" step="any">
+    <label for="tD">Its t-statistic in the regression of the treatment on the controls</label><input type="number" id="tD" step="any">
+    <label for="dfD">Residual degrees of freedom of that regression</label><input type="number" id="dfD" step="1" min="2">
+    <label for="tY">Its t-statistic in the main regression</label><input type="number" id="tY" step="any">
     <div class="row">
       <div><label for="kd">Times as strong, with the treatment</label><input type="number" id="kd" value="1" step="0.5" min="0"></div>
       <div><label for="ky">Times as strong, with the outcome</label><input type="number" id="ky" value="1" step="0.5" min="0"></div>
     </div>
-    <p class="mini">The example values give the bounds the paper reports for a confounder as strong as being female: 0.9% with the treatment and 12.5% with the outcome. Leave the t-statistics empty to skip this part.</p>
+    <p class="mini" id="covNote"></p>
+    <p class="mini">Leave the t-statistics empty to skip this part.</p>
   </div>
 </div>
 <div>
@@ -120,7 +123,7 @@
     <p class="note">The second robustness value asks for less: only that the confidence interval come to include the target. It replaces f<sub>q</sub> with f<sub>q</sub> minus the critical t-value at df − 1, divided by √(df − 1). When the estimate is very precise, with f<sub>q</sub> above the reciprocal of that critical ratio, the bound that constrains only the confounder's association with the treatment is tighter, and the value is (f<sub>q</sub>² − f*²) ÷ (1 + f<sub>q</sub>²).</p>
     <p class="note">For a confounder with strengths R²<sub>D</sub> and R²<sub>Y</sub>, the bias is at most se × √df × √(R²<sub>Y</sub> R²<sub>D</sub> ÷ (1 − R²<sub>D</sub>)), and the standard error becomes se × √((1 − R²<sub>Y</sub>) ÷ (1 − R²<sub>D</sub>)) × √(df ÷ (df − 1)). The comparison with a covariate turns "k times as strong as this covariate" into those two strengths with the bounds in section 4.4 of the paper.</p>
     <p class="note">The robustness value is a description of the estimate. It does not say whether such a confounder exists. That is an argument about the setting, and the covariate comparison is only as persuasive as the claim that the left-out variable is no stronger than the one named. The method covers one linear regression coefficient with conventional standard errors. With clustered or robust standard errors the page's answers use the t-statistic you enter and the degrees of freedom you enter, and no adjustment has been derived here for the number of clusters. It does not cover instrumental variables, logit or probit, or several confounders that each fall below the threshold and together exceed it, although the bounds do hold for a set of confounders taken as one.</p>
-    <p class="note">Sources: Carlos Cinelli and Chad Hazlett, "Making sense of sensitivity: extending omitted variable bias", <cite>Journal of the Royal Statistical Society: Series B</cite> 82(1), 2020, pages 39 to 67. Chad Hazlett, "Angry or weary? How violence impacts attitudes toward peace among Darfurian refugees", <cite>Journal of Conflict Resolution</cite> 64(5), 2020.</p>
+    <p class="note">Sources: Carlos Cinelli and Chad Hazlett, "Making sense of sensitivity: extending omitted variable bias", <cite>Journal of the Royal Statistical Society: Series B</cite> 82(1), 2020, pages 39 to 67. Chad Hazlett, "Angry or weary? How violence impacts attitudes toward peace among Darfurian refugees", <cite>Journal of Conflict Resolution</cite> 64(5), 2020. International Institute for Population Sciences, National Family Health Survey (NFHS-6), 2023-24, state fact sheets. Ministry of Statistics and Programme Implementation, Household Consumption Expenditure Survey 2023-24. The state figures were compiled for How India Lives and are copied here with the regression that uses them.</p>
   </div>
 </div>
 </div>
@@ -209,7 +212,15 @@ const RV = (() => {
     const t = est / se;
     return { t, f: t / Math.sqrt(df), r2yd: partialR2(t, df), rv: rv(t, df, q, 1), rva: rv(t, df, q, alpha), p: tTwoSided(Math.abs(t), df) };
   }
-  return { lgamma, ibeta, tTwoSided, tCrit, partialR2, rv, adjust, bound, summary };
+  // The two examples. India: NFHS-6 (2023-24) state averages in
+  // data/nfhs6-states.csv, stunting on women's schooling and drinking water;
+  // the covariate is drinking water. Darfur: Hazlett (2020), as printed in
+  // Cinelli and Hazlett (2020); the covariate is being female.
+  const EXAMPLES = {
+    india: { est: -0.21265989, se: 0.06175851, df: 31, tD: 1.3551, dfD: 32, tY: -1.1710 },
+    darfur: { est: 0.09731582, se: 0.02325654, df: 783, tD: 2.680, dfD: 784, tY: -9.789 },
+  };
+  return { lgamma, ibeta, tTwoSided, tCrit, partialR2, rv, adjust, bound, summary, EXAMPLES };
 })();
 if (typeof module !== 'undefined') module.exports = RV;
 </script>
@@ -244,7 +255,22 @@ function render() {
   $('#grid').innerHTML = `<table><thead><tr><th scope="col">Treatment \\ outcome</th>${lv.map(y => `<th scope="col">${pc(y)}</th>`).join('')}</tr></thead><tbody>${lv.map(d => `<tr><th scope="row" style="text-align:left">${pc(d)}</th>${lv.map(y => `<td>${RV.adjust(est, se, df, d, y, alpha).t.toFixed(2)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
 for (const id of ['est', 'se', 'df', 'q', 'alpha', 'tD', 'dfD', 'tY', 'kd', 'ky']) $('#' + id).addEventListener('input', render);
-render();
+const NOTES = {
+  india: ['The example is a regression across 34 states and union territories, from NFHS-6 (2023-24): the share of children under five who are stunted, on the share of women with ten or more years of schooling and the share of people whose drinking water comes from an improved source. Each point of women\'s schooling goes with 0.21 points less stunting. These are state averages, so the estimate describes states. It says nothing about whether a mother\'s own schooling lowers her own child\'s risk. The data are in <a href="https://github.com/Varnasr/Experiments/blob/main/robustness-value/data/nfhs6-states.csv">data/nfhs6-states.csv</a>.',
+    'The covariate is drinking water. Beyond the other control it explains 5.4% of the variation in schooling and 4.2% of the variation in stunting, so a confounder as strong as water leaves the estimate significant. Rural consumption per person (HCES 2023-24) was left out of the regression, and it is far stronger. Beyond water it explains 50.3% of the variation in schooling, more than nine times as much, and 13.8% of the variation in stunting. With it in the regression the estimate falls to \u22120.084, with a t-statistic of \u22121.02, and that is what the bias formula gives for a confounder of those two strengths. A comparison with a covariate rules out only confounders no stronger than that covariate.'],
+  darfur: ['The example is the effect of direct exposure to violence on support for peace among Darfurian refugees, from Hazlett (2020), as Cinelli and Hazlett (2020) use it.',
+    'The covariate is being female. The values give the bounds the paper reports for a confounder as strong as that: 0.9% with the treatment and 12.5% with the outcome.'],
+};
+function loadEx(which) {
+  const e = RV.EXAMPLES[which];
+  for (const k of ['est', 'se', 'df', 'tD', 'dfD', 'tY']) $('#' + k).value = e[k];
+  $('#q').value = 1; $('#alpha').value = 0.05; $('#kd').value = 1; $('#ky').value = 1;
+  $('#exNote').innerHTML = NOTES[which][0]; $('#covNote').textContent = NOTES[which][1];
+  render();
+}
+$('#exIndia').addEventListener('click', () => loadEx('india'));
+$('#exDarfur').addEventListener('click', () => loadEx('darfur'));
+loadEx('india');
 </script>
 <script src="../js/tool.js" defer></script>
 <script src="../js/dyslexia-font.js" data-accent="var(--purple2)" data-radius="99px" defer></script>

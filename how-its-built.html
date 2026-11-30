@@ -147,7 +147,7 @@
         </li>
         <li>
             <h3><a href="robustness-value/">Robustness Value</a></h3>
-            <p>Cinelli and Hazlett's sensitivity analysis for omitted variables, compared with the Darfur example in their 2020 paper and with t quantiles from scipy. I used this method in place of Oster's delta because the reference code for delta is the Stata command <code>psacalc</code>, and I had no Stata to compare against.</p>
+            <p>Cinelli and Hazlett's sensitivity analysis for omitted variables, compared with the Darfur example in their 2020 paper, with t quantiles from scipy, and with PySensemakr on the page's own example. That example is a regression across 34 Indian states from NFHS-6: stunting on women's schooling. A confounder as strong as drinking water leaves the estimate standing, and rural consumption, which the regression leaves out, takes it to two fifths of its size and out of significance. With one omitted variable the bias formula is exact, and the test checks that it reproduces the longer regression to ten decimal places. I used this method in place of Oster's delta because the reference code for delta is the Stata command <code>psacalc</code>, and I had no Stata to compare against.</p>
             <p class="ref">Test: <a href="https://github.com/Varnasr/Experiments/blob/main/robustness-value/tests/core.mjs">robustness-value/tests/core.mjs</a></p>
         </li>
         <li>
@@ -156,7 +156,7 @@
             <p class="ref">Tests: <a href="https://github.com/Varnasr/Experiments/blob/main/care-valuation/tests/core.mjs">care-valuation/tests/core.mjs</a>, <a href="https://github.com/Varnasr/Experiments/blob/main/rupee-converter/tests/core.mjs">rupee-converter/tests/core.mjs</a></p>
         </li>
     </ul>
-    <p>To see whether a test can fail, I broke the code on purpose, one change at a time, and confirmed the test failed each time. The repository's notes record 153 such changes across these suites.</p>
+    <p>To see whether a test can fail, I broke the code on purpose, one change at a time, and confirmed the test failed each time. The repository's notes record 160 such changes across these suites.</p>
 </section>
 
 <section id="microdata">

@@ -1,0 +1,46 @@
+{
+ "_source": "statsmodels 0.15 OLS and PySensemakr on data/nfhs6-states.csv, computed 30 November 2026. Point robustness value from the closed form in Cinelli and Hazlett (2020), since PySensemakr refuses alpha = 1. consumption: the regression with log(mpce_rural) added, and the partial R2 of log(mpce_rural) with the treatment (given water) and with the outcome (given treatment and water).",
+ "est": -0.2126598943692768,
+ "se": 0.06175851360225016,
+ "df": 31,
+ "t": -3.443410178860402,
+ "intercept": 57.67114004581206,
+ "water": -0.21182395379261504,
+ "tY": -1.1710211497149605,
+ "tD": 1.3551187717144384,
+ "dfD": 32,
+ "r2yd": 0.27666549876874597,
+ "rv": 0.45610545287640314,
+ "rva": 0.21727625661142422,
+ "bounds": {
+  "1": {
+   "r2dz": 0.057385840170401506,
+   "r2yz": 0.04962120596345725,
+   "est": -0.19376055029162895,
+   "se": 0.06303742194202257,
+   "t": -3.073738492507457
+  },
+  "2": {
+   "r2dz": 0.11477168034080301,
+   "r2yz": 0.09993612317174802,
+   "est": -0.17351918871057054,
+   "se": 0.06330325926619042,
+   "t": -2.741078274989314
+  },
+  "3": {
+   "r2dz": 0.17215752051120453,
+   "r2yz": 0.15107334437888997,
+   "est": -0.15171171328445648,
+   "se": 0.06357381674469934,
+   "t": -2.3863867399011545
+  }
+ },
+ "consumption": {
+  "est": -0.08417448433560526,
+  "se": 0.0826428660689966,
+  "t": -1.0185329761594903,
+  "df": 30,
+  "r2dz": 0.5026558323809861,
+  "r2yz": 0.13814608102637588
+ }
+}
