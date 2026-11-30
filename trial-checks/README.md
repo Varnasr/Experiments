@@ -25,7 +25,9 @@ comes from, and 1.000 means the outcome is rejected at no level on the grid.
 Upload a CSV with one row per person assigned, an arm column with two values
 and an outcome column that is blank for people who were lost. Or use the
 simulated example (600 in each arm, a true effect of 0.20, treated people with
-low outcomes less likely to drop out).
+low outcomes less likely to drop out). Both examples are set in a made-up
+evaluation of a scholarship for girls in rural Indian schools, and the page
+says the numbers are invented; no study reported them.
 
 - **Lee (2009) bounds.** The arm with the higher response rate has a share
   p = (difference in response rates)/(higher rate) of extra respondents.

@@ -92,19 +92,19 @@
   <div class="panel">
     <h2>Outcomes</h2>
     <label for="pvals">One outcome per line: name, p-value</label>
-    <textarea id="pvals" spellcheck="false">School enrolment, 0.001
+    <textarea id="pvals" spellcheck="false">Enrolled in Class 9, 0.001
 Attendance, 0.008
-Test score, 0.012
-Hours of work, 0.031
-Household spending, 0.049
+Class 10 board result, 0.012
+Hours of housework, 0.031
+Household spending on school, 0.049
 Savings, 0.09
-Health visits, 0.21
-Migration, 0.44
-Marriage age, 0.62
-Dropout, 0.003</textarea>
+Visits to a health centre, 0.21
+Migration for work, 0.44
+Age at marriage, 0.62
+Dropped out, 0.003</textarea>
     <label for="level">Level</label><select id="level"><option value="0.10">10%</option><option value="0.05" selected>5%</option><option value="0.01">1%</option></select>
     <button type="button" id="multiGo">Adjust</button>
-    <p class="mini">The names and p-values above are invented. Enter every outcome that was tested, including the ones that did not reach significance, or the adjustment is too kind.</p>
+    <p class="mini">The outcomes and p-values above are invented, for a made-up evaluation of a scholarship for girls in rural Indian schools; no study reported them. Enter every outcome that was tested, including the ones that did not reach significance, or the adjustment is too kind.</p>
   </div>
 </div>
 <div>
@@ -124,7 +124,7 @@ Dropout, 0.003</textarea>
     <label for="dataFile">A CSV with one row per person assigned, including those lost</label>
     <input type="file" id="dataFile" accept=".csv,text/csv">
     <button type="button" class="secondary" id="demoData">Use the simulated example</button>
-    <p class="mini">The example is simulated: 600 people in each arm, a true effect of 0.20, and treated people with low outcomes less likely to drop out. The file is read in this page and is not uploaded.</p>
+    <p class="mini">The example is simulated, for the same made-up scholarship: a test score in standard deviations for 600 girls in each arm, a true effect of 0.20, and treated girls with low scores less likely to be missing at follow-up. The file is read in this page and is not uploaded.</p>
   </div>
   <div class="panel" id="bSetup" style="display:none">
     <h2>Columns</h2>
