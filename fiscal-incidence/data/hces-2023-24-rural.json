@@ -1,0 +1,230 @@
+{
+ "source": {
+  "mpce": "MoSPI, Household Consumption Expenditure Survey 2023-24, average MPCE (Rs) for rural areas by State/UT, without and with imputed values of items received free of cost through social welfare programmes. MoSPI API dataset HCES, indicator 1, imputation_type 1 and 2, retrieved 30 November 2026; identical to Statements 7 and 15 of the HCES 2023-24 Fact Sheet.",
+  "households": "Estimated number of rural households ('00), last table of the HCES 2023-24 Fact Sheet, https://www.mospi.gov.in/sites/default/files/publication_reports/HCES%20FactSheet%202023-24.pdf",
+  "published_all_india": {
+   "mpce_without": 4122,
+   "mpce_with": 4247,
+   "households_00": 1937838
+  },
+  "note": "MoSPI has not tabulated MPCE with imputation by fractile class (Final Report, para 3.1.4), so the free items can be placed only across states. Weights are households because the factsheet publishes no persons by state; the household-weighted national means are 4198 and 4328, against 4122 and 4247 weighted by persons."
+ },
+ "states": [
+  {
+   "state": "Andhra Pradesh",
+   "mpce_without": 5327,
+   "mpce_with": 5539,
+   "households_00": 94687
+  },
+  {
+   "state": "Arunachal Pradesh",
+   "mpce_without": 5995,
+   "mpce_with": 6107,
+   "households_00": 2177
+  },
+  {
+   "state": "Assam",
+   "mpce_without": 3793,
+   "mpce_with": 3961,
+   "households_00": 62481
+  },
+  {
+   "state": "Bihar",
+   "mpce_without": 3670,
+   "mpce_with": 3788,
+   "households_00": 201511
+  },
+  {
+   "state": "Chhattisgarh",
+   "mpce_without": 2739,
+   "mpce_with": 2927,
+   "households_00": 45912
+  },
+  {
+   "state": "Delhi",
+   "mpce_without": 7400,
+   "mpce_with": 7415,
+   "households_00": 896
+  },
+  {
+   "state": "Goa",
+   "mpce_without": 8048,
+   "mpce_with": 8178,
+   "households_00": 1345
+  },
+  {
+   "state": "Gujarat",
+   "mpce_without": 4116,
+   "mpce_with": 4190,
+   "households_00": 70711
+  },
+  {
+   "state": "Haryana",
+   "mpce_without": 5377,
+   "mpce_with": 5449,
+   "households_00": 36277
+  },
+  {
+   "state": "Himachal Pradesh",
+   "mpce_without": 5825,
+   "mpce_with": 5833,
+   "households_00": 15570
+  },
+  {
+   "state": "Jharkhand",
+   "mpce_without": 2946,
+   "mpce_with": 3056,
+   "households_00": 57098
+  },
+  {
+   "state": "Karnataka",
+   "mpce_without": 4903,
+   "mpce_with": 5068,
+   "households_00": 93006
+  },
+  {
+   "state": "Kerala",
+   "mpce_without": 6611,
+   "mpce_with": 6673,
+   "households_00": 48864
+  },
+  {
+   "state": "Madhya Pradesh",
+   "mpce_without": 3441,
+   "mpce_with": 3522,
+   "households_00": 112662
+  },
+  {
+   "state": "Maharashtra",
+   "mpce_without": 4145,
+   "mpce_with": 4249,
+   "households_00": 147687
+  },
+  {
+   "state": "Manipur",
+   "mpce_without": 4531,
+   "mpce_with": 4592,
+   "households_00": 4994
+  },
+  {
+   "state": "Meghalaya",
+   "mpce_without": 3852,
+   "mpce_with": 3900,
+   "households_00": 5633
+  },
+  {
+   "state": "Mizoram",
+   "mpce_without": 5963,
+   "mpce_with": 5963,
+   "households_00": 1128
+  },
+  {
+   "state": "Nagaland",
+   "mpce_without": 5155,
+   "mpce_with": 5282,
+   "households_00": 2769
+  },
+  {
+   "state": "Odisha",
+   "mpce_without": 3357,
+   "mpce_with": 3509,
+   "households_00": 93841
+  },
+  {
+   "state": "Punjab",
+   "mpce_without": 5817,
+   "mpce_with": 5874,
+   "households_00": 38041
+  },
+  {
+   "state": "Rajasthan",
+   "mpce_without": 4510,
+   "mpce_with": 4626,
+   "households_00": 109262
+  },
+  {
+   "state": "Sikkim",
+   "mpce_without": 9377,
+   "mpce_with": 9474,
+   "households_00": 1207
+  },
+  {
+   "state": "Tamil Nadu",
+   "mpce_without": 5701,
+   "mpce_with": 5872,
+   "households_00": 111770
+  },
+  {
+   "state": "Telangana",
+   "mpce_without": 5435,
+   "mpce_with": 5675,
+   "households_00": 56897
+  },
+  {
+   "state": "Tripura",
+   "mpce_without": 6259,
+   "mpce_with": 6368,
+   "households_00": 8049
+  },
+  {
+   "state": "Uttar Pradesh",
+   "mpce_without": 3481,
+   "mpce_with": 3578,
+   "households_00": 303965
+  },
+  {
+   "state": "Uttarakhand",
+   "mpce_without": 5003,
+   "mpce_with": 5123,
+   "households_00": 18564
+  },
+  {
+   "state": "West Bengal",
+   "mpce_without": 3620,
+   "mpce_with": 3815,
+   "households_00": 169763
+  },
+  {
+   "state": "Andaman & Nicobar Islands",
+   "mpce_without": 7771,
+   "mpce_with": 7805,
+   "households_00": 764
+  },
+  {
+   "state": "Chandigarh",
+   "mpce_without": 8857,
+   "mpce_with": 8857,
+   "households_00": 113
+  },
+  {
+   "state": "Dadra & Nagar Haveli and Daman & Diu",
+   "mpce_without": 4311,
+   "mpce_with": 4450,
+   "households_00": 544
+  },
+  {
+   "state": "Jammu & Kashmir",
+   "mpce_without": 4774,
+   "mpce_with": 4896,
+   "households_00": 17993
+  },
+  {
+   "state": "Ladakh",
+   "mpce_without": 5010,
+   "mpce_with": 5063,
+   "households_00": 435
+  },
+  {
+   "state": "Lakshadweep",
+   "mpce_without": 6350,
+   "mpce_with": 6489,
+   "households_00": 30
+  },
+  {
+   "state": "Puducherry",
+   "mpce_without": 7598,
+   "mpce_with": 7609,
+   "households_00": 1062
+  }
+ ]
+}

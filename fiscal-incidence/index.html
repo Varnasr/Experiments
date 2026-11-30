@@ -87,8 +87,8 @@
     <label for="unit">The income, tax and transfer figures are</label>
     <select id="unit"><option value="mean">per person in the group</option><option value="total">totals for the group</option></select>
     <p class="mini">Population can be a count or a share. Groups are ranked by income per person before anything is computed, so the order of the lines does not matter.</p>
-    <button type="button" id="go">Compute</button> <button type="button" class="secondary" id="example">Load the example</button>
-    <p class="mini">The example is invented: ten deciles, two taxes and two transfers with round numbers. It belongs to no country.</p>
+    <button type="button" id="go">Compute</button> <button type="button" class="secondary" id="exHCES">India: free items across states</button> <button type="button" class="secondary" id="example">An invented example</button>
+    <p class="mini" id="exNote"></p>
   </div>
 </div>
 <div>
@@ -173,6 +173,48 @@ const FI = (() => {
     'Decile 4, 10, 4000, 0, 320, 200, 180', 'Decile 5, 10, 4800, 20, 370, 150, 150', 'Decile 6, 10, 5800, 60, 430, 100, 110',
     'Decile 7, 10, 7100, 150, 500, 60, 70', 'Decile 8, 10, 9000, 400, 600, 30, 40', 'Decile 9, 10, 12500, 1100, 760, 10, 20',
     'Decile 10, 10, 26000, 4800, 1250, 0, 10'].join('\n');
+  // HCES 2023-24, rural, by State/UT: MPCE without imputation as the income, the
+  // imputed value of free items from welfare schemes as the transfer, weighted by
+  // estimated rural households. Source and the reason for household weights in
+  // fiscal-incidence/data/hces-2023-24-rural.json, which the test compares with this.
+  const exampleHCES = [
+    'group, rural households (hundreds), income, transfer: Free food and goods from welfare schemes',
+    'Andhra Pradesh, 94687, 5327, 212',
+    'Arunachal Pradesh, 2177, 5995, 112',
+    'Assam, 62481, 3793, 168',
+    'Bihar, 201511, 3670, 118',
+    'Chhattisgarh, 45912, 2739, 188',
+    'Delhi, 896, 7400, 15',
+    'Goa, 1345, 8048, 130',
+    'Gujarat, 70711, 4116, 74',
+    'Haryana, 36277, 5377, 72',
+    'Himachal Pradesh, 15570, 5825, 8',
+    'Jharkhand, 57098, 2946, 110',
+    'Karnataka, 93006, 4903, 165',
+    'Kerala, 48864, 6611, 62',
+    'Madhya Pradesh, 112662, 3441, 81',
+    'Maharashtra, 147687, 4145, 104',
+    'Manipur, 4994, 4531, 61',
+    'Meghalaya, 5633, 3852, 48',
+    'Mizoram, 1128, 5963, 0',
+    'Nagaland, 2769, 5155, 127',
+    'Odisha, 93841, 3357, 152',
+    'Punjab, 38041, 5817, 57',
+    'Rajasthan, 109262, 4510, 116',
+    'Sikkim, 1207, 9377, 97',
+    'Tamil Nadu, 111770, 5701, 171',
+    'Telangana, 56897, 5435, 240',
+    'Tripura, 8049, 6259, 109',
+    'Uttar Pradesh, 303965, 3481, 97',
+    'Uttarakhand, 18564, 5003, 120',
+    'West Bengal, 169763, 3620, 195',
+    'Andaman & Nicobar Islands, 764, 7771, 34',
+    'Chandigarh, 113, 8857, 0',
+    'Dadra & Nagar Haveli and Daman & Diu, 544, 4311, 139',
+    'Jammu & Kashmir, 17993, 4774, 122',
+    'Ladakh, 435, 5010, 53',
+    'Lakshadweep, 30, 6350, 139',
+    'Puducherry, 1062, 7598, 11'].join('\n');
   // Read the table. Returns {groups, instruments} or {error}.
   function parse(text, unit) {
     const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
@@ -199,7 +241,7 @@ const FI = (() => {
     }
     return { groups, instruments };
   }
-  return { rank, curve, coef, mean, analyse, parse, example };
+  return { rank, curve, coef, mean, analyse, parse, example, exampleHCES };
 })();
 if (typeof module !== 'undefined') module.exports = FI;
 </script>
@@ -269,9 +311,13 @@ function compute() {
   $('#chartOut').innerHTML = chart(r, names);
 }
 $('#go').addEventListener('click', compute);
-$('#example').addEventListener('click', () => { $('#tbl').value = FI.example; $('#unit').value = 'mean'; compute(); });
+const NOTE_HCES = 'Rural India in 2023-24, one line per State and Union Territory, from MoSPI\'s Household Consumption Expenditure Survey. Income is monthly consumption per person without the free items; the transfer is the value MoSPI imputes to free food and goods received through welfare schemes (PDS grain, pulses, edible oil, and items such as school uniforms, bicycles and laptops). Free health and education services are not valued by the survey. Each state is weighted by its estimated rural households, the only weight MoSPI publishes with these figures. This measures inequality between state averages, not between households: MoSPI has not tabulated the free items by consumption class.';
+const NOTE_INVENTED = 'Invented: ten deciles, two taxes and two transfers with round numbers. It belongs to no country.';
+function loadEx(which) { $('#tbl').value = which === 'hces' ? FI.exampleHCES : FI.example; $('#unit').value = 'mean'; $('#exNote').textContent = which === 'hces' ? NOTE_HCES : NOTE_INVENTED; compute(); }
+$('#exHCES').addEventListener('click', () => loadEx('hces'));
+$('#example').addEventListener('click', () => loadEx('invented'));
 $('#unit').addEventListener('change', compute);
-$('#tbl').value = FI.example; compute();
+loadEx('hces');
 </script>
 <script src="../js/tool.js" defer></script>
 <script src="../js/dyslexia-font.js" data-accent="var(--purple2)" data-radius="99px" defer></script>

@@ -334,6 +334,17 @@ so the test now carries groups of unequal size entered both ways. Its sign
 conventions are the Commitment to Equity handbook's: a positive Kakwani index
 means progressive for a tax and for a transfer.
 
+Since 30 November 2026 `fiscal-incidence` opens on MoSPI's HCES 2023-24,
+rural, by State/UT: MPCE without imputation as income and the imputed free
+items (with minus without) as a transfer, weighted by the factsheet's
+estimated rural households. The source is `fiscal-incidence/data/hces-2023-24-rural.json`
+and the test checks every line of the example against it. Two limits are
+MoSPI's, not ours: the with-imputation series is not tabulated by fractile
+class (Final Report, para 3.1.4), so this is between-state incidence only;
+and the factsheet gives households, not persons, by state, which puts the
+weighted national means about 2% above MoSPI's person-weighted ones. Both
+are said on the page. The invented ten-decile example stays as the second.
+
 `trial-checks` follows the pattern too (`trial-checks/tests/core.mjs`, twelve
 injected faults; Holm and Benjamini-Hochberg are compared with statsmodels).
 Its first browser run passed every assertion with no stylesheet at all: the
