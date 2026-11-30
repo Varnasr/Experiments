@@ -521,6 +521,17 @@ value is checked against the closed form. Darfur is the second example. Its
 covariate t-statistics are derived from the bounds the paper reports, and the
 README says so.
 
+On 30 November 2026 the examples in the other simulated tools were given an
+Indian setting, each labelled on the page as invented: Trial Checks (a made-up
+scholarship for girls in rural schools), RCT Planner (three real Bihar
+district names, invented households), Survey Audit (south Bihar place names
+and GPS area, invented answers), Cost-Benefit (a made-up rural livelihoods
+programme in Rs lakh) and Causal Workbench (simulated units are made-up
+districts). No published figure was attached to any of them, because none
+would have been true of the invented numbers. The Cost-Benefit label had never
+shown: `compute()` set the status to "Done." after the example set its
+warning, so the example now sets the warning after computing.
+
 A new tool's card gets its dates only after the tool has a commit, because
 `scripts/card-dates.py` reads them from git: commit the tool, run the script,
 commit `index.html`.
