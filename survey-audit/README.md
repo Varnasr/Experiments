@@ -29,7 +29,9 @@ percentile spans at least 50×, since the law does not apply to bounded numbers.
 
 ## Demo data
 
-The demo dataset is simulated with a fixed seed (640 interviews, 8 enumerators)
+The demo dataset is a simulated household survey in south Bihar, with a fixed
+seed (640 interviews, 8 enumerators; the place names and GPS area are real,
+every answer is invented)
 and six planted problems: one enumerator who works fast, straightlines and
 invents amounts with uniform first digits; one who heaps ages on 0 and 5; one who
 leaves income and expenditure blank; one who copies interviews under a new ID
