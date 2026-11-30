@@ -28,7 +28,8 @@ page; no statistics library.
 ## Randomise a baseline
 
 Upload a baseline CSV (or use the simulated demo of 720 households in 36
-villages) and get:
+villages in three Bihar districts, Gaya, Nawada and Aurangabad; the names are
+real and every value is invented) and get:
 
 - assignment at the row level or at a cluster level, stratified on any number of
   columns (numeric stratifiers are cut into quantile bins), to two or more arms
