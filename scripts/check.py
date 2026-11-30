@@ -229,6 +229,21 @@ def main():
               stated.group(1) == WORDS.get(len(tools), ''),
               'CLAUDE.md says %s, there are %d' % (stated.group(1), len(tools)))
 
+    # How it's built states how many tools carry a test suite. A suite added
+    # without the page being changed, or a page edited by hand, would leave the
+    # figure wrong with nothing to show it.
+    suites = sorted(f.split('/')[0] for f in walk({'.mjs'}) if f.endswith('/tests/core.mjs'))
+    built = read('how-its-built.html')
+    shown = re.search(r'<b id="nTested">(\d+)</b>', built)
+    check("How it's built states the number of tested tools", shown is not None
+          and int(shown.group(1)) == len(suites),
+          'the page says %s, there are %d suites (%s)'
+          % (shown.group(1) if shown else 'nothing', len(suites), ', '.join(suites)))
+    unlinked_suites = [t for t in suites
+                       if 'href="https://github.com/Varnasr/Experiments/blob/main/%s/tests/core.mjs"' % t not in built]
+    check("How it's built links every test suite", not unlinked_suites,
+          '%s has a suite the page does not link' % unlinked_suites)
+
     # ------------------------------------------- subresource integrity
     # Four scripts here are fetched from a CDN and run with the page's own
     # privileges, and the page carries 'unsafe-inline', so nothing else is in

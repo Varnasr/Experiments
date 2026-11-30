@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How it's built · Experiments · Varna Sri Raman</title>
+    <meta name="description" content="How the tools on idealogworks.foo are specified, tested against outside references, built on survey microdata and kept secure and accessible, with links to every test.">
+<!-- seo:start -->
+<link rel="canonical" href="https://idealogworks.foo/how-its-built.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Experiments">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="How it&#x27;s built · Experiments">
+<meta property="og:description" content="How these tools are specified, tested against outside references and kept secure and accessible, with a link to every test.">
+<meta property="og:url" content="https://idealogworks.foo/how-its-built.html">
+<meta property="og:image" content="https://idealogworks.foo/og/home.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How it&#x27;s built · Experiments: How these tools are specified, tested against outside references and kept secure and accessible, with a link to every test.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How it&#x27;s built · Experiments">
+<meta name="twitter:description" content="How these tools are specified, tested against outside references and kept secure and accessible, with a link to every test.">
+<meta name="twitter:image" content="https://idealogworks.foo/og/home.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"How it's built · Experiments","url":"https://idealogworks.foo/how-its-built.html","description":"How the tools on idealogworks.foo are specified, tested against outside references, built on survey microdata and kept secure and accessible, with links to every test.","image":"https://idealogworks.foo/og/home.jpg","author":{"@type":"Person","name":"Varna Sri Raman"},"isPartOf":{"@type":"WebSite","name":"Experiments","url":"https://idealogworks.foo/"}}</script>
+<style>.xshare{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem .6rem;box-sizing:border-box;width:calc(100% - 2rem);max-width:960px;margin:2.5rem auto 1.5rem;padding:.85rem 1rem;background:#f5f1fa;border:1px solid #e6e3ec;border-radius:12px;font:600 15px/1.4 "Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#382280;text-align:center}.xshare .xshare-t{margin-right:.25rem;color:#382280}.xshare .xshare-l{display:inline-flex;align-items:center;min-height:36px;margin:0;padding:.3rem .95rem;border:1px solid #572e91;border-radius:99px;background:#fff;color:#382280;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;box-shadow:none}.xshare .xshare-l:hover{background:#ece4f5}.xshare .xshare-l:focus-visible{outline:3px solid #ff9911;outline-offset:2px}.xshare [hidden]{display:none!important}@media print{.xshare{display:none}}.xcontact{box-sizing:border-box;width:calc(100% - 2rem);max-width:960px;margin:0 auto 1.5rem;padding:.85rem 1rem;background:#f5f1fa;border:1px solid #e6e3ec;border-radius:12px;font:400 15px/1.5 "Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#382280;text-align:center}.xcontact a{color:#382280;font-weight:600;text-decoration:underline;text-underline-offset:2px}.xcontact a:focus-visible{outline:3px solid #ff9911;outline-offset:2px}@media print{.xcontact{display:none}}</style>
+<!-- seo:end -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23572e91'/><path d='M11 6h10M13 6v9l-6 10a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3l-6-10V6' stroke='%23ff9911' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+    <style>
+        :root {
+            --purple:#572e91; --purple2:#7f3289; --deep:#382280; --lilac:#f5f1fa;
+            --orange:#ff9911; --ink:#222; --dim:#4b5563; --border:#e6e3ec;
+            --head:"Comfortaa","Segoe UI",sans-serif; --body:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { overflow-x:clip; }
+        body { font-family:var(--body); background:#fff; color:var(--ink); line-height:1.6; font-size:17px; overflow-x:clip; }
+        a { color:var(--purple2); text-underline-offset:2px; }
+        a:focus-visible, button:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
+        .wrap { max-width:880px; margin:0 auto; padding:0 1.5rem; }
+        .top { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.95); border-bottom:1px solid var(--border); }
+        .top .wrap { display:flex; align-items:center; justify-content:space-between; gap:1rem; height:60px; max-width:1080px; }
+        .brand { font-family:var(--head); font-weight:700; color:var(--purple); text-decoration:none; font-size:1.05rem; display:flex; align-items:center; gap:.5rem; }
+        .brand svg { width:26px; height:26px; }
+        .top nav { display:flex; align-items:center; gap:1.1rem; font-size:.92rem; font-weight:600; }
+        .top nav a { color:var(--dim); text-decoration:none; }
+        .top nav .cta { background:var(--orange); color:var(--ink); padding:.4rem .95rem; border-radius:99px; }
+        @media (max-width:560px) { .top nav a.hide-sm { display:none; } }
+
+        header.intro { background:linear-gradient(135deg,var(--deep),var(--purple)); color:#fff; padding:3.2rem 0 2.8rem; }
+        header.intro .sub { font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; font-weight:700; color:#ffd9a8; }
+        header.intro h1 { font-family:var(--head); font-weight:700; font-size:2.1rem; line-height:1.2; margin:.3rem 0 1rem; }
+        header.intro p { color:#f5f1fa; max-width:64ch; margin-bottom:.8rem; }
+        header.intro a { color:#fff; }
+        .figs { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:1.6rem; }
+        .figs div { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); border-radius:12px; padding:.8rem 1rem; color:#f5f1fa; font-size:.92rem; line-height:1.35; }
+        .figs b { display:block; font-family:var(--head); font-size:1.7rem; color:#fff; margin-bottom:.2rem; }
+        @media (max-width:640px) { .figs { grid-template-columns:1fr; } header.intro h1 { font-size:1.7rem; } }
+
+        main section { padding:2.6rem 0 .6rem; }
+        main section + section { border-top:1px solid var(--border); }
+        h2 { font-family:var(--head); font-weight:700; font-size:1.45rem; color:var(--deep); line-height:1.3; margin-bottom:.7rem; }
+        main p { margin-bottom:.9rem; max-width:68ch; }
+        main ul { margin:0 0 1rem 1.2rem; max-width:68ch; }
+        main li { margin-bottom:.5rem; }
+        code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.88em; background:var(--lilac); padding:.05em .3em; border-radius:4px; overflow-wrap:anywhere; }
+
+        .checks { list-style:none; margin:1.2rem 0 1rem; padding:0; max-width:none; }
+        .checks li { border:1px solid var(--border); border-left:4px solid var(--purple); border-radius:10px; padding:.9rem 1.1rem; margin-bottom:.8rem; }
+        .checks h3 { font-family:var(--head); font-weight:700; font-size:1.02rem; color:var(--deep); margin-bottom:.25rem; }
+        .checks p { margin:0 0 .3rem; font-size:.97rem; }
+        .checks .ref { color:var(--dim); font-size:.92rem; margin:0; }
+
+        .note { background:var(--lilac); border-radius:12px; padding:1rem 1.2rem; margin:1rem 0 1.4rem; max-width:68ch; }
+        .note p:last-child { margin-bottom:0; }
+
+        footer { background:var(--deep); color:#ece4f5; padding:2rem 0; font-size:.9rem; margin-top:2.5rem; }
+        footer .wrap { display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; align-items:center; max-width:1080px; }
+        footer a { color:#fff; font-weight:600; margin-right:1.1rem; }
+        @media print { .top { display:none; } header.intro { background:none; color:var(--ink); } header.intro p, header.intro a, .figs div, .figs b { color:var(--ink); } }
+    </style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+    <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#572e91"/><path d="M11 6h10M13 6v9l-6 10a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3l-6-10V6" stroke="#ff9911" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Experiments</a>
+    <nav data-dyslexia-slot><a class="hide-sm" href="./">All tools</a><a class="cta" href="https://github.com/Varnasr/Experiments">GitHub</a></nav>
+</div></div>
+
+<header class="intro"><div class="wrap">
+    <div class="sub">How it's built</div>
+    <h1>Every result on this site is checked against something the site did not produce</h1>
+    <p>I am a development economist and a lawyer. I build these tools the way I would want a consultant's model handed to me: the method comes from the paper, the survey manual or the statute, each figure is tested against an independent reference, and a tool does not ship until it matches.</p>
+    <p>I write the specification, choose the reference each tool is tested against, and decide when a result is right. Much of the code is written with Claude, an AI coding assistant, and the tests on this page are how I hold that code to the specification. Everything below can be checked in the <a href="https://github.com/Varnasr/Experiments">public repository</a>, which runs the tests on every change.</p>
+    <div class="figs">
+        <div><b id="nTested">9</b>tools whose arithmetic runs under a test suite in CI, separate from the page</div>
+        <div><b>107</b>deliberate faults recorded as injected into those suites, to prove each test fails when it should</div>
+        <div><b>573 to 0</b>serious accessibility failures, found by auditing every page and then fixed</div>
+    </div>
+</div></header>
+
+<main class="wrap">
+
+<section id="references">
+    <h2>Estimators tested against an outside reference</h2>
+    <p>In the newer tools the arithmetic sits in its own script block that never touches the page. A test file cuts that block out, runs it under Node with no browser, and compares it with values computed somewhere else. A test that compares a function with its own earlier output proves nothing, so none of these do that.</p>
+    <ul class="checks">
+        <li>
+            <h3><a href="causal-workbench/">Causal Inference Workbench</a></h3>
+            <p>Two-way fixed effects with cluster-robust errors, the wild cluster bootstrap and the Goodman-Bacon decomposition, compared with Python on a panel with few clusters and on a staggered-adoption panel. The bootstrap counts sign patterns that reproduce the original t-statistic, so its p-value is never zero; the <code>wildboottest</code> package leaves them out, and the test asserts the difference is exactly 2/2<sup>G</sup>.</p>
+            <p class="ref">Test: <a href="https://github.com/Varnasr/Experiments/blob/main/causal-workbench/tests/core.mjs">causal-workbench/tests/core.mjs</a></p>
+        </li>
+        <li>
+            <h3><a href="trial-checks/">Multiple Outcomes &amp; Attrition Bounds</a></h3>
+            <p>Bonferroni, Holm and Benjamini-Hochberg adjustments compared with statsmodels; sharpened q-values compared with a separate Python routine written from Benjamini, Krieger and Yekutieli (2006); Lee bounds for attrition compared with a Python routine that computes the trimmed mean a different way, and with cases small enough to work by hand. Twelve faults were injected and each one fails the suite.</p>
+            <p class="ref">Test: <a href="https://github.com/Varnasr/Experiments/blob/main/trial-checks/tests/core.mjs">trial-checks/tests/core.mjs</a></p>
+        </li>
+        <li>
+            <h3><a href="sampling-design/">Sampling Design</a></h3>
+            <p>Design effect, finite population correction, response-rate inflation, stratum caps, certainty selections and second-stage probabilities, compared with values computed in Python, and the probability-proportional-to-size draw compared with a second implementation written inside the test. Thirteen faults injected, including a changed random seed.</p>
+            <p class="ref">Test: <a href="https://github.com/Varnasr/Experiments/blob/main/sampling-design/tests/core.mjs">sampling-design/tests/core.mjs</a></p>
+        </li>
+        <li>
+            <h3><a href="mpi-calculator/">Multidimensional Poverty</a></h3>
+            <p>The Alkire-Foster headcount, intensity and adjusted headcount, with reference values held as exact fractions. Removing the rounding tolerance passed at first, because 1/6 + 1/6 is exactly 1/3 in floating point. The test now includes 0.7 + 0.1 + 0.1 + 0.1, which a computer stores as 0.9999999999999999, so a household on the cutoff is counted correctly only if the tolerance is there.</p>
+            <p class="ref">Test: <a href="https://github.com/Varnasr/Experiments/blob/main/mpi-calculator/tests/core.mjs">mpi-calculator/tests/core.mjs</a></p>
+        </li>
+        <li>
+            <h3><a href="fiscal-incidence/">Fiscal Incidence</a></h3>
+            <p>Concentration coefficients and Kakwani indices with the Commitment to Equity handbook's sign conventions. One fault, forgetting to divide group totals by population, passed at first because ten deciles of equal size hide it. The test now carries groups of unequal size.</p>
+            <p class="ref">Test: <a href="https://github.com/Varnasr/Experiments/blob/main/fiscal-incidence/tests/core.mjs">fiscal-incidence/tests/core.mjs</a></p>
+        </li>
+        <li>
+            <h3><a href="anthro-zscores/">Child Growth z-scores</a></h3>
+            <p>z-scores from the WHO growth standards' LMS parameters, tested against the measurements WHO prints at &minus;4 to +4 standard deviations in its ten expanded tables: 360 values, each of which must come back as its whole-number z-score.</p>
+            <p class="ref">Test: <a href="https://github.com/Varnasr/Experiments/blob/main/anthro-zscores/tests/core.mjs">anthro-zscores/tests/core.mjs</a></p>
+        </li>
+        <li>
+            <h3><a href="robustness-value/">Robustness Value</a></h3>
+            <p>Cinelli and Hazlett's sensitivity analysis for omitted variables, compared with the Darfur example in their paper and with scipy. I chose it over Oster's delta because delta's reference implementation is Stata's <code>psacalc</code>, which I could not run to compare against, and a method I cannot check does not go on the site.</p>
+            <p class="ref">Test: <a href="https://github.com/Varnasr/Experiments/blob/main/robustness-value/tests/core.mjs">robustness-value/tests/core.mjs</a></p>
+        </li>
+        <li>
+            <h3><a href="care-valuation/">Unpaid Care Valuation</a> and <a href="rupee-converter/">Rupee Converter</a></h3>
+            <p>The data each tool carries is compared with the source files beside it, so a hand edit to one and not the other fails. The care figures are compared with the figures MoSPI publishes; the CPI and PPP conversions with the CSVs from MoSPI and the World Bank.</p>
+            <p class="ref">Tests: <a href="https://github.com/Varnasr/Experiments/blob/main/care-valuation/tests/core.mjs">care-valuation/tests/core.mjs</a>, <a href="https://github.com/Varnasr/Experiments/blob/main/rupee-converter/tests/core.mjs">rupee-converter/tests/core.mjs</a></p>
+        </li>
+    </ul>
+</section>
+
+<section id="microdata">
+    <h2>Survey microdata, reconciled to the published figures</h2>
+    <p>The state figures in <a href="care-valuation/">Unpaid Care Valuation</a> come from unit-level files of the Time Use Survey and the Periodic Labour Force Survey. MoSPI's API gives time use for All India only, so the state minutes were computed from the 2024 unit-level file, which MoSPI distributes in Nesstar format with no published specification. The script that reads it records the layout it relies on, and it refuses to write anything unless its all-India results equal the eight figures MoSPI publishes. Its output is byte for byte the data the page uses.</p>
+    <p>The 2019 survey file has the "time from" and "time to" columns empty on all 9,436,777 diary rows, so no minutes can be computed from it. Those figures are read from the published report instead, and that script stops unless its all-India figures equal the four MoSPI publishes. The 2019 wages come from the first-visit and revisit person files of two PLFS rounds and agree with MoSPI's published quarterly figures to within 0.15% for regular wages and 1.75% for casual wages.</p>
+    <p>The same files show how few workers some published wages rest on. A state's casual wage for women can come from one woman in the sample, as Chandigarh's and Mizoram's do. The page counts the workers behind every wage and refuses one that rests on fewer than 30.</p>
+    <div class="note">
+        <p>Neither unit-level file is in the repository and neither will be. One is 899 MB, and both are row-level survey data. The scripts are published so the work can be repeated by anyone who obtains the files from MoSPI.</p>
+    </div>
+</section>
+
+<section id="security">
+    <h2>Keys, headers and third-party code</h2>
+    <p>Two tools call paid language services: the <a href="court-translator/">Court Petition Translator</a> uses Sarvam AI and Groq, and the read-aloud in Little K uses Sarvam AI. The API keys live in a Netlify server function and never reach a browser. Until October 2026 the translation function answered every website, so any page on the internet could have spent the keys from a visitor's browser. It now answers only this site's own addresses.</p>
+    <p>The site sends a Content-Security-Policy, which tells the browser exactly which outside addresses a page may load or contact. A static check compares that policy with what the pages actually load, in both directions. The first run found 19 permitted addresses that no page used, and the policy went from 1,255 characters to 739. The same check found one address that appears in no file and must stay: the OCR library builds its own download address for its language data, and removing it would have stopped scanned petitions from being read, with nothing on the page to show why.</p>
+    <p>Every script fetched from a CDN is pinned to an exact file by an integrity hash, so a changed file is refused by the browser. A scheduled job fetches each pinned file every week and checks the hash, and follows every citation the tools carry.</p>
+</section>
+
+<section id="accessibility">
+    <h2>Accessibility, audited on every change</h2>
+    <p>An automated audit opens every page in a headless browser at desktop and phone widths and fails on any serious or critical finding. It walks the whole repository, so a new tool is covered as soon as it exists. Its first run found 573 serious or critical failures and three pages that scrolled sideways on a phone.</p>
+    <ul>
+        <li>274 form fields that a screen reader announced with no name. Each had a label beside it that was linked to nothing.</li>
+        <li>295 failures of text contrast, nearly all from one grey defined identically on seventeen pages, at 2.43:1 where 4.5:1 is the minimum.</li>
+        <li>Three wide tables that pushed the page wider than the phone.</li>
+    </ul>
+    <p>All of them are fixed, and the audit now runs on every pull request. A run with no network is treated as a failure, because a page audited without the library that draws its chart has not been audited.</p>
+</section>
+
+<section id="silent">
+    <h2>Failures that throw no error</h2>
+    <p>The checks exist for one kind of failure: the page looks right and something is wrong. These were found and are now tested for.</p>
+    <ul>
+        <li>The Flipbook Maker never ran a line of its code for as long as it existed. It builds an HTML file inside a JavaScript string, and one unescaped <code>&lt;/script&gt;</code> in that string ended the page's own script early. The page rendered perfectly. A check now parses every inline script the way a browser cuts it.</li>
+        <li>Groq withdrew the model the translator used for refinement on 16 August 2026. For two months every refinement failed and the page showed the unrefined translation with only a small note under it. Sarvam renamed a field in its speech API and every read-aloud button went silent. Both were fixed on 19 October 2026. Nothing automated watches either provider yet; the repository's notes require their deprecation pages to be read whenever either function changes.</li>
+        <li>The phonics course in Little K asked children to read words built from letters it had not yet taught. Every check stayed green. A browser test now drives each lesson's own word generator and fails if any word uses an untaught letter.</li>
+    </ul>
+</section>
+
+<section id="limits">
+    <h2>What this does not show</h2>
+    <ul>
+        <li>Tools older than the test pattern, such as the poverty and wage-gap explorers, were checked against independent implementations when they were built, and those checks are not yet automated.</li>
+        <li>The standard errors computed here for the 2024 care figures ignore the survey's stratification, so they are not directly comparable with the survey office's published errors for 2019. The page says so.</li>
+        <li>The "known limits" panel on each tool card was drafted from the tool's own notes and is still being read against each tool.</li>
+    </ul>
+    <p>Source, tests and history: <a href="https://github.com/Varnasr/Experiments">github.com/Varnasr/Experiments</a>, MIT licence. The repository's <code>CLAUDE.md</code> records each defect above with the date and the measurement.</p>
+</section>
+
+</main>
+
+<!-- share:start -->
+<aside class="xshare" aria-label="Share this page"><span class="xshare-t">Share this page</span><a class="xshare-l" href="https://wa.me/?text=How%20it%27s%20built%20%C2%B7%20Experiments%3A%20How%20these%20tools%20are%20specified%2C%20tested%20against%20outside%20references%20and%20kept%20secure%20and%20accessible%2C%20with%20a%20link%20to%20every%20test.%0Ahttps%3A%2F%2Fidealogworks.foo%2Fhow-its-built.html" target="_blank" rel="noopener">WhatsApp</a><a class="xshare-l" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fidealogworks.foo%2Fhow-its-built.html" target="_blank" rel="noopener">LinkedIn</a><a class="xshare-l" href="https://twitter.com/intent/tweet?text=How%20it%27s%20built%20%C2%B7%20Experiments%3A%20How%20these%20tools%20are%20specified%2C%20tested%20against%20outside%20references%20and%20kept%20secure%20and%20accessible%2C%20with%20a%20link%20to%20every%20test.&amp;url=https%3A%2F%2Fidealogworks.foo%2Fhow-its-built.html" target="_blank" rel="noopener">X</a><button type="button" class="xshare-l" data-xshare-copy data-url="https://idealogworks.foo/how-its-built.html" hidden>Copy link</button><script>(function(){var b=document.currentScript.parentNode.querySelector('[data-xshare-copy]');if(!b||!navigator.clipboard)return;b.hidden=false;var u=b.getAttribute('data-url');b.addEventListener('click',function(){navigator.clipboard.writeText(u).then(function(){b.textContent='Link copied';setTimeout(function(){b.textContent='Copy link';},2000);});});})();</script></aside>
+<!-- share:end -->
+<!-- contact:start -->
+<p class="xcontact">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to <a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20idealogworks.foo">hello@pinpointventures.in</a> or message on <a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20idealogworks.foo.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement." target="_blank" rel="noopener">WhatsApp</a>.</p>
+<!-- contact:end -->
+<footer><div class="wrap">
+    <div><a href="./">All tools</a><a href="https://github.com/Varnasr/Experiments">GitHub</a><a href="https://idealog.works">Idealog Works</a></div>
+    <span>&copy; 2026 Varna Sri Raman</span>
+</div></footer>
+<script src="js/dyslexia-font.js" data-accent="var(--purple2)" data-radius="99px" defer></script>
+</body>
+</html>

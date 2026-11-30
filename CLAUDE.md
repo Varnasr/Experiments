@@ -241,6 +241,23 @@ The JSON-LD blocks are `<script type="application/ld+json">`.
 `scripts/check-inline-js.mjs` parses those as JSON rather than JavaScript;
 before it knew the difference it reported all 22 as syntax errors.
 
+## How it's built
+
+`how-its-built.html` is the page that sets out how the tools are specified and
+tested, for a reader judging the engineering. It sits at the root, not in a
+folder, because a folder holding `index.html` counts as a tool. Its tags and
+share row come from `scripts/seo.py` through the `pages` list in
+`scripts/seo/tools.json`; it uses the home card for its preview. The landing
+page links it from the nav, the Method section and the footer.
+
+It says plainly that the owner writes the specification and chooses each
+reference, and that much of the code is written with Claude. Keep that
+sentence. `scripts/check.py` fails if the number of tested tools it states
+differs from the `*/tests/core.mjs` files on disk, or if a suite is not
+linked. When a tool gains a test suite, add it to the page. Its other figures
+(107 faults injected, 573 accessibility failures) are dated history taken
+from this file; change them only from a record here.
+
 ## The landing page is a notebook index, and what it says is checked
 
 The landing page is the index of a working notebook. The portfolio, the bio and
