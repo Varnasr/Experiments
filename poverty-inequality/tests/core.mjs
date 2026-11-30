@@ -140,5 +140,14 @@ for (const r of ref.rows) {
   if (r.headcount < 0.1) ok(`${id}: a line in the poorest tenth is flagged`, P.inTail(f.H), `page headcount ${f.H}`);
 }
 
+// The warning on the page quotes Bangladesh in 2022 at $3.00. Hold the page's
+// own figures to what it says.
+{ const r = ref.rows.find(x => x.country_code === 'BGD' && x.reporting_year === 2022 && x.poverty_line === 3);
+  const fit = P.fitBest([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(k => r['decile' + k])), f = P.fgt(fit.best, r.mean, 3);
+  ok('the warning quotes the Bangladesh headcount', (100 * f.H).toFixed(1) === '6.1' && (100 * r.headcount).toFixed(1) === '5.9', `${f.H} and ${r.headcount}`);
+  ok('the warning quotes the Bangladesh poverty gap', (100 * f.P1).toFixed(2) === '0.56' && (100 * r.poverty_gap).toFixed(2) === '0.97', `${f.P1} and ${r.poverty_gap}`);
+  ok('the warning says the squared gap is under a third of PIP\'s', f.P2 < r.poverty_severity / 3, `${f.P2} and ${r.poverty_severity}`);
+  ok('the warning text carries those figures', /6\.1%[^<]*5\.9%[^<]*0\.56%[^<]*0\.97%/.test(html)); }
+
 if (errors.length) { console.error(`FAIL: ${errors.length} of ${checks} checks on poverty-inequality`); errors.forEach(e => console.error('  - ' + e)); process.exit(1); }
 console.log(`OK: ${checks} checks on poverty-inequality.`);

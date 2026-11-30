@@ -374,7 +374,10 @@ against PIP rows saved in `poverty-inequality/tests/pip-reference.json`
 (retrieved 30 November 2026). That comparison found the one range ten decile
 shares cannot see: a line in the poorest tenth. The United States in 2022 at
 $3.00 gives 0% on the page and 1.4% in PIP, so the page now warns whenever the
-headcount is under 10%. The wage-gap suite compares both regressions, HC1
+headcount is under 10%. The warning quotes Bangladesh in 2022 at $3.00, where
+the headcounts agree (6.1% and 5.9%) and the poverty gap does not (0.56% and
+0.97%), because a South Asian case fits the site better and shows that a close
+headcount does not make the other measures close. The wage-gap suite compares both regressions, HC1
 errors and every decomposition with statsmodels 0.15.0 on
 `wage-gap/tests/simulated-1500.csv`. statsmodels' `neumark` option returns the
 same numbers as its pooled-with-dummy option, so Neumark (1988) without the
