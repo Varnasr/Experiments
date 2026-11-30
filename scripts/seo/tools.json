@@ -167,6 +167,12 @@
       "tagline": "How strong a left-out variable must be to overturn a regression estimate."
     },
     {
+      "dir": "regression-discontinuity",
+      "card": "rd",
+      "name": "Regression Discontinuity",
+      "tagline": "The jump at a threshold, with the MSE-optimal bandwidth and robust intervals, matching rdrobust."
+    },
+    {
       "dir": "care-valuation",
       "card": "care",
       "name": "Unpaid Care Valuation",
@@ -183,6 +189,13 @@
       "card": "rupee",
       "name": "Rupee Converter",
       "tagline": "Rupees across months and years with India's CPI, and into 2021 PPP dollars."
+    }
+  ],
+  "pages": [
+    {
+      "file": "how-its-built.html",
+      "name": "How it's built · Experiments",
+      "tagline": "What each tool is checked against, with a link to every test."
     }
   ]
 }

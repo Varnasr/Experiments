@@ -578,4 +578,4 @@ This repository is part of the [OpenStacks for Change](https://github.com/Varnas
 
 ## License
 
-MIT License. See [LICENSE](LICENSE) for details.
+MIT License. See [LICENSE](LICENSE) for details. One directory is the exception: `regression-discontinuity/` ports part of rdrobust, which is GPL-3.0, so that directory is licensed GPL-3.0 under its own [LICENSE](regression-discontinuity/LICENSE).

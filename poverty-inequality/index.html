@@ -144,12 +144,10 @@
 <!-- contact:end -->
 <footer>Part of <a href="../">Experiments</a> by Varna Sri Raman · Idealog Works · MIT licence · Data from the World Bank Poverty and Inequality Platform (pip.worldbank.org), fetched live; computation in the browser.</footer>
 
-<script>
+<script id="core">
+// The arithmetic: Lorenz fits and the measures computed from them. It touches
+// nothing on the page, so poverty-inequality/tests/core.mjs can run it under node.
 'use strict';
-const $=s=>document.querySelector(s);
-const fmt=(x,d=3)=>(x==null||!isFinite(x))?'—':Number(x).toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:d});
-const pct=(x,d=1)=>(x==null||!isFinite(x))?'—':(100*x).toFixed(d)+'%';
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function solve(A,b){ const n=b.length; const M=A.map((r,i)=>[...r,b[i]]); for(let i=0;i<n;i++){ let p=i; for(let r=i+1;r<n;r++) if(Math.abs(M[r][i])>Math.abs(M[p][i])) p=r; [M[i],M[p]]=[M[p],M[i]]; if(Math.abs(M[i][i])<1e-14) throw new Error('singular'); for(let r=0;r<n;r++){ if(r===i) continue; const f=M[r][i]/M[i][i]; for(let c=i;c<=n;c++) M[r][c]-=f*M[i][c]; } } return M.map((r,i)=>r[n]/r[i]); }
 function ols(X,y){ const k=X[0].length; const A=Array.from({length:k},()=>new Array(k).fill(0)), b=new Array(k).fill(0); X.forEach((x,i)=>{ for(let a=0;a<k;a++){ b[a]+=x[a]*y[i]; for(let c=0;c<k;c++) A[a][c]+=x[a]*x[c]; } }); return solve(A,b); }
 
@@ -174,6 +172,21 @@ function measures(fit,mu){ const y=grid.map(q=>Math.max(mu*fit.dL(q),1e-12)); co
   const q=pp=>mu*fit.dL(pp); const bottom40=fit.L(0.4), top10=1-fit.L(0.9); return {y,gini,theil,mld,a05:atk(0.5),a1:atk(1),a2:atk(2),palma:top10/bottom40,bottom40,top10,median:q(0.5),p90p10:q(0.9)/q(0.1),p50mean:q(0.5)/mu,q}; }
 function headcount(fit,mu,z){ let lo=0,hi=1; if(mu*fit.dL(1-1e-9)<=z) return 1; if(mu*fit.dL(1e-9)>=z) return 0; for(let i=0;i<80;i++){ const mid=(lo+hi)/2; if(mu*fit.dL(mid)<z) lo=mid; else hi=mid; } return (lo+hi)/2; }
 function fgt(fit,mu,z){ const H=headcount(fit,mu,z); if(H<=0) return {H:0,P1:0,P2:0,W:0}; const M=2000; let P1=0,P2=0,W=0; for(let i=0;i<M;i++){ const q=H*(i+0.5)/M; const y=Math.max(mu*fit.dL(q),1e-12); const g=Math.max(1-y/z,0); P1+=g; P2+=g*g; W+=Math.log(z/y); } return {H,P1:P1/M*H,P2:P2/M*H,W:W/M*H}; }
+// A line inside the poorest tenth is in the one range ten decile shares say
+// nothing about: the fit only knows that the tenth holds its share. Tested
+// against PIP: Bangladesh in 2022 at $3.00 gives a poverty gap of 0.56% here
+// and 0.97% there although the headcounts agree; the United States gives 0%
+// here and 1.4% there.
+const TAIL = 0.1;
+const inTail = H => H < TAIL;
+if (typeof module !== 'undefined') module.exports = { solve, ols, fitGQ, fitBeta, validate, fitBest, measures, headcount, fgt, grid, TAIL, inTail };
+</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const fmt=(x,d=3)=>(x==null||!isFinite(x))?'—':Number(x).toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:d});
+const pct=(x,d=1)=>(x==null||!isFinite(x))?'—':(100*x).toFixed(d)+'%';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 // ── charts ──
 const tip=$('#tip'); document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t){tip.innerHTML=t.getAttribute('data-tip');tip.style.display='block';tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY-10)+'px';}else tip.style.display='none';});
@@ -223,9 +236,9 @@ function run(){ if(!A) return; const z=+$('#zline').value; if(!(z>0)) return; tr
   const lines=[...new Set([z,3.0,4.2,8.3])]; const tbl=lines.map(l=>{ const a=fgt(FA.best,A.mean,l), b=FB?fgt(FB.best,B.mean,l):null; return `<tr><td>${fmt(l,2)}${l===z?' (chosen)':''}</td><td>${pct(a.H)}</td><td>${pct(a.P1)}</td><td>${pct(a.P2)}</td><td>${fmt(a.W,3)}</td>${B?`<td>${pct(b.H)}</td><td>${pct(b.P1)}</td><td>${pct(b.P2)}</td>`:''}</tr>`; }).join('');
   const fa=fgt(FA.best,A.mean,z); const pop=A.meta&&A.meta.reporting_pop?A.meta.reporting_pop:null;
   const zs=[]; const zmax=Math.max(15,2.5*A.mean); for(let v=0.25;v<=zmax;v+=zmax/120) zs.push(v); const sens=[{name:'A headcount',color:'var(--s1)',x:zs,y:zs.map(v=>headcount(FA.best,A.mean,v))}]; if(FB) sens.push({name:'B headcount',color:'var(--s2)',x:zs,y:zs.map(v=>headcount(FB.best,B.mean,v))});
-  const elas=(headcount(FA.best,A.mean,z*1.01)-headcount(FA.best,A.mean,z*0.99))/(0.02)/Math.max(fa.H,1e-9);
+  const tailWarn=inTail(fa.H)?`<div class="warn">The line falls inside the poorest tenth of this distribution. Ten decile shares say nothing about how incomes are spread inside that tenth, so these poverty figures can be far from figures computed from the survey itself. For Bangladesh in 2022 at $3.00 a day, the headcount here is 6.1% and PIP's is 5.9%, but the poverty gap is 0.56% here and 0.97% in PIP, and the squared gap is less than a third of PIP's. For a line this low, use PIP's own figures, which come from the survey microdata.</div>`:''; const elas=(headcount(FA.best,A.mean,z*1.01)-headcount(FA.best,A.mean,z*0.99))/(0.02)/Math.max(fa.H,1e-9);
   const pipCmp=A.meta&&Math.abs(A.meta.poverty_line-z)<1e-9?`<div class="ok">PIP's own headcount at $${fmt(z,2)} for this row is ${pct(A.meta.headcount)} and poverty gap ${pct(A.meta.poverty_gap)}, computed from the microdata; this page gets ${pct(fa.H)} and ${pct(fa.P1)} from ten decile shares. The difference is the cost of grouping.</div>`:'';
-  $('#povOut').innerHTML=`<span class="stat"><b>${pct(fa.H)}</b><span>headcount at ${fmt(z,2)} ${esc(A.unit)}</span></span><span class="stat"><b>${pct(fa.P1)}</b><span>poverty gap (FGT1)</span></span><span class="stat"><b>${pct(fa.P2)}</b><span>squared gap (FGT2)</span></span>${pop?`<span class="stat"><b>${fmt(fa.H*pop/1e6,1)}m</b><span>people, on PIP's population of ${fmt(pop/1e6,0)}m</span></span>`:''}<span class="stat"><b>${fmt(elas,2)}</b><span>elasticity of headcount to the line</span></span>${pipCmp}<div id="pipCheckOut"></div>
+  $('#povOut').innerHTML=`<span class="stat"><b>${pct(fa.H)}</b><span>headcount at ${fmt(z,2)} ${esc(A.unit)}</span></span><span class="stat"><b>${pct(fa.P1)}</b><span>poverty gap (FGT1)</span></span><span class="stat"><b>${pct(fa.P2)}</b><span>squared gap (FGT2)</span></span>${pop?`<span class="stat"><b>${fmt(fa.H*pop/1e6,1)}m</b><span>people, on PIP's population of ${fmt(pop/1e6,0)}m</span></span>`:''}<span class="stat"><b>${fmt(elas,2)}</b><span>elasticity of headcount to the line</span></span>${tailWarn}${pipCmp}<div id="pipCheckOut"></div>
   <div class="twrap" tabindex="0"><table><tr><th>Line</th><th>H (A)</th><th>FGT1 (A)</th><th>FGT2 (A)</th><th>Watts (A)</th>${B?'<th>H (B)</th><th>FGT1 (B)</th><th>FGT2 (B)</th>':''}</tr>${tbl}</table></div>
   <div class="legend"><span><i style="background:var(--s1)"></i>A</span>${B?'<span><i style="background:var(--s2)"></i>B</span>':''}</div>`+lineChart(sens,{vline:z,vlabel:'chosen line',y0:0,y1:1,xlabel:`poverty line (${A.unit})`,ylabel:'headcount ratio',title:'headcount against the poverty line',yfmt:v=>pct(v,0)});
   $('#povPanel').style.display='block';

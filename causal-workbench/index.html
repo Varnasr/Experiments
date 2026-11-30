@@ -120,7 +120,7 @@
     </div>
 
     <div class="tab on" id="src-sim">
-      <p class="mini">A panel with unit and year effects, an AR(1) shock, and a treatment effect you choose. Because the truth is known, you can see which estimator recovers it.</p>
+      <p class="mini">A panel of made-up districts, as when a state scheme reaches some districts before others: district and year effects, an AR(1) shock, and a treatment effect you choose. Every value is invented. Because the truth is known, you can see which estimator recovers it.</p>
       <div class="row"><div><label for="simN">Units</label><input type="number" id="simN" value="40" min="6" max="300"></div>
       <div><label for="simT">Periods</label><input type="number" id="simT" value="20" min="6" max="60"></div></div>
       <div class="row"><div><label for="simK">Treated units</label><input type="number" id="simK" value="10" min="1" max="100"></div>
@@ -453,7 +453,7 @@ function renderData(){
 $('#simGo').onclick=()=>{
   const N=+$('#simN').value, T=+$('#simT').value, K=Math.min(+$('#simK').value,N-2), G=+$('#simG').value, stag=$('#simStagger').value==='1', eff=+$('#simEff').value, slope=+$('#simSlope').value, sd=+$('#simSD').value, seed=+$('#simSeed').value, trend=$('#simTrend').checked;
   const rng=mulberry32(seed||1); const rows=[], adopt=new Map();
-  for(let i=0;i<N;i++){ const u='U'+String(i+1).padStart(3,'0'); const a=randn(rng)*2; const g=i<K ? (stag? G+Math.floor(rng()*5) : G) : null; adopt.set(u,g); let e=0;
+  for(let i=0;i<N;i++){ const u='District '+String(i+1).padStart(3,'0'); const a=randn(rng)*2; const g=i<K ? (stag? G+Math.floor(rng()*5) : G) : null; adopt.set(u,g); let e=0;
     for(let t=1;t<=T;t++){ e=0.5*e+randn(rng)*sd; const lam=0.3*t+Math.sin(t/2); const pre=(trend && g!=null)?0.25*t:0; const k=g!=null?t-g:null; const tau=(k!=null&&k>=0)?eff+slope*k:0; rows.push({u,t,y:10+a+lam+pre+tau+e}); } }
   buildPanel(rows, adopt, {label:`Simulated: true effect ${eff} + ${slope}·k after adoption${trend?', with a violated pre-trend':''}.`, truth:k=>k>=0?eff+slope*k:0});
 };

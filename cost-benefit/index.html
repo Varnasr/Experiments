@@ -142,7 +142,7 @@ $('#demo').onclick=()=>{ $('#costs').innerHTML=''; $('#bens').innerHTML=''; $('#
   add('cost',{name:'Set-up (training, equipment)',amt:120,lo:100,hi:160,y0:0,y1:0}); add('cost',{name:'Staff and operations',amt:60,lo:50,hi:80,y0:0,y1:9,g:5}); add('cost',{name:'Monitoring and evaluation',amt:8,lo:6,hi:12,y0:0,y1:9});
   add('ben',{name:'Household income gains',amt:0,lo:0,hi:0,y0:1,y1:9}); const last=$('#bens').lastElementChild; last.querySelector('.amt').value=95; last.querySelector('.lo').value=40; last.querySelector('.hi').value=150; last.querySelector('.g').value=3; add('ben',{name:'Health costs avoided',amt:15,lo:5,hi:30,y0:2,y1:9});
   add('out',{name:'Households reached',amt:800,lo:650,hi:900,y0:0,y1:9});
-  $('#status').textContent='Illustrative numbers, not from any real programme. Replace them with yours.'; compute(); };
+  compute(); $('#status').textContent='Illustrative numbers for a made-up livelihoods programme in rural India, not from any real programme. Replace them with yours.'; };
 
 // ── engine ──
 function flowsFor(cfg,draw){ // draw: function(item)->amount multiplier; returns per-year arrays

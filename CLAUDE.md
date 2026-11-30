@@ -2,8 +2,8 @@
 
 Shared engineering standard: @.claude/engineering-standards.md. It applies to all work in this repository. This file adds what is specific to the project, and wins where the two disagree.
 
-Twenty-nine browser tools for development economics, law and data work, each a
-self-contained page: causal workbench, RCT planner, sampling design, trial checks, poverty and inequality,
+Thirty browser tools for development economics, law and data work, each a
+self-contained page: causal workbench, regression discontinuity, RCT planner, sampling design, trial checks, poverty and inequality,
 wage gap, fiscal incidence, multidimensional poverty, women's indicators, heat exposure, air quality, court translator,
 court filing formatter, petition builder, statutory interest, land acquisition,
 library builder and the rest. No build step. Deployed to GitHub Pages and to
@@ -29,6 +29,9 @@ node robustness-value/tests/core.mjs # robustness value against the Darfur numbe
 node care-valuation/tests/core.mjs   # the valuation, and the data file against MoSPI's figures, run by CI
 node anthro-zscores/tests/core.mjs   # z-scores against 360 values WHO prints, run by CI
 node rupee-converter/tests/core.mjs  # CPI and PPP conversions, and the data file against its CSVs, run by CI
+node poverty-inequality/tests/core.mjs # Lorenz fits and measures against Pareto closed forms and PIP, run by CI
+node wage-gap/tests/core.mjs          # regressions and decompositions against statsmodels, run by CI
+node regression-discontinuity/tests/core.mjs # the rdrobust port against rdrobust 2.1.1, run by CI
 python3 -m http.server 8000        # then open http://localhost:8000
 ```
 
@@ -241,6 +244,25 @@ The JSON-LD blocks are `<script type="application/ld+json">`.
 `scripts/check-inline-js.mjs` parses those as JSON rather than JavaScript;
 before it knew the difference it reported all 22 as syntax errors.
 
+## How it's built
+
+`how-its-built.html` is the page that sets out how the tools are specified and
+tested, for a reader judging the engineering. It sits at the root, not in a
+folder, because a folder holding `index.html` counts as a tool. Its tags and
+share row come from `scripts/seo.py` through the `pages` list in
+`scripts/seo/tools.json`; it uses the home card for its preview. The landing
+page links it from the nav, the Method section and the footer.
+
+It says plainly that the owner writes the specification and chooses each
+reference, and that much of the code is written with Claude. Keep that
+sentence. `scripts/check.py` fails if the number of tested tools it states
+differs from the `*/tests/core.mjs` files on disk, or if a suite is not
+linked. When a tool gains a test suite, add it to the page. Its other figures
+(171 faults injected, 573 accessibility failures) are dated history taken
+from this file; change them only from a record here. The owner asked for it
+to read plainly: no slogan title, no stat tiles, no sentence that ends on a
+moral. Keep it that way when adding to it.
+
 ## The landing page is a notebook index, and what it says is checked
 
 The landing page is the index of a working notebook. The portfolio, the bio and
@@ -305,12 +327,32 @@ one at a time (the design effect, the finite population correction, the
 response rate, a one-sided quantile, the stratum cap, certainty selections,
 the second-stage probability, the seed) and the test fails on each.
 
+Since 30 November 2026 its first example frame is real: rural households in
+the 92 districts of Bihar, Jharkhand and Odisha, Census 2011, in
+`sampling-design/data/census2011-rural-districts.csv`, written by
+`tools/build_frame.py` from a GitHub scrape of the Primary Census Abstract
+(pigshell/india-census-2011 at 68d0624). The script pins the file and stops
+unless its district totals add to the published 24,95,01,663 households. The
+page carries the CSV in its core block and the test checks the two are the
+same. The invented 60-village frame stays as the second example.
+
 `fiscal-incidence` is built the same way, with `fiscal-incidence/tests/core.mjs`
 and eleven injected faults. One of them passed at first: with ten groups of
 equal size, forgetting to divide group totals by population changes nothing,
 so the test now carries groups of unequal size entered both ways. Its sign
 conventions are the Commitment to Equity handbook's: a positive Kakwani index
 means progressive for a tax and for a transfer.
+
+Since 30 November 2026 `fiscal-incidence` opens on MoSPI's HCES 2023-24,
+rural, by State/UT: MPCE without imputation as income and the imputed free
+items (with minus without) as a transfer, weighted by the factsheet's
+estimated rural households. The source is `fiscal-incidence/data/hces-2023-24-rural.json`
+and the test checks every line of the example against it. Two limits are
+MoSPI's, not ours: the with-imputation series is not tabulated by fractile
+class (Final Report, para 3.1.4), so this is between-state incidence only;
+and the factsheet gives households, not persons, by state, which puts the
+weighted national means about 2% above MoSPI's person-weighted ones. Both
+are said on the page. The invented ten-decile example stays as the second.
 
 `trial-checks` follows the pattern too (`trial-checks/tests/core.mjs`, twelve
 injected faults; Holm and Benjamini-Hochberg are compared with statsmodels).
@@ -326,7 +368,14 @@ faults, reference values in exact fractions). Removing its rounding tolerance
 passed at first, because 1/6 + 1/6 is exactly 1/3 in floating point and the
 example never falls short of a cutoff. **A tolerance needs a test built to
 need it**: 0.7 + 0.1 + 0.1 + 0.1 is 0.9999999999999999, and that is what the
-test now uses.
+test now uses. Since 30 November 2026 its simulated example uses NITI Aayog's
+twelve indicators and weights (14, 7, 7, 14, 14 and seven 4s, on a scale of
+84) and three states, Bihar, Odisha and Kerala, each with a multiplier set so
+that 100,000 simulated people have the headcount in NITI Aayog's "A Progress
+Review 2023" (33.76%, 15.68%, 0.55%). The report's per-indicator state charts
+were not used: their text comes out as two unlabelled bars per state and could
+not be read reliably. The exact-fraction reference values were recomputed in
+Python from the rows the new demo draws.
 
 `causal-workbench` was split the same way on 2026-11-11: its linear algebra,
 `olsCluster`, `demeanTwoWay`, the wild cluster bootstrap and the Goodman-Bacon
@@ -344,6 +393,56 @@ Four more arrived on 2026-11-11 with the same split: `robustness-value`,
 were injected across the four and each one fails. One passed at first: the
 standard error of the care minutes was read from the wrong column and no
 check looked at it.
+
+`poverty-inequality` and `wage-gap` were split the same way on 30 November
+2026. The poverty suite checks the measures against Pareto closed forms, the
+two Lorenz fits by recovering known parameters, and the decile-based results
+against PIP rows saved in `poverty-inequality/tests/pip-reference.json`
+(retrieved 30 November 2026). That comparison found the one range ten decile
+shares cannot see: a line in the poorest tenth. The United States in 2022 at
+$3.00 gives 0% on the page and 1.4% in PIP, so the page now warns whenever the
+headcount is under 10%. The warning quotes Bangladesh in 2022 at $3.00, where
+the headcounts agree (6.1% and 5.9%) and the poverty gap does not (0.56% and
+0.97%), because a South Asian case fits the site better and shows that a close
+headcount does not make the other measures close. The wage-gap suite compares both regressions, HC1
+errors and every decomposition with statsmodels 0.15.0 on
+`wage-gap/tests/simulated-1500.csv`. statsmodels' `neumark` option returns the
+same numbers as its pooled-with-dummy option, so Neumark (1988) without the
+dummy is compared with numpy least squares. Fourteen faults were injected into
+the poverty core and eleven into the wage-gap core, and each fails. One more
+in wage-gap, scaling the intercept of the reference coefficients, passed, and
+should: that intercept cancels out of every term. The bootstrap standard
+errors in wage-gap have no outside reference. Since 30 November 2026 the wage-gap simulator draws
+Indian regular wage earners: `SIM_FEMALE_SHARE` is the PLFS 2024 sample share
+(12,362 of 46,760, unweighted) and `SIM_INTERCEPT` puts mean monthly earnings
+at the defaults near the published Rs 22,891 and Rs 17,126. The test reads
+those figures from `care-valuation/data/care-data.js`. Changing either constant
+or the default penalty means regenerating `simulated-1500.csv` and the
+statsmodels reference.
+
+`regression-discontinuity` arrived on 30 November 2026 and is the one tool
+here that is not MIT. Its `<script id="core">` is a JavaScript port of the
+default path of rdrobust 2.1.1 (Python), which is GPL-3.0, so the directory
+carries its own `LICENSE` (the GPL text) and says so in its footer, README and
+landing card. The owner chose this over a clean-room rewrite. Do not copy code
+out of that directory into an MIT tool. Only the sharp design with rdrobust's
+defaults is ported: p = 1, q = 2, triangular kernel, `mserd`, `vce = "nn"` with
+three matches, `masspoints = "adjust"`, `stdvars = True`. The suite compares
+every number with `tests/rdrobust-reference.json` on seven data sets to 1e-8,
+including two built so that the ten-distinct-values rule and the cap on the
+bias pilot bind. Twenty-one injected faults fail it. Two clamps are untested
+because nothing realistic reaches them: the range cap on the first pilot
+bandwidth (it binds only below about eight observations) and the
+ten-values floor on the bias pilot d (d always comes out wider). The page opens on `lok-sabha-2019-2024.csv`, built by
+`tools/build_lok_sabha.py` from ECI report 33 for 2019 (the owner downloaded
+it; ECI refuses automated requests, and its SHA-256 is in the script) and
+for 2024 (via in-rolls/eci_results at c4d63a03). Match seats within a state:
+three seat names (Aurangabad, Maharajganj, Hamirpur) exist in two states, and
+a first draft that matched on the name alone paired the wrong seats. `senate.csv`
+is rdrobust's own example data, cut to four columns, and stays as the second
+example. To regenerate the
+reference, install rdrobust in a scratch environment and rerun the cases the
+test names; numpy draws the simulated fixtures, which are committed.
 
 **Three of the four carry data, and the data is a snapshot.** None of them
 calls an API from the browser, so `connect-src` did not change and the count
@@ -408,9 +507,30 @@ not to quote state regular wages. The 1.75% casual gap is largest for women in
 July to September 2019 and its cause was not found.
 
 `robustness-value` was chosen over Oster's delta because delta's reference
-implementation is Stata's `psacalc`, which could not be run. The default
-covariate example on that page uses t-statistics derived from the bounds the
-paper reports, and its README says so.
+implementation is Stata's `psacalc`, which could not be run. Since 30
+November 2026 the page opens on an Indian example: stunting on women's
+schooling and drinking water across 34 states, from NFHS-6 (2023-24), in
+`robustness-value/data/nfhs6-states.csv` (copied from how-india-lives at
+618c11c; `data/README.md` gives the sources). The test refits it and holds it
+to statsmodels and PySensemakr (`tests/nfhs6-reference.json`), and checks that
+the bias formula, given rural consumption's two partial R² values, reproduces
+the regression that includes consumption. That identity is exact for one
+omitted variable, which is why it is a test and not a tolerance. PySensemakr
+refuses alpha = 1 and needs plain floats and an array t; the point robustness
+value is checked against the closed form. Darfur is the second example. Its
+covariate t-statistics are derived from the bounds the paper reports, and the
+README says so.
+
+On 30 November 2026 the examples in the other simulated tools were given an
+Indian setting, each labelled on the page as invented: Trial Checks (a made-up
+scholarship for girls in rural schools), RCT Planner (three real Bihar
+district names, invented households), Survey Audit (south Bihar place names
+and GPS area, invented answers), Cost-Benefit (a made-up rural livelihoods
+programme in Rs lakh) and Causal Workbench (simulated units are made-up
+districts). No published figure was attached to any of them, because none
+would have been true of the invented numbers. The Cost-Benefit label had never
+shown: `compute()` set the status to "Done." after the example set its
+warning, so the example now sets the warning after computing.
 
 A new tool's card gets its dates only after the tool has a commit, because
 `scripts/card-dates.py` reads them from git: commit the tool, run the script,

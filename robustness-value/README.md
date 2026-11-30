@@ -16,7 +16,18 @@ and Hazlett (2020).
 | Adjusted standard error | se × √((1 − R²Y) ÷ (1 − R²D)) × √(df ÷ (df − 1)) |
 | Bounds from a covariate | section 4.4 of the paper, for a confounder kD and kY times as strong |
 
-The default example is the Darfur regression of Hazlett (2020). The page
+The page opens on a regression across 34 Indian states and union
+territories from NFHS-6 (2023-24): child stunting on women's schooling and
+drinking water. The robustness value is 45.6%, and 21.7% at the 5% level. A
+confounder as strong as drinking water leaves the estimate significant. Rural
+consumption per person, which the regression leaves out, is more than nine times
+as strong with schooling, and adding it takes the estimate from −0.213 to
+−0.084 (t = −1.02). The bias formula gives exactly that figure for a
+confounder of consumption's two strengths, and the test checks it. The data
+and their sources are in `data/`; these are state averages and describe
+states, not mothers.
+
+The second example is the Darfur regression of Hazlett (2020). The page
 returns the paper's 13.9%, 7.6% and 2.2%, and an adjusted estimate of 0.0752
 for a confounder as strong as being female. The two t-statistics shown for
 that covariate are the ones that give the bounds the paper reports. They were
@@ -35,4 +46,8 @@ probit.
 ## Tests
 
 `node robustness-value/tests/core.mjs`. Twelve faults were injected into the
-core one at a time and the test fails on each.
+core one at a time and the test fails on each. Seven more were injected on 30 November
+2026 against the India example (a changed digit in the coefficient, the two
+t-statistics swapped, the wrong degrees of freedom, a changed figure in the
+note, the page opening on Darfur, and two in the bias arithmetic), and each
+fails.

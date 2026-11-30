@@ -48,7 +48,19 @@ as it stands.
   transfers only if they have been valued, usually at the cost of provision.
 - A final income of zero or less in any group stops the calculation of the
   Gini after.
-- The example is invented and describes no country.
+- The page opens on real data: MoSPI's Household Consumption Expenditure
+  Survey 2023-24, rural, one line per State/UT. Income is MPCE without
+  imputation; the transfer is the imputed value of free food and goods from
+  welfare schemes (with imputation minus without); each state is weighted by
+  its estimated rural households from the factsheet. The source and the
+  caveats are in `data/hces-2023-24-rural.json`, and the test compares the
+  example with that file line by line. This is inequality between state
+  averages: MoSPI has not tabulated the free items by consumption class
+  (Final Report, para 3.1.4). Household weights put the national means at
+  4,198 and 4,328 against MoSPI's person-weighted 4,122 and 4,247.
+  The free items come out progressive across states: concentration 0.024
+  against a between-state Gini of 0.121, Kakwani 0.097.
+- The second example is invented and describes no country.
 
 ## Verification
 

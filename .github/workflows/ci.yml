@@ -78,6 +78,19 @@ jobs:
       - name: Rupee converter arithmetic and data
         run: node rupee-converter/tests/core.mjs
 
+      # Datt's Lorenz fits and the measures, against Pareto closed forms and
+      # against PIP's figures computed from the survey microdata.
+      - name: Poverty and inequality arithmetic
+        run: node poverty-inequality/tests/core.mjs
+
+      # Both regressions and the decompositions against statsmodels.
+      - name: Wage gap decomposition
+        run: node wage-gap/tests/core.mjs
+
+      # The rdrobust port against rdrobust 2.1.1 on four data sets.
+      - name: Regression discontinuity against rdrobust
+        run: node regression-discontinuity/tests/core.mjs
+
   # axe over every page, in a desktop and a phone viewport, plus a horizontal
   # overflow measurement at 390px. Separate from the job above because it
   # installs a browser and is the slow half; a contributor waiting on the

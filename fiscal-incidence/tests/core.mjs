@@ -114,5 +114,28 @@ ok('a value that is not a number', !!FI.parse('g, pop, inc, tax: t\na, 1, ten, 1
 ok('a negative tax', !!FI.parse('g, pop, inc, tax: t\na, 1, 10, -1\nb, 1, 20, 1', 'mean').error);
 ok('a single group', !!FI.parse('g, pop, inc, tax: t\na, 1, 10, 1', 'mean').error);
 
+// ---- the HCES example the page opens on, against its source file
+{ const src = JSON.parse(fs.readFileSync(path.join(here, '..', 'data', 'hces-2023-24-rural.json'), 'utf8'));
+  const t = FI.parse(FI.exampleHCES, 'mean');
+  ok('the HCES example parses', !t.error, t.error);
+  ok('one line per State/UT in the source', t.groups.length === src.states.length && src.states.length === 36, `${t.groups.length}`);
+  src.states.forEach(s => { const g = t.groups.find(x => x.name === s.state), i = t.groups.indexOf(g);
+    ok(`${s.state}: income is MPCE without imputation`, g && g.income === s.mpce_without);
+    ok(`${s.state}: weight is estimated rural households`, g && g.pop === s.households_00);
+    ok(`${s.state}: transfer is with minus without`, g && t.instruments[0].values[i] === s.mpce_with - s.mpce_without); });
+  // The states' households add to the factsheet's all-India figure, short only
+  // by the stratum of uninhabited villages MoSPI adds there.
+  const H = src.states.reduce((a, s) => a + s.households_00, 0), P = src.source.published_all_india;
+  ok('households add to the all-India figure within 0.01%', Math.abs(H / P.households_00 - 1) < 1e-4, `${H}`);
+  // Household weights are not person weights: the weighted means sit within 2.5%
+  // of MoSPI's person-weighted all-India figures, and the page says why.
+  const mw = src.states.reduce((a, s) => a + s.mpce_without * s.households_00, 0) / H, mi = src.states.reduce((a, s) => a + s.mpce_with * s.households_00, 0) / H;
+  ok('household-weighted mean without imputation is within 2.5% of 4,122', Math.abs(mw / P.mpce_without - 1) < 0.025, `${mw}`);
+  ok('household-weighted mean with imputation is within 2.5% of 4,247', Math.abs(mi / P.mpce_with - 1) < 0.025, `${mi}`);
+  const r = FI.analyse(t.groups, t.instruments);
+  near('transfer share is the weighted free items over the weighted income', r.ins[0].share, (mi - mw) / mw, 1e-12);
+  ok('free items are progressive across states (Kakwani above 0)', r.ins[0].kakwani > 0, `${r.ins[0].kakwani}`);
+  ok('the page carries the household-weight caveat', /weighted by its estimated rural households/.test(html) && /not between households/.test(html)); }
+
 if (errors.length) { console.error(`FAIL: ${errors.length} of ${checks} checks`); errors.slice(0, 20).forEach(e => console.error('  - ' + e)); process.exit(1); }
 console.log(`OK: ${checks} checks of the incidence arithmetic.`);

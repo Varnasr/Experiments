@@ -99,9 +99,9 @@
     <h2>Data</h2>
     <div class="tabs" id="srcTabs"><button data-src="sim" class="on">Simulate</button><button data-src="csv">Upload CSV</button></div>
     <div class="tab on" id="src-sim">
-      <p class="mini">A labour-force-style sample where the true wage equation differs by sex in a known way, so the decomposition can be checked against how the data were made.</p>
+      <p class="mini">Simulated regular wage and salaried workers in India, in log monthly earnings. The share of women (26%) is the share in the PLFS 2024 sample of regular workers, and at these settings mean earnings come to about the published PLFS 2024 figures, Rs 22,891 a month for men and Rs 17,126 for women. The rest of the wage equation is invented, and it differs by sex in a known way so the decomposition can be checked against how the data were made.</p>
       <div class="row"><div><label for="simN">Workers</label><input type="number" id="simN" value="4000" min="200" max="50000"></div><div><label for="simSeed">Seed</label><input type="number" id="simSeed" value="11"></div></div>
-      <label for="simPen">Women's intercept penalty (log points)</label><input type="number" id="simPen" value="-0.15" step="0.01">
+      <label for="simPen">Women's intercept penalty (log points)</label><input type="number" id="simPen" value="-0.14" step="0.01">
       <label for="simEduDiff">Women's extra return to a year of education</label><input type="number" id="simEduDiff" value="0.01" step="0.005">
       <label for="simExpDiff">Women's mean years of experience relative to men</label><input type="number" id="simExpDiff" value="-4" step="0.5">
       <p style="margin-top:.6rem"><button id="simGo">Generate</button></p>
@@ -148,29 +148,52 @@
 <!-- contact:end -->
 <footer>Part of <a href="../">Experiments</a> by Varna Sri Raman · Idealog Works · MIT licence · Everything is computed in your browser; uploaded data never leaves it.</footer>
 
-<script>
+<script id="core">
+// The arithmetic: least squares with HC1 errors, the decompositions and the
+// simulator. It touches nothing on the page, so wage-gap/tests/core.mjs can run it under node.
 'use strict';
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt=(x,d=3)=>(x==null||!isFinite(x))?'—':Number(x).toFixed(d);
-const pct=(x,d=1)=>(x==null||!isFinite(x))?'—':(100*x).toFixed(d)+'%';
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
 function randn(r){let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
-const tip=$('#tip'); document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t){tip.innerHTML=t.getAttribute('data-tip');tip.style.display='block';tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY-10)+'px';}else tip.style.display='none';});
-
 // ── linear algebra ──
 function cholSolve(A,B){ const k=A.length; const L=Array.from({length:k},()=>new Float64Array(k)); for(let i=0;i<k;i++){ for(let j=0;j<=i;j++){ let s=A[i][j]; for(let p=0;p<j;p++) s-=L[i][p]*L[j][p]; if(i===j){ if(s<=1e-12) throw new Error('A regressor is collinear (a dummy with no variation in one group, or a perfectly predicted column).'); L[i][i]=Math.sqrt(s);} else L[i][j]=s/L[j][j]; } } const m=B[0].length, X=Array.from({length:k},()=>new Float64Array(m)); for(let c=0;c<m;c++){ const y=new Float64Array(k); for(let i=0;i<k;i++){ let s=B[i][c]; for(let p=0;p<i;p++) s-=L[i][p]*y[p]; y[i]=s/L[i][i]; } for(let i=k-1;i>=0;i--){ let s=y[i]; for(let p=i+1;p<k;p++) s-=L[p][i]*X[p][c]; X[i][c]=s/L[i][i]; } } return X; }
 function ols(X,y){ const n=y.length,k=X[0].length; const A=Array.from({length:k},()=>new Float64Array(k)), b=Array.from({length:k},()=>new Float64Array(1)); for(let i=0;i<n;i++){ const x=X[i]; for(let a=0;a<k;a++){ b[a][0]+=x[a]*y[i]; for(let c=a;c<k;c++) A[a][c]+=x[a]*x[c]; } } for(let a=0;a<k;a++) for(let c=0;c<a;c++) A[a][c]=A[c][a]; const beta=cholSolve(A,b).map(r=>r[0]); let sse=0; for(let i=0;i<n;i++){ let f=0; for(let a=0;a<k;a++) f+=X[i][a]*beta[a]; sse+=(y[i]-f)**2; } const ym=y.reduce((a,b)=>a+b,0)/n; const sst=y.reduce((a,v)=>a+(v-ym)**2,0); // HC1 robust SEs
   const XtXi=cholSolve(A,Array.from({length:k},(_,i)=>{const r=new Float64Array(k);r[i]=1;return r;})); const meat=Array.from({length:k},()=>new Float64Array(k)); for(let i=0;i<n;i++){ let f=0; for(let a=0;a<k;a++) f+=X[i][a]*beta[a]; const e=y[i]-f; for(let a=0;a<k;a++) for(let c=0;c<k;c++) meat[a][c]+=X[i][a]*X[i][c]*e*e; } const se=new Array(k).fill(0).map((_,a)=>{ let v=0; for(let p=0;p<k;p++) for(let q=0;q<k;q++) v+=XtXi[a][p]*meat[p][q]*XtXi[q][a]; return Math.sqrt(v*n/(n-k)); });
   return {beta,se,r2:1-sse/sst,n,k}; }
 const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+// ── decomposition ──
+function decompose(y,g,X,ref){ const k=X[0].length; const idxA=[],idxB=[]; g.forEach((v,i)=>(v?idxA:idxB).push(i)); const withI=idx=>idx.map(i=>[1,...X[i]]); const yA=idxA.map(i=>y[i]), yB=idxB.map(i=>y[i]);
+  const fA=ols(withI(idxA),yA), fB=ols(withI(idxB),yB); const XA=[1,...Array.from({length:k},(_,j)=>mean(idxA.map(i=>X[i][j])))], XB=[1,...Array.from({length:k},(_,j)=>mean(idxB.map(i=>X[i][j])))];
+  let bs; if(ref==='A') bs=fA.beta; else if(ref==='B') bs=fB.beta; else { const all=y.map((_,i)=>i); const Xp=all.map(i=>ref==='pooledD'?[1,...X[i],g[i]]:[1,...X[i]]); const fp=ols(Xp,y); bs=fp.beta.slice(0,k+1); }
+  const gap=mean(yA)-mean(yB); const expl=[],unexpl=[]; for(let j=0;j<=k;j++){ expl.push((XA[j]-XB[j])*bs[j]); unexpl.push(XA[j]*(fA.beta[j]-bs[j])+XB[j]*(bs[j]-fB.beta[j])); }
+  const E=[],C=[],I=[]; for(let j=0;j<=k;j++){ E.push((XA[j]-XB[j])*fB.beta[j]); C.push(XB[j]*(fA.beta[j]-fB.beta[j])); I.push((XA[j]-XB[j])*(fA.beta[j]-fB.beta[j])); }
+  return {gap,yA:mean(yA),yB:mean(yB),expl,unexpl,E,C,I,fA,fB,XA,XB,bs,nA:idxA.length,nB:idxB.length}; }
+const sum=a=>a.reduce((x,y)=>x+y,0);
+// The simulated workers are regular wage or salaried employees in India. Two
+// things are set from PLFS 2024 (calendar year, MoSPI): the share of women,
+// 12,362 of the 46,760 regular workers in the survey's sample (unweighted),
+// and the intercept, chosen so that at the page's default settings mean monthly
+// earnings come to about the published Rs 22,891 for men and Rs 17,126 for
+// women. Everything else in the wage equation is invented, and the page says so.
+const SIM_FEMALE_SHARE = 12362 / 46760, SIM_INTERCEPT = 8.626;
+function simulate(n,seed,pen,eduDiff,expDiff){ const r=mulberry32(seed); const y=[],g=[],X=[];
+  for(let i=0;i<n;i++){ const female=r()<SIM_FEMALE_SHARE; const edu=Math.max(0,Math.round(8+randn(r)*4+(female?-1:0))); const exp=Math.max(0,Math.round(14+randn(r)*8+(female?expDiff:0))); const urban=r()<(female?0.42:0.5)?1:0; const formal=r()<(female?0.22:0.38)?1:0;
+    const lw=SIM_INTERCEPT+(0.08+(female?eduDiff:0))*edu+0.035*exp-0.0005*exp*exp+0.18*urban+0.35*formal+(female?pen:0)+randn(r)*0.45; y.push(lw); g.push(female?0:1); X.push([edu,exp,exp*exp/100,urban,formal]); }
+  return {y,g,X}; }
+if (typeof module !== 'undefined') module.exports = { mulberry32, randn, cholSolve, ols, mean, sum, decompose, simulate, SIM_FEMALE_SHARE, SIM_INTERCEPT };
+</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=(x,d=3)=>(x==null||!isFinite(x))?'—':Number(x).toFixed(d);
+const pct=(x,d=1)=>(x==null||!isFinite(x))?'—':(100*x).toFixed(d)+'%';
+const tip=$('#tip'); document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t){tip.innerHTML=t.getAttribute('data-tip');tip.style.display='block';tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY-10)+'px';}else tip.style.display='none';});
+
 
 // ── data ──
 let D=null; // {y:[], g:[] (1 = advantaged A, 0 = B), X:[[...]] without intercept, names:[], labelA, labelB, truth?}
 function setStatus(s){ $('#status').textContent=s; }
-$('#simGo').onclick=()=>{ const n=+$('#simN').value, r=mulberry32(+$('#simSeed').value||1), pen=+$('#simPen').value, eduDiff=+$('#simEduDiff').value, expDiff=+$('#simExpDiff').value; const y=[],g=[],X=[];
-  for(let i=0;i<n;i++){ const female=r()<0.45; const edu=Math.max(0,Math.round(8+randn(r)*4+(female?-1:0))); const exp=Math.max(0,Math.round(14+randn(r)*8+(female?expDiff:0))); const urban=r()<(female?0.42:0.5)?1:0; const formal=r()<(female?0.22:0.38)?1:0;
-    const lw=4.2+(0.08+(female?eduDiff:0))*edu+0.035*exp-0.0005*exp*exp+0.18*urban+0.35*formal+(female?pen:0)+randn(r)*0.45; y.push(lw); g.push(female?0:1); X.push([edu,exp,exp*exp/100,urban,formal]); }
+$('#simGo').onclick=()=>{ const n=+$('#simN').value, pen=+$('#simPen').value, eduDiff=+$('#simEduDiff').value, expDiff=+$('#simExpDiff').value; const {y,g,X}=simulate(n,+$('#simSeed').value||1,pen,eduDiff,expDiff);
   D={y,g,X,names:['Years of education','Years of experience','Experience² / 100','Urban','Formal sector'],labelA:'Men',labelB:'Women',logged:true,truth:{pen,eduDiff,expDiff}}; $('#run').disabled=false; setStatus(`Simulated ${n} workers, ${g.filter(v=>!v).length} women.`); $('#sumOut').innerHTML=`<div class="note">Simulated sample: log wage = 4.2 + (0.08${eduDiff?` ${eduDiff>0?'+':'−'} ${Math.abs(eduDiff)} for women`:''})·education + 0.035·experience − 0.0005·experience² + 0.18·urban + 0.35·formal ${pen?`${pen<0?'−':'+'} ${Math.abs(pen)} for women`:''} + noise. Women have ${expDiff} years of experience on average relative to men, one year less education, and lower urban and formal-sector shares.</div>`; document.querySelectorAll('#twoPanel,#threePanel,#regPanel').forEach(p=>p.style.display='none'); };
 
 // CSV
@@ -188,14 +211,6 @@ $('#csvGo').onclick=()=>{ const yi=+$('#cY').value, gi=+$('#cG').value, ga=$('#c
   D={y,g,X,names,labelA:ga,labelB:other,logged:lg,truth:null}; $('#run').disabled=false; setStatus(`${y.length} usable rows: ${y.length-nB} ${ga}, ${nB} ${other}.`); $('#sumOut').innerHTML=`<div class="note">${csv.rows.length} rows read, ${y.length} usable. Group A (reference, advantaged) = ${esc(ga)}; group B = ${esc(other)}. ${lg?'Wages logged.':'Wages in levels.'}</div>`; };
 $('#srcTabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; [...$('#srcTabs').children].forEach(x=>x.classList.toggle('on',x===b)); document.querySelectorAll('#src-sim,#src-csv').forEach(x=>x.classList.toggle('on',x.id==='src-'+b.dataset.src)); });
 
-// ── decomposition ──
-function decompose(y,g,X,ref){ const k=X[0].length; const idxA=[],idxB=[]; g.forEach((v,i)=>(v?idxA:idxB).push(i)); const withI=idx=>idx.map(i=>[1,...X[i]]); const yA=idxA.map(i=>y[i]), yB=idxB.map(i=>y[i]);
-  const fA=ols(withI(idxA),yA), fB=ols(withI(idxB),yB); const XA=[1,...Array.from({length:k},(_,j)=>mean(idxA.map(i=>X[i][j])))], XB=[1,...Array.from({length:k},(_,j)=>mean(idxB.map(i=>X[i][j])))];
-  let bs; if(ref==='A') bs=fA.beta; else if(ref==='B') bs=fB.beta; else { const all=y.map((_,i)=>i); const Xp=all.map(i=>ref==='pooledD'?[1,...X[i],g[i]]:[1,...X[i]]); const fp=ols(Xp,y); bs=fp.beta.slice(0,k+1); }
-  const gap=mean(yA)-mean(yB); const expl=[],unexpl=[]; for(let j=0;j<=k;j++){ expl.push((XA[j]-XB[j])*bs[j]); unexpl.push(XA[j]*(fA.beta[j]-bs[j])+XB[j]*(bs[j]-fB.beta[j])); }
-  const E=[],C=[],I=[]; for(let j=0;j<=k;j++){ E.push((XA[j]-XB[j])*fB.beta[j]); C.push(XB[j]*(fA.beta[j]-fB.beta[j])); I.push((XA[j]-XB[j])*(fA.beta[j]-fB.beta[j])); }
-  return {gap,yA:mean(yA),yB:mean(yB),expl,unexpl,E,C,I,fA,fB,XA,XB,bs,nA:idxA.length,nB:idxB.length}; }
-const sum=a=>a.reduce((x,y)=>x+y,0);
 
 $('#run').onclick=()=>{ if(!D) return; const ref=$('#ref').value, B=+$('#boot').value; setStatus('Computing…'); setTimeout(()=>{ try{
   const r=decompose(D.y,D.g,D.X,ref); const names=['Intercept',...D.names];

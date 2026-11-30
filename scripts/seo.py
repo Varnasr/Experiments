@@ -108,6 +108,14 @@ def pages():
             'image': f"{ORIGIN}/og/{t['dir']}.jpg", 'home': False,
             'share_at': t.get('share_at', 'footer'),
         }
+    # Pages at the root that are not tools, such as How it's built. They take
+    # the home card for their preview and are listed in the sitemap.
+    for g in CFG.get('pages', []):
+        yield {
+            'path': ROOT / g['file'], 'url': f"{ORIGIN}/{g['file']}",
+            'name': g['name'], 'tagline': g['tagline'],
+            'image': f'{ORIGIN}/og/home.jpg', 'home': False, 'page': True,
+        }
 
 
 def ld(p, desc):
@@ -118,6 +126,12 @@ def ld(p, desc):
             'url': p['url'], 'description': desc, 'author': author, 'image': p['image'],
             'hasPart': [{'@type': 'WebApplication', 'name': t['name'],
                          'url': t.get('canonical') or f"{ORIGIN}/{t['dir']}/"} for t in CFG['tools']],
+        }
+    elif p.get('page'):
+        data = {
+            '@context': 'https://schema.org', '@type': 'WebPage', 'name': p['name'],
+            'url': p['url'], 'description': desc, 'image': p['image'], 'author': author,
+            'isPartOf': {'@type': 'WebSite', 'name': SITE['name'], 'url': ORIGIN + '/'},
         }
     else:
         data = {
@@ -159,7 +173,7 @@ def head_block(p, desc):
 
 
 def share_block(p):
-    what = 'this tool'
+    what = 'this page' if p.get('page') else 'this tool'
     text = f"{p['name']}: {p['tagline']}"
     wa = 'https://wa.me/?text=' + quote(f"{text}\n{p['url']}", safe='')
     li = 'https://www.linkedin.com/sharing/share-offsite/?url=' + quote(p['url'], safe='')
@@ -244,7 +258,8 @@ def render(p):
 
 
 def sitemap():
-    urls = [ORIGIN + '/'] + [f"{ORIGIN}/{t['dir']}/" for t in CFG['tools'] if not t.get('canonical')]
+    urls = ([ORIGIN + '/'] + [f"{ORIGIN}/{t['dir']}/" for t in CFG['tools'] if not t.get('canonical')]
+            + [f"{ORIGIN}/{g['file']}" for g in CFG.get('pages', [])])
     body = ''.join(f'  <url><loc>{html.escape(u)}</loc></url>\n' for u in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + '</urlset>\n')
