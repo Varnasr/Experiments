@@ -22,10 +22,20 @@ sampling-weight column and a group column.
 A table repeats H, A and M₀ at cutoffs from 10% to 70%, so that a comparison
 can be checked for dependence on the cutoff.
 
-The simulated example has 2,400 people in three regions and the ten
-indicators and weights of the global index (one sixth each for the two health
-and two education indicators, one eighteenth each for six living-standards
-indicators). It describes no country.
+The simulated example has 2,400 people in Bihar, Odisha and Kerala and the
+twelve indicators and weights of NITI Aayog's national index (nutrition 1/6,
+child and adolescent mortality and maternal health 1/12 each, years of
+schooling and school attendance 1/6 each, and seven living-standards
+indicators at 1/21 each). Each state's level is a multiplier on invented base
+rates, set so that a sample of 100,000 has the headcount NITI Aayog reports
+for 2019-21 in "National Multidimensional Poverty Index: A Progress Review
+2023", Annexure table of headcount, intensity and MPI by state: 33.76% for
+Bihar, 15.68% for Odisha and 0.55% for Kerala. Intensity is not set and comes
+out within five points of NITI Aayog's (Bihar's is the furthest, about 52%
+against 47.4%). Everything else about the people, including how their
+deprivations go together, is invented. The 2,400-person sample itself varies
+around those headcounts: Kerala's 600 people include only a handful who are
+poor.
 
 ## Where the page stops
 

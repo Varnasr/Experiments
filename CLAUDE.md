@@ -258,7 +258,7 @@ reference, and that much of the code is written with Claude. Keep that
 sentence. `scripts/check.py` fails if the number of tested tools it states
 differs from the `*/tests/core.mjs` files on disk, or if a suite is not
 linked. When a tool gains a test suite, add it to the page. Its other figures
-(164 faults injected, 573 accessibility failures) are dated history taken
+(168 faults injected, 573 accessibility failures) are dated history taken
 from this file; change them only from a record here. The owner asked for it
 to read plainly: no slogan title, no stat tiles, no sentence that ends on a
 moral. Keep it that way when adding to it.
@@ -359,7 +359,14 @@ faults, reference values in exact fractions). Removing its rounding tolerance
 passed at first, because 1/6 + 1/6 is exactly 1/3 in floating point and the
 example never falls short of a cutoff. **A tolerance needs a test built to
 need it**: 0.7 + 0.1 + 0.1 + 0.1 is 0.9999999999999999, and that is what the
-test now uses.
+test now uses. Since 30 November 2026 its simulated example uses NITI Aayog's
+twelve indicators and weights (14, 7, 7, 14, 14 and seven 4s, on a scale of
+84) and three states, Bihar, Odisha and Kerala, each with a multiplier set so
+that 100,000 simulated people have the headcount in NITI Aayog's "A Progress
+Review 2023" (33.76%, 15.68%, 0.55%). The report's per-indicator state charts
+were not used: their text comes out as two unlabelled bars per state and could
+not be read reliably. The exact-fraction reference values were recomputed in
+Python from the rows the new demo draws.
 
 `causal-workbench` was split the same way on 2026-11-11: its linear algebra,
 `olsCluster`, `demeanTwoWay`, the wild cluster bootstrap and the Goodman-Bacon
