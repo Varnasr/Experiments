@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regression Discontinuity · Experiments</title>
+<meta name="description" content="Sharp regression discontinuity in the browser: local linear estimates at the MSE-optimal bandwidth with robust bias-corrected confidence intervals, a port of rdrobust checked against it.">
+<!-- seo:start -->
+<link rel="canonical" href="https://idealogworks.foo/regression-discontinuity/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Experiments">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Regression Discontinuity">
+<meta property="og:description" content="The jump at a threshold, with the MSE-optimal bandwidth and robust intervals, matching rdrobust.">
+<meta property="og:url" content="https://idealogworks.foo/regression-discontinuity/">
+<meta property="og:image" content="https://idealogworks.foo/og/regression-discontinuity.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Regression Discontinuity: The jump at a threshold, with the MSE-optimal bandwidth and robust intervals, matching rdrobust.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Regression Discontinuity">
+<meta name="twitter:description" content="The jump at a threshold, with the MSE-optimal bandwidth and robust intervals, matching rdrobust.">
+<meta name="twitter:image" content="https://idealogworks.foo/og/regression-discontinuity.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Regression Discontinuity","url":"https://idealogworks.foo/regression-discontinuity/","description":"Sharp regression discontinuity in the browser: local linear estimates at the MSE-optimal bandwidth with robust bias-corrected confidence intervals, a port of rdrobust checked against it.","image":"https://idealogworks.foo/og/regression-discontinuity.jpg","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"Varna Sri Raman"},"isPartOf":{"@type":"WebSite","name":"Experiments","url":"https://idealogworks.foo/"}}</script>
+<style>.xshare{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem .6rem;box-sizing:border-box;width:calc(100% - 2rem);max-width:960px;margin:2.5rem auto 1.5rem;padding:.85rem 1rem;background:#f5f1fa;border:1px solid #e6e3ec;border-radius:12px;font:600 15px/1.4 "Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#382280;text-align:center}.xshare .xshare-t{margin-right:.25rem;color:#382280}.xshare .xshare-l{display:inline-flex;align-items:center;min-height:36px;margin:0;padding:.3rem .95rem;border:1px solid #572e91;border-radius:99px;background:#fff;color:#382280;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;box-shadow:none}.xshare .xshare-l:hover{background:#ece4f5}.xshare .xshare-l:focus-visible{outline:3px solid #ff9911;outline-offset:2px}.xshare [hidden]{display:none!important}@media print{.xshare{display:none}}.xcontact{box-sizing:border-box;width:calc(100% - 2rem);max-width:960px;margin:0 auto 1.5rem;padding:.85rem 1rem;background:#f5f1fa;border:1px solid #e6e3ec;border-radius:12px;font:400 15px/1.5 "Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#382280;text-align:center}.xcontact a{color:#382280;font-weight:600;text-decoration:underline;text-underline-offset:2px}.xcontact a:focus-visible{outline:3px solid #ff9911;outline-offset:2px}@media print{.xcontact{display:none}}</style>
+<!-- seo:end -->
+<style>
+  :root { --bg:#fafafa; --surface:#fff; --border:#e5e7eb; --text:#1a1a2e; --dim:#4b5563; --muted:#6b7280; --accent:#1B6B4A; --accent-soft:#e6f2ec; --mono:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+  a { color:var(--accent); }
+  header { border-bottom:1px solid var(--border); background:#fff; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 1.25rem; }
+  header .wrap { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; padding:.9rem 1.25rem; flex-wrap:wrap; }
+  header h1 { font-family:Georgia,serif; font-size:1.35rem; font-weight:400; }
+  header h1 small { font-size:.8rem; color:var(--muted); margin-left:.5rem; }
+  header nav a { font-size:.85rem; margin-left:1rem; text-decoration:none; }
+  main { padding:1.5rem 0 3rem; }
+  .lede { color:var(--dim); font-size:.95rem; max-width:66ch; margin-bottom:1.25rem; }
+  .top-tabs { display:flex; gap:.25rem; border-bottom:1px solid var(--border); margin-bottom:1.25rem; flex-wrap:wrap; }
+  .top-tabs button { font:inherit; font-size:.95rem; background:none; border:none; color:var(--dim); padding:.5rem .9rem; border-bottom:2px solid transparent; border-radius:0; cursor:pointer; }
+  .top-tabs button.on { color:var(--accent); border-bottom-color:var(--accent); font-weight:600; }
+  .view { display:none; } .view.on { display:block; }
+  .grid { display:grid; grid-template-columns:330px 1fr; gap:1.25rem; align-items:start; }
+  /* A grid item's default min-width:auto lets a wide table size the shared
+     track, and then the page is wider than the phone. */
+  .grid > * { min-width:0; }
+  @media (max-width:860px){ .grid { grid-template-columns:1fr; } }
+  .panel { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1rem 1.15rem; margin-bottom:1rem; }
+  .panel h2 { font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:700; margin-bottom:.7rem; }
+  label { display:block; font-size:.8rem; color:var(--dim); margin:.5rem 0 .2rem; }
+  select, input[type=text], input[type=number], textarea { width:100%; font:inherit; font-size:.9rem; padding:.4rem .5rem; border:1px solid var(--border); border-radius:6px; background:#fff; color:var(--text); }
+  textarea { font-family:var(--mono); font-size:.82rem; min-height:8.5rem; resize:vertical; }
+  input[type=file] { font-size:.85rem; max-width:100%; }
+  .row { display:flex; gap:.5rem; } .row > * { flex:1; min-width:0; }
+  button { font:inherit; font-size:.88rem; padding:.5rem .9rem; border-radius:6px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; margin-top:.6rem; }
+  button.secondary { background:#fff; color:var(--accent); }
+  .stat { display:inline-block; margin:.25rem 1.25rem .25rem 0; vertical-align:top; }
+  .stat b { display:block; font-size:1.4rem; font-family:Georgia,serif; font-weight:400; } .stat span { font-size:.75rem; color:var(--muted); }
+  table { border-collapse:collapse; width:100%; font-size:.84rem; margin:.5rem 0; }
+  th, td { text-align:right; padding:.3rem .5rem; border-bottom:1px solid var(--border); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; } th { color:var(--dim); font-weight:600; font-size:.75rem; }
+  .tscroll { overflow:auto; max-width:100%; max-height:420px; }
+  .tscroll:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .note { font-size:.82rem; color:var(--dim); margin-top:.5rem; max-width:70ch; }
+  .warn { background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; padding:.5rem .7rem; border-radius:6px; font-size:.83rem; margin:.5rem 0; }
+  .ok { background:var(--accent-soft); color:var(--accent); padding:.5rem .7rem; border-radius:6px; font-size:.83rem; margin:.5rem 0; }
+  .mini { font-size:.78rem; color:var(--muted); } code { font-family:var(--mono); font-size:.8em; background:#f3f4f6; padding:.05em .3em; border-radius:3px; }
+  pre { font-family:var(--mono); font-size:.78rem; background:#f8f9fa; border:1px solid var(--border); border-radius:6px; padding:.6rem .8rem; white-space:pre-wrap; overflow-wrap:anywhere; color:var(--dim); }
+  ol.work { margin:.4rem 0 .2rem 1.2rem; font-size:.86rem; color:var(--dim); } ol.work li { margin-bottom:.3rem; } ol.work b { color:var(--text); font-variant-numeric:tabular-nums; }
+  .wrapt td:first-child { white-space:normal; }
+  .seg { display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:.6rem; }
+  .seg button { margin:0; }
+  .chart { width:100%; height:auto; display:block; }
+  .chart text { font-size:12px; fill:var(--dim); }
+  [hidden] { display:none !important; }
+  .tabpane { display:none; } .tabpane.on { display:block; }
+  footer { border-top:1px solid var(--border); padding:1.25rem; text-align:center; font-size:.8rem; color:var(--muted); }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tool.css">
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Regression Discontinuity <small>Local linear estimates at the MSE-optimal bandwidth, with robust bias-corrected intervals</small></h1>
+  <nav data-dyslexia-slot><a href="../">Experiments</a><a href="https://github.com/Varnasr/Experiments/tree/main/regression-discontinuity">Source</a></nav>
+</div></header>
+<main><div class="wrap">
+<p class="lede">When a programme is given to everyone on one side of a threshold, such as a test score, an age or a vote share, people just either side of it can be compared. This page estimates the jump in an outcome at the threshold the way the rdrobust package does: a local linear fit on each side, a bandwidth chosen to minimise mean squared error, and a confidence interval corrected for the bias that bandwidth leaves. It reproduces rdrobust's numbers on the data sets in its test. Nothing you load leaves your browser.</p>
+<div class="grid">
+<div>
+  <div class="panel">
+    <h2>Data</h2>
+    <div class="seg" role="group" aria-label="Data source"><button type="button" id="srcEx" class="secondary" aria-pressed="true">Example</button><button type="button" id="srcCsv" class="secondary" aria-pressed="false">Your CSV</button></div>
+    <div class="tabpane on" id="paneEx">
+      <p class="mini">US Senate elections, 1914 to 2010, from Cattaneo, Frandsen and Titiunik (2015), as rdrobust distributes them. The running variable is the Democratic party's margin of victory in an election; the outcome is its vote share in the next election for the same seat. The cutoff is a margin of zero.</p>
+    </div>
+    <div class="tabpane" id="paneCsv">
+      <label for="file">A CSV file with a header row</label><input type="file" id="file" accept=".csv,text/csv">
+      <label for="colY">Outcome</label><select id="colY" disabled></select>
+      <label for="colX">Running variable</label><select id="colX" disabled></select>
+    </div>
+    <label for="cut">Cutoff</label><input type="number" id="cut" value="0" step="any">
+    <p class="mini">Treatment is assumed for every observation at or above the cutoff. This page handles sharp designs only.</p>
+  </div>
+  <div class="panel">
+    <h2>Bandwidth</h2>
+    <label for="bwMode">How to choose it</label>
+    <select id="bwMode"><option value="auto">MSE-optimal, one bandwidth for both sides (rdrobust's default)</option><option value="manual">Set by hand</option></select>
+    <div class="row" id="manualBw" hidden>
+      <div><label for="hIn">h, for the estimate</label><input type="number" id="hIn" value="10" step="any" min="0"></div>
+      <div><label for="bIn">b, for the bias correction</label><input type="number" id="bIn" value="10" step="any" min="0"></div>
+    </div>
+    <label for="nbins">Bins a side, for the plot only</label><input type="number" id="nbins" value="20" step="1" min="3" max="100">
+    <button type="button" id="go">Estimate</button>
+    <p class="mini" id="status" aria-live="polite"></p>
+  </div>
+</div>
+<div>
+  <div class="panel"><h2>Estimate at the cutoff</h2><div id="out" aria-live="polite"><p class="note">Loading the example.</p></div></div>
+  <div class="panel"><h2>The data near the cutoff</h2><div id="plot"></div>
+    <p class="note">Dots are the mean outcome in evenly spaced bins of the running variable, and the lines are the local linear fits within h, weighted by a triangular kernel. The bins are for looking at; nothing is estimated from them.</p></div>
+  <div class="panel"><h2>How much the estimate depends on the bandwidth</h2>
+    <div class="tscroll" tabindex="0" role="region" aria-label="Estimates at other bandwidths" id="sens"></div>
+    <p class="note">Each row sets h to a multiple of the selected bandwidth and b equal to h, which is what rdrobust does when it is given h alone. That is why the row at 1 × h can differ from the estimate above, which uses the selected b. A wide band of estimates that keep their sign is reassuring; an estimate that appears only at one bandwidth is not.</p></div>
+  <div class="panel"><h2>How many observations sit near the cutoff</h2><div id="dens"></div>
+    <p class="note">If people can place themselves just above the threshold, the number of observations jumps there and the comparison breaks down. This chart shows the counts in the plot's bins. It is a picture, not a test: the formal test is the density test of Cattaneo, Jansson and Ma (2020), in their rddensity package, which this page does not implement.</p></div>
+  <div class="panel"><h2>Method and limits</h2>
+    <p class="note">On each side of the cutoff c, the outcome is regressed on (x minus c) with weights from a triangular kernel, 1 minus |x minus c| divided by h, for points within h of the cutoff. The conventional estimate is the difference between the two intercepts. Its bias is estimated from a local quadratic fit with bandwidth b and subtracted, which gives the bias-corrected estimate. The robust standard error accounts for the extra variance the correction brings (Calonico, Cattaneo and Titiunik 2014). Variances use nearest-neighbour residuals with three matches.</p>
+    <p class="note">h and b are chosen to minimise the mean squared error of the estimate, by rdrobust's three-step procedure with its regularisation term, on a standardised running variable and outcome. When at least a fifth of the observations on a side share a value with another, rdrobust widens the pilot bandwidths to cover ten distinct values, and so does this page; it says so above the estimate when that happens.</p>
+    <p class="note">Ported: the sharp design with rdrobust's default options. Not ported: fuzzy designs, kink designs, covariates, clusters, weights, other kernels and other bandwidth selectors. For those, use rdrobust itself in R, Python or Stata. The ported path is checked against rdrobust 2.1.1 on six data sets, including two with heavy ties, in <a href="https://github.com/Varnasr/Experiments/blob/main/regression-discontinuity/tests/core.mjs">tests/core.mjs</a>.</p>
+    <p class="note">Sources: Sebastian Calonico, Matias D. Cattaneo and Rocio Titiunik, "Robust nonparametric confidence intervals for regression-discontinuity designs", <cite>Econometrica</cite> 82(6), 2014, pages 2295 to 2326. Calonico, Cattaneo, Max H. Farrell and Titiunik, "rdrobust: Software for regression-discontinuity designs", <cite>The Stata Journal</cite> 17(2), 2017, pages 372 to 404. Cattaneo, Brigham R. Frandsen and Titiunik, "Randomization inference in the regression discontinuity design: an application to party advantages in the U.S. Senate", <cite>Journal of Causal Inference</cite> 3(1), 2015, pages 1 to 24.</p>
+  </div>
+</div>
+</div>
+</div></main>
+<!-- share:start -->
+<aside class="xshare" aria-label="Share this tool"><span class="xshare-t">Share this tool</span><a class="xshare-l" href="https://wa.me/?text=Regression%20Discontinuity%3A%20The%20jump%20at%20a%20threshold%2C%20with%20the%20MSE-optimal%20bandwidth%20and%20robust%20intervals%2C%20matching%20rdrobust.%0Ahttps%3A%2F%2Fidealogworks.foo%2Fregression-discontinuity%2F" target="_blank" rel="noopener">WhatsApp</a><a class="xshare-l" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fidealogworks.foo%2Fregression-discontinuity%2F" target="_blank" rel="noopener">LinkedIn</a><a class="xshare-l" href="https://twitter.com/intent/tweet?text=Regression%20Discontinuity%3A%20The%20jump%20at%20a%20threshold%2C%20with%20the%20MSE-optimal%20bandwidth%20and%20robust%20intervals%2C%20matching%20rdrobust.&amp;url=https%3A%2F%2Fidealogworks.foo%2Fregression-discontinuity%2F" target="_blank" rel="noopener">X</a><button type="button" class="xshare-l" data-xshare-copy data-url="https://idealogworks.foo/regression-discontinuity/" hidden>Copy link</button><script>(function(){var b=document.currentScript.parentNode.querySelector('[data-xshare-copy]');if(!b||!navigator.clipboard)return;b.hidden=false;var u=b.getAttribute('data-url');b.addEventListener('click',function(){navigator.clipboard.writeText(u).then(function(){b.textContent='Link copied';setTimeout(function(){b.textContent='Copy link';},2000);});});})();</script></aside>
+<!-- share:end -->
+<!-- contact:start -->
+<p class="xcontact">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to <a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20idealogworks.foo">hello@pinpointventures.in</a> or message on <a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20idealogworks.foo.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement." target="_blank" rel="noopener">WhatsApp</a>.</p>
+<!-- contact:end -->
+<footer>Part of <a href="../">Experiments</a> by Varna Sri Raman · Idealog Works · This tool is a port of rdrobust and is licensed GPL-3.0; see <a href="https://github.com/Varnasr/Experiments/blob/main/regression-discontinuity/LICENSE">its licence</a> · Computation in the browser.</footer>
+<script id="core">
+// Sharp regression discontinuity: local linear estimate, the MSE-optimal
+// common bandwidth (mserd) and robust bias-corrected inference.
+//
+// This block is a JavaScript port of part of rdrobust 2.1.1 (Python),
+// by Sebastian Calonico, Matias D. Cattaneo, Max H. Farrell and Rocio
+// Titiunik, https://github.com/rdpackages/rdrobust, licensed GPL-3.0. Like
+// the rest of this directory it is therefore GPL-3.0; see LICENSE here.
+// Only one path is ported: sharp design, p = 1, q = 2, triangular kernel,
+// bwselect = "mserd", vce = "nn" with 3 matches, masspoints = "adjust",
+// stdvars = True, no covariates, weights or clusters. Those are rdrobust's
+// defaults. tests/core.mjs compares every number with rdrobust itself.
+const RD = (() => {
+  'use strict';
+  const P = 1, Q = 2, NNMATCH = 3, C_C = 2.576;       // C_c is rdrobust's constant for the triangular kernel
+  const SQEPS = Math.sqrt(2.220446049250313e-16);
+  const Z975 = 1.959963984540054;
+
+  // ---- small dense linear algebra (k is at most 5)
+  function inv(A) {
+    const k = A.length, L = A.map(() => new Array(k).fill(0));
+    for (let i = 0; i < k; i++) for (let j = 0; j <= i; j++) {
+      let s = A[i][j]; for (let t = 0; t < j; t++) s -= L[i][t] * L[j][t];
+      if (i === j) { if (!(s > 0)) throw new Error('A local regression is not identified: too few distinct values of the running variable near the cutoff.'); L[i][i] = Math.sqrt(s); }
+      else L[i][j] = s / L[j][j];
+    }
+    const out = A.map(() => new Array(k).fill(0));
+    for (let col = 0; col < k; col++) {
+      const z = new Array(k).fill(0);
+      for (let i = 0; i < k; i++) { let s = i === col ? 1 : 0; for (let t = 0; t < i; t++) s -= L[i][t] * z[t]; z[i] = s / L[i][i]; }
+      for (let i = k - 1; i >= 0; i--) { let s = z[i]; for (let t = i + 1; t < k; t++) s -= L[t][i] * out[t][col]; out[i][col] = s / L[i][i]; }
+    }
+    return out;
+  }
+  const mv = (A, v) => A.map(r => r.reduce((s, a, j) => s + a * v[j], 0));
+  const mm = (A, B) => A.map(r => B[0].map((_, j) => r.reduce((s, a, t) => s + a * B[t][j], 0)));
+  // rows of a design matrix R (n x k): sum_i a_i R_i R_i' and sum_i a_i R_i b_i
+  function gram(R, a) { const k = R[0].length, G = Array.from({ length: k }, () => new Array(k).fill(0)); R.forEach((r, i) => { for (let s = 0; s < k; s++) for (let t = 0; t < k; t++) G[s][t] += a[i] * r[s] * r[t]; }); return G; }
+  function cross(R, b) { const k = R[0].length, v = new Array(k).fill(0); R.forEach((r, i) => { for (let s = 0; s < k; s++) v[s] += r[s] * b[i]; }); return v; }
+  const vander = (u, o) => u.map(x => { const r = [1]; for (let j = 1; j <= o; j++) r.push(r[j - 1] * x); return r; });
+  const kweight = (X, c, h) => X.map(x => { const u = (x - c) / h; return Math.abs(u) <= 1 ? (1 - Math.abs(u)) / h : 0; });
+
+  // ---- descriptive helpers, as rdrobust computes them
+  const sd = a => { const m = a.reduce((s, v) => s + v, 0) / a.length; return Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / (a.length - 1)); };
+  function quantile2(a, p) { const x = [...a].sort((s, t) => s - t), n = x.length, h = n * p, j = Math.floor(h); if (p <= 0) return x[0]; if (p >= 1) return x[n - 1]; return h === j ? 0.5 * (x[j - 1] + x[j]) : x[j]; }
+  // For sorted X: the size of each value's group of ties, and the position within it (1-based).
+  function dupsOf(X) { const dups = new Array(X.length), id = new Array(X.length); let i = 0; while (i < X.length) { let j = i; while (j + 1 < X.length && X[j + 1] === X[i]) j++; for (let t = i; t <= j; t++) { dups[t] = j - i + 1; id[t] = t - i + 1; } i = j + 1; } return { dups, id }; }
+
+  // Nearest-neighbour residuals: each outcome minus the mean of its closest
+  // `matches` neighbours (whole groups of ties at a time), scaled by sqrt(J/(J+1)).
+  function nnRes(X, y, dups, dupsid, matches = NNMATCH) {
+    const n = X.length, res = new Array(n), cap = Math.min(matches, n - 1);
+    for (let pos = 0; pos < n; pos++) {
+      let rpos = dups[pos] - dupsid[pos], lpos = dupsid[pos] - 1;
+      while (lpos + rpos < cap) {
+        if (pos - lpos - 1 < 0) rpos += dups[pos + rpos + 1];
+        else if (pos + rpos + 1 >= n) lpos += dups[pos - lpos - 1];
+        else {
+          const dl = X[pos] - X[pos - lpos - 1], dr = X[pos + rpos + 1] - X[pos], tol = Math.max(dl, dr) * SQEPS;
+          if (dl - dr > tol) rpos += dups[pos + rpos + 1];
+          else if (dr - dl > tol) lpos += dups[pos - lpos - 1];
+          else { rpos += dups[pos + rpos + 1]; lpos += dups[pos - lpos - 1]; }
+        }
+      }
+      const lo = pos - lpos, hi = pos + rpos + 1, J = hi - lo - 1;
+      let s = 0; for (let j = lo; j < hi; j++) s += y[j]; s -= y[pos];
+      res[pos] = Math.sqrt(J / (J + 1)) * (y[pos] - s / J);
+    }
+    return res;
+  }
+  // sum_i res_i^2 RX_i RX_i'
+  const meat = (RX, res) => gram(RX, res.map(e => e * e));
+  const sandwich = (Gi, M) => mm(mm(Gi, M), Gi);
+  const distinct = a => new Set(a).size;
+
+  // ---- one side's pilot constants (rdrobust_bw and its V-fit)
+  function bwConst(S, c, o, nu, oB, hV, hB, scale, cache) {
+    const NaNs = { V: NaN, B: NaN, R: NaN, rate: 1 / (2 * o + 3) };
+    const key = o + ',' + nu;
+    if (!cache[key]) {
+      const w = kweight(S.X, c, hV), idx = w.map((v, i) => v > 0 ? i : -1).filter(i => i >= 0);
+      const eX = idx.map(i => S.X[i]), eY = idx.map(i => S.Y[i]), eW = idx.map(i => w[i]);
+      if (distinct(eX) < o + 1) cache[key] = { VV: NaN };
+      else {
+        const R = vander(eX.map(x => x - c), o), Gi = inv(gram(R, eW));
+        const RW = R.map((r, i) => r.map(v => v * eW[i]));
+        const res = nnRes(eX, eY, idx.map(i => S.dups[i]), idx.map(i => S.id[i]));
+        const VV = sandwich(Gi, meat(RW, res))[nu][nu];
+        const v = cross(RW, eX.map(x => ((x - c) / hV) ** (o + 1)));
+        const BConst = hV ** nu * mv(Gi, v)[nu];
+        cache[key] = { VV, BConst };
+      }
+    }
+    const { VV, BConst } = cache[key];
+    if (!isFinite(VV) || !(isFinite(hB) && hB > 0)) return NaNs;
+    const w = kweight(S.X, c, hB), idx = w.map((v, i) => v > 0 ? i : -1).filter(i => i >= 0);
+    const eX = idx.map(i => S.X[i]), eY = idx.map(i => S.Y[i]), eW = idx.map(i => w[i]);
+    if (distinct(eX) < oB + 1) return NaNs;
+    const R = vander(eX.map(x => x - c), oB), Gi = inv(gram(R, eW));
+    const RW = R.map((r, i) => r.map(v => v * eW[i]));
+    const beta = mv(Gi, cross(RW, eY));
+    let BWreg = 0;
+    if (scale > 0) {
+      const res = nnRes(eX, eY, idx.map(i => S.dups[i]), idx.map(i => S.id[i]));
+      const VB = sandwich(Gi, meat(RW, res))[oB][oB];
+      BWreg = 3 * BConst * BConst * VB;
+    }
+    return {
+      V: (2 * nu + 1) * hV ** (2 * nu + 1) * VV,
+      B: Math.sqrt(2 * (o + 1 - nu)) * BConst * beta[oB],
+      R: scale * 2 * (o + 1 - nu) * BWreg,
+      rate: 1 / (2 * o + 3),
+    };
+  }
+
+  // ---- data preparation shared by the selector and the estimator
+  function prepare(y, x, c) {
+    const pairs = [];
+    for (let i = 0; i < x.length; i++) if (isFinite(x[i]) && isFinite(y[i])) pairs.push([x[i], y[i]]);
+    pairs.sort((a, b) => a[0] - b[0]);
+    const xs = pairs.map(p => p[0]), ys = pairs.map(p => p[1]);
+    if (!(c > xs[0] && c < xs[xs.length - 1])) throw new Error('The cutoff has to lie inside the range of the running variable.');
+    const left = pairs.filter(p => p[0] < c), right = pairs.filter(p => p[0] >= c);
+    const side = list => { const X = list.map(p => p[0]), Y = list.map(p => p[1]); return { X, Y }; };
+    const L = side(left), R = side(right);
+    const Ml = distinct(L.X), Mr = distinct(R.X);
+    if (Math.min(Ml, Mr) < Q + 1) throw new Error('There are too few distinct values of the running variable on one side of the cutoff.');
+    return { xs, ys, L, R, Ml, Mr, N: xs.length, massL: 1 - Ml / L.X.length, massR: 1 - Mr / R.X.length };
+  }
+
+  // ---- the MSE-optimal common bandwidth (mserd)
+  function bandwidths(D, c) {
+    const xsd = sd(D.xs), ysd = sd(D.ys);
+    const iq = quantile2(D.xs, 0.75) - quantile2(D.xs, 0.25);
+    const BWp = Math.min(1, (iq / xsd) / 1.349);
+    const std = S => { const X = S.X.map(v => v / xsd); return { X, Y: S.Y.map(v => v / ysd), ...(() => { const d = dupsOf(X); return { dups: d.dups, id: d.id }; })() }; };
+    const Ls = std(D.L), Rs = std(D.R), cs = c / xsd;
+    const xmin = D.xs[0] / xsd, xmax = D.xs[D.xs.length - 1] / xsd;
+    const rangeL = Math.abs(cs - Ls.X[0]), rangeR = Math.abs(cs - Rs.X[Rs.X.length - 1]);
+    const mass = D.massL >= 0.2 || D.massR >= 0.2, bwcheck = mass ? 10 : null;
+    let cbw = C_C * BWp * (D.Ml + D.Mr) ** (-1 / 5);
+    const maxL = Math.abs(cs - xmin), maxR = Math.abs(cs - xmax), bwMax = Math.max(maxL, maxR);
+    cbw = Math.min(cbw, bwMax);
+    let minL = 0, minR = 0;
+    if (bwcheck) {
+      const uL = [...new Set(Ls.X)].sort((a, b) => b - a), uR = [...new Set(Rs.X)].sort((a, b) => a - b);
+      minL = Math.abs(uL[Math.min(bwcheck, uL.length) - 1] - cs) * (1 + SQEPS);
+      minR = Math.abs(uR[Math.min(bwcheck, uR.length) - 1] - cs) * (1 + SQEPS);
+      cbw = Math.max(cbw, minL, minR);
+    }
+    const cacheL = {}, cacheR = {};
+    const dL = bwConst(Ls, cs, Q + 1, Q + 1, Q + 2, cbw, rangeL * (1 + SQEPS), 0, cacheL);
+    const dR = bwConst(Rs, cs, Q + 1, Q + 1, Q + 2, cbw, rangeR * (1 + SQEPS), 0, cacheR);
+    let d = ((dL.V + dR.V) / (dR.B - dL.B) ** 2) ** dL.rate;
+    d = Math.min(d, bwMax); if (bwcheck) d = Math.max(d, minL, minR);
+    const bL = bwConst(Ls, cs, Q, P + 1, Q + 1, cbw, d, 1, cacheL);
+    const bR = bwConst(Rs, cs, Q, P + 1, Q + 1, cbw, d, 1, cacheR);
+    let b = ((bL.V + bR.V) / ((bR.B - bL.B) ** 2 + (bR.R + bL.R))) ** bL.rate;
+    b = Math.min(b, bwMax);
+    const hL = bwConst(Ls, cs, P, 0, Q, cbw, b, 1, cacheL);
+    const hR = bwConst(Rs, cs, P, 0, Q, cbw, b, 1, cacheR);
+    let h = ((hL.V + hR.V) / ((hR.B - hL.B) ** 2 + (hR.R + hL.R))) ** hL.rate;
+    h = Math.min(h, bwMax);
+    if (!(h > 0 && b > 0 && isFinite(h) && isFinite(b))) throw new Error('The bandwidth could not be computed: there is too little variation in the running variable near the cutoff.');
+    return { h: h * xsd, b: b * xsd, pilot: cbw * xsd, d: d * xsd, mass };
+  }
+
+  // ---- estimation at given bandwidths (rdrobust with h and b fixed)
+  function sideFit(S, c, h, b) {
+    const wh = kweight(S.X, c, h), wb = kweight(S.X, c, b);
+    const useH = h > b;
+    const idx = (useH ? wh : wb).map((v, i) => v > 0 ? i : -1).filter(i => i >= 0);
+    const eX = idx.map(i => S.X[i]), eY = idx.map(i => S.Y[i]), Wh = idx.map(i => wh[i]), Wb = idx.map(i => wb[i]);
+    const nh = wh.filter(v => v > 0).length, nb = wb.filter(v => v > 0).length;
+    if (distinct(S.X.filter((_, i) => wh[i] > 0)) < P + 1 || distinct(S.X.filter((_, i) => wb[i] > 0)) < Q + 1)
+      throw new Error('There are too few distinct values of the running variable within the bandwidth on one side.');
+    const Rq = vander(eX.map(x => x - c), Q), Rp = Rq.map(r => r.slice(0, P + 1));
+    const RWp = Rp.map((r, i) => r.map(v => v * Wh[i]));
+    const u = eX.map(x => (x - c) / h);
+    const Lv = cross(RWp, u.map(v => v ** (P + 1)));
+    const Gq = inv(gram(Rq, Wb)), Gp = inv(gram(Rp, Wh));
+    const m = Rq.map((r, i) => r.reduce((s, v, j) => s + v * Gq[P + 1][j], 0) * Wb[i]);
+    const Qq = RWp.map((r, i) => r.map((v, j) => v - h ** (P + 1) * m[i] * Lv[j]));
+    const beta = mv(Gp, cross(RWp, eY)), betaBC = mv(Gp, cross(Qq, eY));
+    const d = dupsOf(eX), res = nnRes(eX, eY, d.dups, d.id);
+    const Vcl = sandwich(Gp, meat(RWp, res)), Vrb = sandwich(Gp, meat(Qq, res));
+    return { beta, betaBC, Vcl: Vcl[0][0], Vrb: Vrb[0][0], nh, nb, n: S.X.length };
+  }
+
+  const erfc = x => {
+    // erfc by a continued fraction for |x| >= 0.5 and by the series for erf below it; about 1e-15 relative.
+    const z = Math.abs(x);
+    let r;
+    if (z < 0.5) { let s = 0, t = z, k = 0; while (Math.abs(t) > 1e-17 * Math.abs(s) || k < 3) { s += t / (2 * k + 1); k++; t *= -z * z / k; if (k > 60) break; } r = 1 - 2 / Math.sqrt(Math.PI) * s; }
+    else { let f = 0; for (let k = 60; k >= 1; k--) f = (k / 2) / (z + f); r = Math.exp(-z * z) / Math.sqrt(Math.PI) / (z + f); }
+    return x >= 0 ? r : 2 - r;
+  };
+  const pnorm = z => 0.5 * erfc(-z / Math.SQRT2);
+
+  function estimateAt(D, c, h, b) {
+    const l = sideFit(D.L, c, h, b), r = sideFit(D.R, c, h, b);
+    const tauCl = r.beta[0] - l.beta[0], tauBc = r.betaBC[0] - l.betaBC[0];
+    const seCl = Math.sqrt(l.Vcl + r.Vcl), seRb = Math.sqrt(l.Vrb + r.Vrb);
+    const row = (t, s) => ({ coef: t, se: s, z: t / s, p: 2 * pnorm(-Math.abs(t / s)), lo: t - Z975 * s, hi: t + Z975 * s });
+    return {
+      h, b, c,
+      conventional: row(tauCl, seCl), biasCorrected: row(tauBc, seCl), robust: row(tauBc, seRb),
+      N: [l.n, r.n], Nh: [l.nh, r.nh], Nb: [l.nb, r.nb],
+      fitL: l.beta, fitR: r.beta,
+    };
+  }
+
+  // rdrobust(y, x, c): the bandwidths, then the estimate at them.
+  function rdrobust(y, x, c, opts = {}) {
+    const D = prepare(y, x, c);
+    let bw;
+    if (opts.h != null) bw = { h: opts.h, b: opts.b ?? opts.h, mass: D.massL >= 0.2 || D.massR >= 0.2 };
+    else bw = bandwidths(D, c);
+    const est = estimateAt(D, c, bw.h, bw.b);
+    return { ...est, bw, mass: bw.mass, massShare: [D.massL, D.massR] };
+  }
+
+  // Bin means for the plot: evenly spaced bins on each side. For display only.
+  function bins(y, x, c, k) {
+    const D = prepare(y, x, c), out = [];
+    for (const [S, lo, hi] of [[D.L, D.xs[0], c], [D.R, c, D.xs[D.xs.length - 1]]]) {
+      const w = (hi - lo) / k, sum = new Array(k).fill(0), n = new Array(k).fill(0);
+      S.X.forEach((v, i) => { const j = Math.min(k - 1, Math.max(0, Math.floor((v - lo) / w))); sum[j] += S.Y[i]; n[j]++; });
+      for (let j = 0; j < k; j++) if (n[j]) out.push({ x: lo + (j + 0.5) * w, y: sum[j] / n[j], n: n[j], right: S === D.R });
+    }
+    return out;
+  }
+
+  return { rdrobust, bandwidths, estimateAt, prepare, nnRes, dupsOf, pnorm, erfc, quantile2, bins, Z975 };
+})();
+if (typeof module !== 'undefined') module.exports = RD;
+</script>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const f = (v, d = 3) => (v == null || !isFinite(v)) ? 'n/a' : Number(v).toFixed(d);
+const fp = p => p < 0.001 ? '< 0.001' : p.toFixed(3);
+let data = null, csv = null;
+
+function parseCSV(text) { const rows = []; let row = [], fld = '', q = false; for (let i = 0; i < text.length; i++) { const c = text[i]; if (q) { if (c === '"') { if (text[i + 1] === '"') { fld += '"'; i++; } else q = false; } else fld += c; } else if (c === '"') q = true; else if (c === ',') { row.push(fld); fld = ''; } else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(fld); rows.push(row); row = []; fld = ''; } else fld += c; } if (fld !== '' || row.length) { row.push(fld); rows.push(row); } return rows.filter(r => r.length > 1 || r[0] !== ''); }
+const num = v => { const t = String(v ?? '').trim(); return t === '' || /^na$/i.test(t) ? NaN : Number(t); };
+
+function setSource(ex) { $('#srcEx').setAttribute('aria-pressed', ex); $('#srcCsv').setAttribute('aria-pressed', !ex); $('#paneEx').classList.toggle('on', ex); $('#paneCsv').classList.toggle('on', !ex); }
+$('#srcEx').addEventListener('click', () => { setSource(true); $('#cut').value = 0; loadExample(); });
+$('#srcCsv').addEventListener('click', () => { setSource(false); data = null; $('#out').innerHTML = '<p class="note">Choose a file, the two columns and the cutoff, then press Estimate.</p>'; $('#plot').innerHTML = $('#sens').innerHTML = $('#dens').innerHTML = ''; });
+$('#bwMode').addEventListener('change', () => { $('#manualBw').hidden = $('#bwMode').value !== 'manual'; });
+$('#file').addEventListener('change', e => { const file = e.target.files[0]; if (!file) return; const rd = new FileReader(); rd.onload = () => { const rows = parseCSV(rd.result); csv = { head: rows[0].map(h => h.trim()), rows: rows.slice(1) }; const opts = csv.head.map((h, i) => `<option value="${i}">${esc(h)}</option>`).join(''); $('#colY').innerHTML = $('#colX').innerHTML = opts; $('#colY').disabled = $('#colX').disabled = false; if (csv.head.length > 1) $('#colY').value = 1; $('#status').textContent = `${csv.rows.length} rows read.`; }; rd.readAsText(file); });
+
+async function loadExample() {
+  try { const r = await fetch('senate.csv'); const rows = parseCSV(await r.text()); const h = rows[0].map(s => s.trim()); const xi = h.indexOf('margin'), yi = h.indexOf('vote');
+    data = { x: rows.slice(1).map(r => num(r[xi])), y: rows.slice(1).map(r => num(r[yi])), xname: 'Democratic margin of victory (percentage points)', yname: 'Democratic vote share next election (%)' }; run(); }
+  catch (e) { $('#out').innerHTML = '<div class="warn">The example data could not be loaded. Load a CSV of your own instead.</div>'; }
+}
+$('#go').addEventListener('click', () => {
+  if ($('#paneCsv').classList.contains('on')) { if (!csv) { $('#status').textContent = 'Choose a file first.'; return; } const yi = +$('#colY').value, xi = +$('#colX').value; if (yi === xi) { $('#status').textContent = 'The outcome and the running variable must be different columns.'; return; }
+    data = { x: csv.rows.map(r => num(r[xi])), y: csv.rows.map(r => num(r[yi])), xname: csv.head[xi], yname: csv.head[yi] }; }
+  run();
+});
+
+function run() {
+  if (!data) return; const c = +$('#cut').value;
+  const dropped = data.x.filter((v, i) => !(isFinite(v) && isFinite(data.y[i]))).length;
+  $('#status').textContent = 'Computing.';
+  setTimeout(() => { try {
+    const opts = $('#bwMode').value === 'manual' ? { h: +$('#hIn').value, b: +$('#bIn').value } : {};
+    if (opts.h != null && !(opts.h > 0 && opts.b > 0)) throw new Error('Both bandwidths must be positive.');
+    const r = RD.rdrobust(data.y, data.x, c, opts);
+    show(r, dropped); plot(r, c); sensitivity(r, c);
+    $('#status').textContent = '';
+  } catch (e) { $('#out').innerHTML = `<div class="warn">${esc(e.message)}</div>`; $('#plot').innerHTML = $('#sens').innerHTML = $('#dens').innerHTML = ''; $('#status').textContent = ''; } }, 20);
+}
+
+function show(r, dropped) {
+  const rb = r.robust, row = (name, t) => `<tr><td>${name}</td><td>${f(t.coef)}</td><td>${f(t.se)}</td><td>${f(t.z, 2)}</td><td>${fp(t.p)}</td><td>${f(t.lo)} to ${f(t.hi)}</td></tr>`;
+  const sig = rb.lo > 0 || rb.hi < 0;
+  $('#out').innerHTML = `<span class="stat"><b>${f(rb.coef)}</b><span>jump at the cutoff (bias-corrected)</span></span><span class="stat"><b>${f(rb.lo)} to ${f(rb.hi)}</b><span>95% robust confidence interval</span></span><span class="stat"><b>${fp(rb.p)}</b><span>robust p-value</span></span>
+  <p class="note">The outcome is ${f(rb.coef)} higher just at or above the cutoff than just below it, after the bias correction. The robust interval ${sig ? 'excludes zero' : 'includes zero, so the data cannot rule out no jump'}. The conventional estimate, without the correction, is ${f(r.conventional.coef)}.</p>
+  ${r.mass ? `<div class="warn">Many observations share a value of the running variable (${Math.round(100 * r.massShare[0])}% below the cutoff and ${Math.round(100 * r.massShare[1])}% above). As rdrobust does, the pilot bandwidths were widened to include at least ten distinct values on each side. With a discrete running variable, the estimate is an extrapolation to the cutoff from the nearest values, and the local randomisation approach of Cattaneo, Frandsen and Titiunik may suit it better.</div>` : ''}
+  ${Math.min(r.Nh[0], r.Nh[1]) < 30 ? `<div class="warn">Fewer than 30 observations lie within h on one side (${r.Nh[0]} below, ${r.Nh[1]} above). The interval is unlikely to be reliable.</div>` : ''}
+  ${dropped ? `<p class="mini">${dropped} rows with a missing outcome or running variable were left out.</p>` : ''}
+  <div class="tscroll" tabindex="0" role="region" aria-label="Estimates"><table><tr><th>Estimate</th><th>Coefficient</th><th>Std. error</th><th>z</th><th>p</th><th>95% interval</th></tr>${row('Conventional', r.conventional)}${row('Bias-corrected', r.biasCorrected)}${row('Robust', r.robust)}</table></div>
+  <div class="tscroll" tabindex="0" role="region" aria-label="Bandwidths and observations"><table><tr><th></th><th>Below the cutoff</th><th>At or above</th></tr><tr><td>Observations</td><td>${r.N[0]}</td><td>${r.N[1]}</td></tr><tr><td>Within h = ${f(r.h)}</td><td>${r.Nh[0]}</td><td>${r.Nh[1]}</td></tr><tr><td>Within b = ${f(r.b)}</td><td>${r.Nb[0]}</td><td>${r.Nb[1]}</td></tr></table></div>
+  <p class="mini">${r.bw.pilot ? 'Bandwidths selected by the MSE-optimal rule, one for both sides.' : 'Bandwidths set by hand.'} The robust row is the one to report: the bias-corrected estimate with a standard error that allows for the correction.</p>`;
+}
+
+const W = 760, H = 300, M = { l: 54, r: 14, t: 12, b: 40 };
+function frame(x0, x1, y0, y1) { const X = v => M.l + (v - x0) / (x1 - x0) * (W - M.l - M.r), Y = v => M.t + (1 - (v - y0) / (y1 - y0)) * (H - M.t - M.b); return { X, Y }; }
+function ticks(lo, hi, n = 5) { const raw = (hi - lo) / n, mag = 10 ** Math.floor(Math.log10(raw)), s = raw / mag, step = (s < 1.5 ? 1 : s < 3 ? 2 : s < 7 ? 5 : 10) * mag, out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(10)); return out; }
+function axes(fr, x0, x1, y0, y1, xl, yl) { let g = ''; ticks(y0, y1).forEach(v => { g += `<line x1="${M.l}" x2="${W - M.r}" y1="${fr.Y(v)}" y2="${fr.Y(v)}" stroke="var(--border)"/><text x="${M.l - 6}" y="${fr.Y(v) + 4}" text-anchor="end">${+v.toPrecision(6)}</text>`; }); ticks(x0, x1, 8).forEach(v => { g += `<text x="${fr.X(v)}" y="${H - M.b + 16}" text-anchor="middle">${+v.toPrecision(6)}</text>`; }); g += `<text x="${(M.l + W - M.r) / 2}" y="${H - 4}" text-anchor="middle">${esc(xl)}</text><text transform="translate(12,${(M.t + H - M.b) / 2}) rotate(-90)" text-anchor="middle">${esc(yl)}</text>`; return g; }
+
+function plot(r, c) {
+  const k = Math.max(3, Math.min(100, Math.round(+$('#nbins').value) || 20)), B = RD.bins(data.y, data.x, c, k);
+  const xs = data.x.filter((v, i) => isFinite(v) && isFinite(data.y[i]));
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), yv = B.map(b => b.y), pad = (Math.max(...yv) - Math.min(...yv)) * 0.08 || 1;
+  const y0 = Math.min(...yv) - pad, y1 = Math.max(...yv) + pad, fr = frame(x0, x1, y0, y1);
+  let g = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Binned means of ${esc(data.yname)} against ${esc(data.xname)}, with the local linear fits either side of the cutoff at ${c}">` + axes(fr, x0, x1, y0, y1, data.xname, data.yname);
+  g += `<line x1="${fr.X(c)}" x2="${fr.X(c)}" y1="${M.t}" y2="${H - M.b}" stroke="var(--muted)" stroke-dasharray="4 3"/>`;
+  B.forEach(b => { g += `<circle cx="${fr.X(b.x)}" cy="${fr.Y(b.y)}" r="3.5" fill="${b.right ? 'var(--purple2)' : 'var(--deep)'}" opacity=".8"/>`; });
+  const line = (beta, a, z, col) => { const lo = Math.max(a, x0), hi = Math.min(z, x1); g += `<line x1="${fr.X(lo)}" y1="${fr.Y(beta[0] + beta[1] * (lo - c))}" x2="${fr.X(hi)}" y2="${fr.Y(beta[0] + beta[1] * (hi - c))}" stroke="${col}" stroke-width="2.5"/>`; };
+  line(r.fitL, c - r.h, c, 'var(--deep)'); line(r.fitR, c, c + r.h, 'var(--purple2)');
+  $('#plot').innerHTML = g + '</svg>';
+  // counts in the same bins
+  const mx = Math.max(...B.map(b => b.n)), fd = frame(x0, x1, 0, mx * 1.1), bw = (W - M.l - M.r) / (2 * k) * 0.85;
+  let d = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Number of observations in each bin of ${esc(data.xname)}">` + axes(fd, x0, x1, 0, mx * 1.1, data.xname, 'observations in the bin');
+  B.forEach(b => { d += `<rect x="${fd.X(b.x) - bw / 2}" y="${fd.Y(b.n)}" width="${bw}" height="${fd.Y(0) - fd.Y(b.n)}" fill="${b.right ? 'var(--purple2)' : 'var(--deep)'}" opacity=".75"/>`; });
+  d += `<line x1="${fd.X(c)}" x2="${fd.X(c)}" y1="${M.t}" y2="${H - M.b}" stroke="var(--muted)" stroke-dasharray="4 3"/>`;
+  $('#dens').innerHTML = d + '</svg>';
+}
+
+function sensitivity(r, c) {
+  const rows = [0.5, 0.75, 1, 1.5, 2].map(mult => { const h = r.h * mult; try { const e = RD.rdrobust(data.y, data.x, c, { h, b: h }); return `<tr><td>${mult} × h = ${f(h)}</td><td>${e.Nh[0]} / ${e.Nh[1]}</td><td>${f(e.conventional.coef)}</td><td>${f(e.robust.coef)}</td><td>${f(e.robust.lo)} to ${f(e.robust.hi)}</td></tr>`; } catch (err) { return `<tr><td>${mult} × h = ${f(h)}</td><td colspan="4">${esc(err.message)}</td></tr>`; } }).join('');
+  $('#sens').innerHTML = `<table><tr><th>Bandwidth, with b = h</th><th>Within h, below / above</th><th>Conventional</th><th>Robust estimate</th><th>Robust 95% interval</th></tr>${rows}</table>`;
+}
+
+loadExample();
+</script>
+<script src="../js/tool.js" defer></script>
+<script src="../js/dyslexia-font.js" data-accent="var(--purple2)" data-radius="99px" defer></script>
+</body>
+</html>

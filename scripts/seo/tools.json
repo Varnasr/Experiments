@@ -167,6 +167,12 @@
       "tagline": "How strong a left-out variable must be to overturn a regression estimate."
     },
     {
+      "dir": "regression-discontinuity",
+      "card": "rd",
+      "name": "Regression Discontinuity",
+      "tagline": "The jump at a threshold, with the MSE-optimal bandwidth and robust intervals, matching rdrobust."
+    },
+    {
       "dir": "care-valuation",
       "card": "care",
       "name": "Unpaid Care Valuation",

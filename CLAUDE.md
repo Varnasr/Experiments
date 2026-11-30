@@ -2,8 +2,8 @@
 
 Shared engineering standard: @.claude/engineering-standards.md. It applies to all work in this repository. This file adds what is specific to the project, and wins where the two disagree.
 
-Twenty-nine browser tools for development economics, law and data work, each a
-self-contained page: causal workbench, RCT planner, sampling design, trial checks, poverty and inequality,
+Thirty browser tools for development economics, law and data work, each a
+self-contained page: causal workbench, regression discontinuity, RCT planner, sampling design, trial checks, poverty and inequality,
 wage gap, fiscal incidence, multidimensional poverty, women's indicators, heat exposure, air quality, court translator,
 court filing formatter, petition builder, statutory interest, land acquisition,
 library builder and the rest. No build step. Deployed to GitHub Pages and to
@@ -31,6 +31,7 @@ node anthro-zscores/tests/core.mjs   # z-scores against 360 values WHO prints, r
 node rupee-converter/tests/core.mjs  # CPI and PPP conversions, and the data file against its CSVs, run by CI
 node poverty-inequality/tests/core.mjs # Lorenz fits and measures against Pareto closed forms and PIP, run by CI
 node wage-gap/tests/core.mjs          # regressions and decompositions against statsmodels, run by CI
+node regression-discontinuity/tests/core.mjs # the rdrobust port against rdrobust 2.1.1, run by CI
 python3 -m http.server 8000        # then open http://localhost:8000
 ```
 
@@ -257,7 +258,7 @@ reference, and that much of the code is written with Claude. Keep that
 sentence. `scripts/check.py` fails if the number of tested tools it states
 differs from the `*/tests/core.mjs` files on disk, or if a suite is not
 linked. When a tool gains a test suite, add it to the page. Its other figures
-(132 faults injected, 573 accessibility failures) are dated history taken
+(153 faults injected, 573 accessibility failures) are dated history taken
 from this file; change them only from a record here. The owner asked for it
 to read plainly: no slogan title, no stat tiles, no sentence that ends on a
 moral. Keep it that way when adding to it.
@@ -382,6 +383,24 @@ the poverty core and eleven into the wage-gap core, and each fails. One more
 in wage-gap, scaling the intercept of the reference coefficients, passed, and
 should: that intercept cancels out of every term. The bootstrap standard
 errors in wage-gap have no outside reference.
+
+`regression-discontinuity` arrived on 30 November 2026 and is the one tool
+here that is not MIT. Its `<script id="core">` is a JavaScript port of the
+default path of rdrobust 2.1.1 (Python), which is GPL-3.0, so the directory
+carries its own `LICENSE` (the GPL text) and says so in its footer, README and
+landing card. The owner chose this over a clean-room rewrite. Do not copy code
+out of that directory into an MIT tool. Only the sharp design with rdrobust's
+defaults is ported: p = 1, q = 2, triangular kernel, `mserd`, `vce = "nn"` with
+three matches, `masspoints = "adjust"`, `stdvars = True`. The suite compares
+every number with `tests/rdrobust-reference.json` on six data sets to 1e-8,
+including two built so that the ten-distinct-values rule and the cap on the
+bias pilot bind. Twenty-one injected faults fail it. Two clamps are untested
+because nothing realistic reaches them: the range cap on the first pilot
+bandwidth (it binds only below about eight observations) and the
+ten-values floor on the bias pilot d (d always comes out wider). `senate.csv`
+is rdrobust's own example data, cut to four columns. To regenerate the
+reference, install rdrobust in a scratch environment and rerun the cases the
+test names; numpy draws the simulated fixtures, which are committed.
 
 **Three of the four carry data, and the data is a snapshot.** None of them
 calls an API from the browser, so `connect-src` did not change and the count

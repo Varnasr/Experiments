@@ -87,6 +87,10 @@ jobs:
       - name: Wage gap decomposition
         run: node wage-gap/tests/core.mjs
 
+      # The rdrobust port against rdrobust 2.1.1 on four data sets.
+      - name: Regression discontinuity against rdrobust
+        run: node regression-discontinuity/tests/core.mjs
+
   # axe over every page, in a desktop and a phone viewport, plus a horizontal
   # overflow measurement at 390px. Separate from the job above because it
   # installs a browser and is the slow half; a contributor waiting on the
