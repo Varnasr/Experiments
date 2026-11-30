@@ -239,6 +239,9 @@ def main():
           and int(shown.group(1)) == len(suites),
           'the page says %s, there are %d suites (%s)'
           % (shown.group(1) if shown else 'nothing', len(suites), ', '.join(suites)))
+    ci = read('.github/workflows/ci.yml')
+    unrun = [t for t in suites if 'node %s/tests/core.mjs' % t not in ci]
+    check('every test suite runs in CI', not unrun, '%s has a suite ci.yml never runs' % unrun)
     unlinked_suites = [t for t in suites
                        if 'href="https://github.com/Varnasr/Experiments/blob/main/%s/tests/core.mjs"' % t not in built]
     check("How it's built links every test suite", not unlinked_suites,

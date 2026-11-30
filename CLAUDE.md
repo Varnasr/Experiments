@@ -29,6 +29,8 @@ node robustness-value/tests/core.mjs # robustness value against the Darfur numbe
 node care-valuation/tests/core.mjs   # the valuation, and the data file against MoSPI's figures, run by CI
 node anthro-zscores/tests/core.mjs   # z-scores against 360 values WHO prints, run by CI
 node rupee-converter/tests/core.mjs  # CPI and PPP conversions, and the data file against its CSVs, run by CI
+node poverty-inequality/tests/core.mjs # Lorenz fits and measures against Pareto closed forms and PIP, run by CI
+node wage-gap/tests/core.mjs          # regressions and decompositions against statsmodels, run by CI
 python3 -m http.server 8000        # then open http://localhost:8000
 ```
 
@@ -255,7 +257,7 @@ reference, and that much of the code is written with Claude. Keep that
 sentence. `scripts/check.py` fails if the number of tested tools it states
 differs from the `*/tests/core.mjs` files on disk, or if a suite is not
 linked. When a tool gains a test suite, add it to the page. Its other figures
-(107 faults injected, 573 accessibility failures) are dated history taken
+(132 faults injected, 573 accessibility failures) are dated history taken
 from this file; change them only from a record here. The owner asked for it
 to read plainly: no slogan title, no stat tiles, no sentence that ends on a
 moral. Keep it that way when adding to it.
@@ -363,6 +365,23 @@ Four more arrived on 2026-11-11 with the same split: `robustness-value`,
 were injected across the four and each one fails. One passed at first: the
 standard error of the care minutes was read from the wrong column and no
 check looked at it.
+
+`poverty-inequality` and `wage-gap` were split the same way on 30 November
+2026. The poverty suite checks the measures against Pareto closed forms, the
+two Lorenz fits by recovering known parameters, and the decile-based results
+against PIP rows saved in `poverty-inequality/tests/pip-reference.json`
+(retrieved 30 November 2026). That comparison found the one range ten decile
+shares cannot see: a line in the poorest tenth. The United States in 2022 at
+$3.00 gives 0% on the page and 1.4% in PIP, so the page now warns whenever the
+headcount is under 10%. The wage-gap suite compares both regressions, HC1
+errors and every decomposition with statsmodels 0.15.0 on
+`wage-gap/tests/simulated-1500.csv`. statsmodels' `neumark` option returns the
+same numbers as its pooled-with-dummy option, so Neumark (1988) without the
+dummy is compared with numpy least squares. Fourteen faults were injected into
+the poverty core and eleven into the wage-gap core, and each fails. One more
+in wage-gap, scaling the intercept of the reference coefficients, passed, and
+should: that intercept cancels out of every term. The bootstrap standard
+errors in wage-gap have no outside reference.
 
 **Three of the four carry data, and the data is a snapshot.** None of them
 calls an API from the browser, so `connect-src` did not change and the count
