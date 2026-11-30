@@ -33,6 +33,15 @@ to education you choose, and have fewer years of experience, less education and
 lower urban and formal-sector shares, so the "unexplained" total can be compared
 with the penalty that was planted.
 
+The simulated workers are regular wage and salaried employees in India, in log
+monthly rupees. Two things come from PLFS 2024 (calendar year, MoSPI): the
+share of women, 12,362 of the 46,760 regular workers in the sample
+(unweighted), and an intercept set so that at the default settings mean
+earnings come to about the published Rs 22,891 a month for men and Rs 17,126
+for women. Those figures are the ones `care-valuation/data/care-data.js`
+carries, and the test reads them from there. The covariates and their returns
+are invented.
+
 ## Verification
 
 The decomposition totals on the simulated sample were reproduced exactly by an

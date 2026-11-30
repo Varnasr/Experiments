@@ -33,7 +33,7 @@ const R = JSON.parse(fs.readFileSync(path.join(here, 'reference.json'), 'utf8'))
 const names = ['intercept', 'education', 'experience', 'experience squared', 'urban', 'formal'];
 
 // The simulator still draws the same sample, so the page's example is the one tested.
-const sim = W.simulate(1500, 11, -0.15, 0.01, -4);
+const sim = W.simulate(1500, 11, -0.14, 0.01, -4);
 ok('the simulator reproduces the fixture', sim.y.every((v, i) => Math.abs(v - y[i]) < 1e-12) && sim.g.every((v, i) => v === g[i]) && sim.X.every((r, i) => r.every((v, j) => Math.abs(v - X[i][j]) < 1e-12)));
 
 // ---- both regressions against statsmodels
@@ -69,6 +69,25 @@ const exact = W.ols([[1, 0], [1, 1], [1, 2], [1, 3]], [1, 3, 5, 7]);
 near('exact fit: intercept', exact.beta[0], 1, 1e-12); near('exact fit: slope', exact.beta[1], 2, 1e-12); near('exact fit: R-squared', exact.r2, 1, 1e-12); near('exact fit: standard error', exact.se[1], 0, 1e-9);
 let threw = false; try { W.ols([[1, 1], [1, 1], [1, 1]], [1, 2, 3]); } catch (e) { threw = /collinear/.test(e.message); }
 ok('a column with no variation is refused with a message', threw);
+
+// ---- the Indian calibration
+// The share of women and the intercept come from PLFS 2024. Hold them to the
+// figures care-valuation/data/care-data.js carries for All India, which its
+// own test holds to MoSPI's, so the two tools cannot drift apart.
+{ const w = {}; new Function('window', fs.readFileSync(path.join(here, '..', '..', 'care-valuation', 'data', 'care-data.js'), 'utf8'))(w);
+  const AI = w.CARE_DATA.states['All India'];
+  ok('women\'s share is the PLFS 2024 sample share of regular workers', W.SIM_FEMALE_SHARE === AI.cells.female[0] / AI.cells.person[0], `${W.SIM_FEMALE_SHARE}`);
+  // At the page's defaults (4,000 workers, seed 11) the mean monthly earnings
+  // land near the published figures. A sample of 4,000 varies, so 4%; at
+  // 200,000 workers they should be within 1%.
+  const meanBy = (s, grp) => { const v = s.y.filter((_, i) => s.g[i] === grp).map(Math.exp); return v.reduce((a, b) => a + b, 0) / v.length; };
+  const page = W.simulate(4000, 11, -0.14, 0.01, -4), big = W.simulate(200000, 5, -0.14, 0.01, -4);
+  ok('defaults: men near Rs 22,891', Math.abs(meanBy(page, 1) / AI.regular.male - 1) < 0.04, `${meanBy(page, 1)}`);
+  ok('defaults: women near Rs 17,126', Math.abs(meanBy(page, 0) / AI.regular.female - 1) < 0.04, `${meanBy(page, 0)}`);
+  ok('large sample: men within 1%', Math.abs(meanBy(big, 1) / AI.regular.male - 1) < 0.01, `${meanBy(big, 1)}`);
+  ok('large sample: women within 1%', Math.abs(meanBy(big, 0) / AI.regular.female - 1) < 0.01, `${meanBy(big, 0)}`);
+  ok('the page\'s default penalty is the calibrated one', /id="simPen" value="-0\.14"/.test(html));
+  ok('the page quotes the PLFS figures', /<p class="mini">Simulated regular wage[^<]*Rs 22,891 a month for men and Rs 17,126 for women/.test(html) && AI.regular.male.toFixed(0) === '22891' && AI.regular.female.toFixed(0) === '17126'); }
 
 if (errors.length) { console.error(`FAIL: ${errors.length} of ${checks} checks on wage-gap`); errors.forEach(e => console.error('  - ' + e)); process.exit(1); }
 console.log(`OK: ${checks} checks on wage-gap.`);

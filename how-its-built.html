@@ -117,7 +117,7 @@
         </li>
         <li>
             <h3><a href="wage-gap/">Wage Gap Decomposition</a></h3>
-            <p>Both groups' wage regressions with HC1 standard errors, and the Oaxaca-Blinder decomposition with four choices of reference coefficients plus the three-fold version, compared with statsmodels on 1,500 simulated workers. statsmodels' option labelled Neumark gives the same answer as its pooled regression with a group dummy, so Neumark's version without the dummy is compared with a separate least-squares calculation in numpy.</p>
+            <p>Both groups' wage regressions with HC1 standard errors, and the Oaxaca-Blinder decomposition with four choices of reference coefficients plus the three-fold version, compared with statsmodels on 1,500 simulated workers. The simulated workers are Indian regular wage earners: the share of women and the mean monthly earnings of men and women are set from PLFS 2024, and the rest of the wage equation is invented and labelled so. statsmodels' option labelled Neumark gives the same answer as its pooled regression with a group dummy, so Neumark's version without the dummy is compared with a separate least-squares calculation in numpy.</p>
             <p class="ref">Test: <a href="https://github.com/Varnasr/Experiments/blob/main/wage-gap/tests/core.mjs">wage-gap/tests/core.mjs</a></p>
         </li>
         <li>
@@ -156,7 +156,7 @@
             <p class="ref">Tests: <a href="https://github.com/Varnasr/Experiments/blob/main/care-valuation/tests/core.mjs">care-valuation/tests/core.mjs</a>, <a href="https://github.com/Varnasr/Experiments/blob/main/rupee-converter/tests/core.mjs">rupee-converter/tests/core.mjs</a></p>
         </li>
     </ul>
-    <p>To see whether a test can fail, I broke the code on purpose, one change at a time, and confirmed the test failed each time. The repository's notes record 160 such changes across these suites.</p>
+    <p>To see whether a test can fail, I broke the code on purpose, one change at a time, and confirmed the test failed each time. The repository's notes record 164 such changes across these suites.</p>
 </section>
 
 <section id="microdata">

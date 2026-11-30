@@ -258,7 +258,7 @@ reference, and that much of the code is written with Claude. Keep that
 sentence. `scripts/check.py` fails if the number of tested tools it states
 differs from the `*/tests/core.mjs` files on disk, or if a suite is not
 linked. When a tool gains a test suite, add it to the page. Its other figures
-(160 faults injected, 573 accessibility failures) are dated history taken
+(164 faults injected, 573 accessibility failures) are dated history taken
 from this file; change them only from a record here. The owner asked for it
 to read plainly: no slogan title, no stat tiles, no sentence that ends on a
 moral. Keep it that way when adding to it.
@@ -396,7 +396,13 @@ dummy is compared with numpy least squares. Fourteen faults were injected into
 the poverty core and eleven into the wage-gap core, and each fails. One more
 in wage-gap, scaling the intercept of the reference coefficients, passed, and
 should: that intercept cancels out of every term. The bootstrap standard
-errors in wage-gap have no outside reference.
+errors in wage-gap have no outside reference. Since 30 November 2026 the wage-gap simulator draws
+Indian regular wage earners: `SIM_FEMALE_SHARE` is the PLFS 2024 sample share
+(12,362 of 46,760, unweighted) and `SIM_INTERCEPT` puts mean monthly earnings
+at the defaults near the published Rs 22,891 and Rs 17,126. The test reads
+those figures from `care-valuation/data/care-data.js`. Changing either constant
+or the default penalty means regenerating `simulated-1500.csv` and the
+statsmodels reference.
 
 `regression-discontinuity` arrived on 30 November 2026 and is the one tool
 here that is not MIT. Its `<script id="core">` is a JavaScript port of the

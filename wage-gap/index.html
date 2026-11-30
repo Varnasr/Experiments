@@ -99,9 +99,9 @@
     <h2>Data</h2>
     <div class="tabs" id="srcTabs"><button data-src="sim" class="on">Simulate</button><button data-src="csv">Upload CSV</button></div>
     <div class="tab on" id="src-sim">
-      <p class="mini">A labour-force-style sample where the true wage equation differs by sex in a known way, so the decomposition can be checked against how the data were made.</p>
+      <p class="mini">Simulated regular wage and salaried workers in India, in log monthly earnings. The share of women (26%) is the share in the PLFS 2024 sample of regular workers, and at these settings mean earnings come to about the published PLFS 2024 figures, Rs 22,891 a month for men and Rs 17,126 for women. The rest of the wage equation is invented, and it differs by sex in a known way so the decomposition can be checked against how the data were made.</p>
       <div class="row"><div><label for="simN">Workers</label><input type="number" id="simN" value="4000" min="200" max="50000"></div><div><label for="simSeed">Seed</label><input type="number" id="simSeed" value="11"></div></div>
-      <label for="simPen">Women's intercept penalty (log points)</label><input type="number" id="simPen" value="-0.15" step="0.01">
+      <label for="simPen">Women's intercept penalty (log points)</label><input type="number" id="simPen" value="-0.14" step="0.01">
       <label for="simEduDiff">Women's extra return to a year of education</label><input type="number" id="simEduDiff" value="0.01" step="0.005">
       <label for="simExpDiff">Women's mean years of experience relative to men</label><input type="number" id="simExpDiff" value="-4" step="0.5">
       <p style="margin-top:.6rem"><button id="simGo">Generate</button></p>
@@ -168,11 +168,18 @@ function decompose(y,g,X,ref){ const k=X[0].length; const idxA=[],idxB=[]; g.for
   const E=[],C=[],I=[]; for(let j=0;j<=k;j++){ E.push((XA[j]-XB[j])*fB.beta[j]); C.push(XB[j]*(fA.beta[j]-fB.beta[j])); I.push((XA[j]-XB[j])*(fA.beta[j]-fB.beta[j])); }
   return {gap,yA:mean(yA),yB:mean(yB),expl,unexpl,E,C,I,fA,fB,XA,XB,bs,nA:idxA.length,nB:idxB.length}; }
 const sum=a=>a.reduce((x,y)=>x+y,0);
+// The simulated workers are regular wage or salaried employees in India. Two
+// things are set from PLFS 2024 (calendar year, MoSPI): the share of women,
+// 12,362 of the 46,760 regular workers in the survey's sample (unweighted),
+// and the intercept, chosen so that at the page's default settings mean monthly
+// earnings come to about the published Rs 22,891 for men and Rs 17,126 for
+// women. Everything else in the wage equation is invented, and the page says so.
+const SIM_FEMALE_SHARE = 12362 / 46760, SIM_INTERCEPT = 8.626;
 function simulate(n,seed,pen,eduDiff,expDiff){ const r=mulberry32(seed); const y=[],g=[],X=[];
-  for(let i=0;i<n;i++){ const female=r()<0.45; const edu=Math.max(0,Math.round(8+randn(r)*4+(female?-1:0))); const exp=Math.max(0,Math.round(14+randn(r)*8+(female?expDiff:0))); const urban=r()<(female?0.42:0.5)?1:0; const formal=r()<(female?0.22:0.38)?1:0;
-    const lw=4.2+(0.08+(female?eduDiff:0))*edu+0.035*exp-0.0005*exp*exp+0.18*urban+0.35*formal+(female?pen:0)+randn(r)*0.45; y.push(lw); g.push(female?0:1); X.push([edu,exp,exp*exp/100,urban,formal]); }
+  for(let i=0;i<n;i++){ const female=r()<SIM_FEMALE_SHARE; const edu=Math.max(0,Math.round(8+randn(r)*4+(female?-1:0))); const exp=Math.max(0,Math.round(14+randn(r)*8+(female?expDiff:0))); const urban=r()<(female?0.42:0.5)?1:0; const formal=r()<(female?0.22:0.38)?1:0;
+    const lw=SIM_INTERCEPT+(0.08+(female?eduDiff:0))*edu+0.035*exp-0.0005*exp*exp+0.18*urban+0.35*formal+(female?pen:0)+randn(r)*0.45; y.push(lw); g.push(female?0:1); X.push([edu,exp,exp*exp/100,urban,formal]); }
   return {y,g,X}; }
-if (typeof module !== 'undefined') module.exports = { mulberry32, randn, cholSolve, ols, mean, sum, decompose, simulate };
+if (typeof module !== 'undefined') module.exports = { mulberry32, randn, cholSolve, ols, mean, sum, decompose, simulate, SIM_FEMALE_SHARE, SIM_INTERCEPT };
 </script>
 <script>
 'use strict';
