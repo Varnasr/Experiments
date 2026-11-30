@@ -89,14 +89,16 @@
   <nav data-dyslexia-slot><a href="../">Experiments</a><a href="https://github.com/Varnasr/Experiments/tree/main/regression-discontinuity">Source</a></nav>
 </div></header>
 <main><div class="wrap">
-<p class="lede">When a programme is given to everyone on one side of a threshold, such as a test score, an age or a vote share, people just either side of it can be compared. This page estimates the jump in an outcome at the threshold the way the rdrobust package does: a local linear fit on each side, a bandwidth chosen to minimise mean squared error, and a confidence interval corrected for the bias that bandwidth leaves. It reproduces rdrobust's numbers on the data sets in its test. Nothing you load leaves your browser.</p>
+<p class="lede">When a programme or an office goes to everyone on one side of a threshold, such as a test score, an age or a vote share, the people or places just either side of it can be compared. This page estimates the jump in an outcome at the threshold the way the rdrobust package does: a local linear fit on each side, a bandwidth chosen to minimise mean squared error, and a confidence interval corrected for the bias that bandwidth leaves. It reproduces rdrobust's numbers on the data sets in its test. Nothing you load leaves your browser.</p>
 <div class="grid">
 <div>
   <div class="panel">
     <h2>Data</h2>
     <div class="seg" role="group" aria-label="Data source"><button type="button" id="srcEx" class="secondary" aria-pressed="true">Example</button><button type="button" id="srcCsv" class="secondary" aria-pressed="false">Your CSV</button></div>
     <div class="tabpane on" id="paneEx">
-      <p class="mini">US Senate elections, 1914 to 2010, from Cattaneo, Frandsen and Titiunik (2015), as rdrobust distributes them. The running variable is the Democratic party's margin of victory in an election; the outcome is its vote share in the next election for the same seat. The cutoff is a margin of zero.</p>
+      <label for="exSel">Example</label>
+      <select id="exSel"><option value="ls-won">Lok Sabha 2019 to 2024: did the party hold the seat?</option><option value="ls-share">Lok Sabha 2019 to 2024: the party's vote share</option><option value="senate">US Senate 1914 to 2010 (rdrobust's own example)</option></select>
+      <p class="mini" id="exNote"></p>
     </div>
     <div class="tabpane" id="paneCsv">
       <label for="file">A CSV file with a header row</label><input type="file" id="file" accept=".csv,text/csv">
@@ -131,8 +133,9 @@
   <div class="panel"><h2>Method and limits</h2>
     <p class="note">On each side of the cutoff c, the outcome is regressed on (x minus c) with weights from a triangular kernel, 1 minus |x minus c| divided by h, for points within h of the cutoff. The conventional estimate is the difference between the two intercepts. Its bias is estimated from a local quadratic fit with bandwidth b and subtracted, which gives the bias-corrected estimate. The robust standard error accounts for the extra variance the correction brings (Calonico, Cattaneo and Titiunik 2014). Variances use nearest-neighbour residuals with three matches.</p>
     <p class="note">h and b are chosen to minimise the mean squared error of the estimate, by rdrobust's three-step procedure with its regularisation term, on a standardised running variable and outcome. When at least a fifth of the observations on a side share a value with another, rdrobust widens the pilot bandwidths to cover ten distinct values, and so does this page; it says so above the estimate when that happens.</p>
-    <p class="note">Ported: the sharp design with rdrobust's default options. Not ported: fuzzy designs, kink designs, covariates, clusters, weights, other kernels and other bandwidth selectors. For those, use rdrobust itself in R, Python or Stata. The ported path is checked against rdrobust 2.1.1 on six data sets, including two with heavy ties, in <a href="https://github.com/Varnasr/Experiments/blob/main/regression-discontinuity/tests/core.mjs">tests/core.mjs</a>.</p>
-    <p class="note">Sources: Sebastian Calonico, Matias D. Cattaneo and Rocio Titiunik, "Robust nonparametric confidence intervals for regression-discontinuity designs", <cite>Econometrica</cite> 82(6), 2014, pages 2295 to 2326. Calonico, Cattaneo, Max H. Farrell and Titiunik, "rdrobust: Software for regression-discontinuity designs", <cite>The Stata Journal</cite> 17(2), 2017, pages 372 to 404. Cattaneo, Brigham R. Frandsen and Titiunik, "Randomization inference in the regression discontinuity design: an application to party advantages in the U.S. Senate", <cite>Journal of Causal Inference</cite> 3(1), 2015, pages 1 to 24.</p>
+    <p class="note">In the Lok Sabha example each seat appears twice, once for each leading party, with margins of opposite sign. The two rows of a seat are not independent, and rdrobust would cluster on the seat; clustering is not ported here. Where one leading party wins the other usually loses, so the two rows move in opposite directions, and intervals that treat them as independent are likely to be too narrow. A party that did not contest in 2024, because it had given the seat to an ally, counts as not having won it.</p>
+    <p class="note">Ported: the sharp design with rdrobust's default options. Not ported: fuzzy designs, kink designs, covariates, clusters, weights, other kernels and other bandwidth selectors. For those, use rdrobust itself in R, Python or Stata. The ported path is checked against rdrobust 2.1.1 on seven data sets, including the Lok Sabha example and two with heavy ties, in <a href="https://github.com/Varnasr/Experiments/blob/main/regression-discontinuity/tests/core.mjs">tests/core.mjs</a>.</p>
+    <p class="note">Sources: Sebastian Calonico, Matias D. Cattaneo and Rocio Titiunik, "Robust nonparametric confidence intervals for regression-discontinuity designs", <cite>Econometrica</cite> 82(6), 2014, pages 2295 to 2326. Calonico, Cattaneo, Max H. Farrell and Titiunik, "rdrobust: Software for regression-discontinuity designs", <cite>The Stata Journal</cite> 17(2), 2017, pages 372 to 404. Election results: Election Commission of India, statistical report 33, Constituency Wise Detailed Result, for the general elections of 2019 and 2024. Cattaneo, Brigham R. Frandsen and Titiunik, "Randomization inference in the regression discontinuity design: an application to party advantages in the U.S. Senate", <cite>Journal of Causal Inference</cite> 3(1), 2015, pages 1 to 24.</p>
   </div>
 </div>
 </div>
@@ -398,11 +401,21 @@ $('#srcCsv').addEventListener('click', () => { setSource(false); data = null; $(
 $('#bwMode').addEventListener('change', () => { $('#manualBw').hidden = $('#bwMode').value !== 'manual'; });
 $('#file').addEventListener('change', e => { const file = e.target.files[0]; if (!file) return; const rd = new FileReader(); rd.onload = () => { const rows = parseCSV(rd.result); csv = { head: rows[0].map(h => h.trim()), rows: rows.slice(1) }; const opts = csv.head.map((h, i) => `<option value="${i}">${esc(h)}</option>`).join(''); $('#colY').innerHTML = $('#colX').innerHTML = opts; $('#colY').disabled = $('#colX').disabled = false; if (csv.head.length > 1) $('#colY').value = 1; $('#status').textContent = `${csv.rows.length} rows read.`; }; rd.readAsText(file); });
 
+const EXAMPLES = {
+  'ls-won': { file: 'lok-sabha-2019-2024.csv', x: 'margin_2019', y: 'won_2024', xname: "Party's margin over the other leading party in 2019 (percentage points)", yname: 'Share of parties that won the seat in 2024',
+    note: 'Every Lok Sabha seat in 2019, and the two parties that came first and second in it. The running variable is the party\'s 2019 margin over the other, in percentage points of votes polled, so a party just above zero barely won. The outcome is whether the same party won the same seat in 2024. 982 observations from 509 seats. Assam and Jammu and Kashmir are left out because their seats were redrawn, and so are parties that split or merged between the elections. Results from the Election Commission of India.' },
+  'ls-share': { file: 'lok-sabha-2019-2024.csv', x: 'margin_2019', y: 'share_2024', xname: "Party's margin over the other leading party in 2019 (percentage points)", yname: "Party's share of votes polled in 2024 (%)",
+    note: 'The same 982 observations, with the party\'s share of votes polled in the seat in 2024 as the outcome, 0 where it did not contest.' },
+  'senate': { file: 'senate.csv', x: 'margin', y: 'vote', xname: 'Democratic margin of victory (percentage points)', yname: 'Democratic vote share next election (%)',
+    note: 'US Senate elections, 1914 to 2010, from Cattaneo, Frandsen and Titiunik (2015), as rdrobust distributes them. The running variable is the Democratic margin of victory; the outcome is the Democratic vote share in the next election for the same seat.' },
+};
 async function loadExample() {
-  try { const r = await fetch('senate.csv'); const rows = parseCSV(await r.text()); const h = rows[0].map(s => s.trim()); const xi = h.indexOf('margin'), yi = h.indexOf('vote');
-    data = { x: rows.slice(1).map(r => num(r[xi])), y: rows.slice(1).map(r => num(r[yi])), xname: 'Democratic margin of victory (percentage points)', yname: 'Democratic vote share next election (%)' }; run(); }
+  const ex = EXAMPLES[$('#exSel').value]; $('#exNote').textContent = ex.note;
+  try { const r = await fetch(ex.file); const rows = parseCSV(await r.text()); const h = rows[0].map(s => s.trim()); const xi = h.indexOf(ex.x), yi = h.indexOf(ex.y);
+    data = { x: rows.slice(1).map(r => num(r[xi])), y: rows.slice(1).map(r => num(r[yi])), xname: ex.xname, yname: ex.yname }; run(); }
   catch (e) { $('#out').innerHTML = '<div class="warn">The example data could not be loaded. Load a CSV of your own instead.</div>'; }
 }
+$('#exSel').addEventListener('change', () => { $('#cut').value = 0; loadExample(); });
 $('#go').addEventListener('click', () => {
   if ($('#paneCsv').classList.contains('on')) { if (!csv) { $('#status').textContent = 'Choose a file first.'; return; } const yi = +$('#colY').value, xi = +$('#colX').value; if (yi === xi) { $('#status').textContent = 'The outcome and the running variable must be different columns.'; return; }
     data = { x: csv.rows.map(r => num(r[xi])), y: csv.rows.map(r => num(r[yi])), xname: csv.head[xi], yname: csv.head[yi] }; }
@@ -426,7 +439,7 @@ function show(r, dropped) {
   const rb = r.robust, row = (name, t) => `<tr><td>${name}</td><td>${f(t.coef)}</td><td>${f(t.se)}</td><td>${f(t.z, 2)}</td><td>${fp(t.p)}</td><td>${f(t.lo)} to ${f(t.hi)}</td></tr>`;
   const sig = rb.lo > 0 || rb.hi < 0;
   $('#out').innerHTML = `<span class="stat"><b>${f(rb.coef)}</b><span>jump at the cutoff (bias-corrected)</span></span><span class="stat"><b>${f(rb.lo)} to ${f(rb.hi)}</b><span>95% robust confidence interval</span></span><span class="stat"><b>${fp(rb.p)}</b><span>robust p-value</span></span>
-  <p class="note">The outcome is ${f(rb.coef)} higher just at or above the cutoff than just below it, after the bias correction. The robust interval ${sig ? 'excludes zero' : 'includes zero, so the data cannot rule out no jump'}. The conventional estimate, without the correction, is ${f(r.conventional.coef)}.</p>
+  <p class="note">The outcome is ${f(Math.abs(rb.coef))} ${rb.coef >= 0 ? 'higher' : 'lower'} just at or above the cutoff than just below it, after the bias correction. The robust interval ${sig ? 'excludes zero' : 'includes zero, so the data cannot rule out no jump'}. The conventional estimate, without the correction, is ${f(r.conventional.coef)}.</p>
   ${r.mass ? `<div class="warn">Many observations share a value of the running variable (${Math.round(100 * r.massShare[0])}% below the cutoff and ${Math.round(100 * r.massShare[1])}% above). As rdrobust does, the pilot bandwidths were widened to include at least ten distinct values on each side. With a discrete running variable, the estimate is an extrapolation to the cutoff from the nearest values, and the local randomisation approach of Cattaneo, Frandsen and Titiunik may suit it better.</div>` : ''}
   ${Math.min(r.Nh[0], r.Nh[1]) < 30 ? `<div class="warn">Fewer than 30 observations lie within h on one side (${r.Nh[0]} below, ${r.Nh[1]} above). The interval is unlikely to be reliable.</div>` : ''}
   ${dropped ? `<p class="mini">${dropped} rows with a missing outcome or running variable were left out.</p>` : ''}

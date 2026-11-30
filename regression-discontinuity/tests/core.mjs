@@ -3,7 +3,8 @@
 //   node regression-discontinuity/tests/core.mjs
 //
 // rdrobust-reference.json holds what rdrobust 2.1.1 (Python) returns, with
-// its defaults, on six data sets:
+// its defaults, on seven data sets:
+//   - the Lok Sabha 2019 to 2024 example the page opens on, with both outcomes;
 //   - the US Senate elections data rdrobust ships (Cattaneo, Frandsen and
 //     Titiunik 2015), with the bandwidths selected and with three pairs of
 //     bandwidths given;

@@ -283,7 +283,7 @@
         <article class="card" id="rd">
             <div class="doodle"><svg viewBox="0 0 64 64" filter="url(#wobble)"><path d="M10 54h44M10 54V10"/><path d="M32 12v42" stroke-dasharray="3 3"/><path d="M12 44l20-8"/><path d="M32 26l20-10"/><circle cx="18" cy="42" r="2"/><circle cx="26" cy="38" r="2"/><circle cx="38" cy="24" r="2"/><circle cx="46" cy="19" r="2"/></svg></div>
             <h3><a href="regression-discontinuity/">Regression Discontinuity</a><span class="badge b-research">Research</span></h3>
-            <p class="summary">The jump in an outcome at a threshold, such as a test score, an age or a vote share. A local linear fit on each side at the MSE-optimal bandwidth, with the robust bias-corrected interval, as the rdrobust package computes it. Load a CSV or use the US Senate example.</p>
+            <p class="summary">The jump in an outcome at a threshold, such as a test score, an age or a vote share. A local linear fit on each side at the MSE-optimal bandwidth, with the robust bias-corrected interval, as the rdrobust package computes it. Load a CSV, or start from the Lok Sabha example: did a party that barely won a seat in 2019 hold it in 2024?</p>
             <p class="tech">Calonico, Cattaneo and Titiunik (2014) · mserd bandwidth · nearest-neighbour variance · GPL-3.0 port of rdrobust</p>
             <p class="dates">First committed November 2026.</p>
             <span class="open">Open the tool →</span>
@@ -293,7 +293,7 @@
                 <li>A JavaScript port of rdrobust 2.1.1's default path: sharp design, local linear with a triangular kernel, the three-step MSE-optimal common bandwidth with regularisation on standardised variables, nearest-neighbour residuals with three matches, and the mass-point adjustment.</li>
                 <li>The bias correction subtracts a local quadratic estimate of the bias at bandwidth b, and the robust standard error includes the variance of that correction.</li>
                 <li>A table of estimates at half to twice the selected bandwidth, and a chart of counts near the cutoff.</li>
-            </ul><span class="verified">Verified: bandwidths, all three estimates, standard errors, p-values and intervals match rdrobust 2.1.1 to 1e-8 on six data sets: the US Senate data, a simulated design, integer test scores with heavy ties, data with ties just under rdrobust's mass-point threshold, a sparse discrete running variable and a straight line where a pilot bandwidth is capped.</span></div>
+            </ul><span class="verified">Verified: bandwidths, all three estimates, standard errors, p-values and intervals match rdrobust 2.1.1 to 1e-8 on seven data sets: Lok Sabha seats from 2019 to 2024, the US Senate data, a simulated design, integer test scores with heavy ties, data with ties just under rdrobust's mass-point threshold, a sparse discrete running variable and a straight line where a pilot bandwidth is capped.</span></div>
             <div class="limits"><b>Known limits.</b> Sharp designs only: no fuzzy or kink designs, covariates, clusters, weights, other kernels or other bandwidth rules. The density chart is a picture and not the Cattaneo, Jansson and Ma test. The bins in the plot are for display. The code is GPL-3.0 because it ports rdrobust; the rest of the site is MIT.</div>
         </article>
     </div>

@@ -392,13 +392,19 @@ landing card. The owner chose this over a clean-room rewrite. Do not copy code
 out of that directory into an MIT tool. Only the sharp design with rdrobust's
 defaults is ported: p = 1, q = 2, triangular kernel, `mserd`, `vce = "nn"` with
 three matches, `masspoints = "adjust"`, `stdvars = True`. The suite compares
-every number with `tests/rdrobust-reference.json` on six data sets to 1e-8,
+every number with `tests/rdrobust-reference.json` on seven data sets to 1e-8,
 including two built so that the ten-distinct-values rule and the cap on the
 bias pilot bind. Twenty-one injected faults fail it. Two clamps are untested
 because nothing realistic reaches them: the range cap on the first pilot
 bandwidth (it binds only below about eight observations) and the
-ten-values floor on the bias pilot d (d always comes out wider). `senate.csv`
-is rdrobust's own example data, cut to four columns. To regenerate the
+ten-values floor on the bias pilot d (d always comes out wider). The page opens on `lok-sabha-2019-2024.csv`, built by
+`tools/build_lok_sabha.py` from ECI report 33 for 2019 (the owner downloaded
+it; ECI refuses automated requests, and its SHA-256 is in the script) and
+for 2024 (via in-rolls/eci_results at c4d63a03). Match seats within a state:
+three seat names (Aurangabad, Maharajganj, Hamirpur) exist in two states, and
+a first draft that matched on the name alone paired the wrong seats. `senate.csv`
+is rdrobust's own example data, cut to four columns, and stays as the second
+example. To regenerate the
 reference, install rdrobust in a scratch environment and rerun the cases the
 test names; numpy draws the simulated fixtures, which are committed.
 
