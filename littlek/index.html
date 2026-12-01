@@ -3325,7 +3325,23 @@
       ["one","two","there","where"]
     ];
 
-    /* decodable readers: each only uses sounds taught by that stage */
+    /* decodable readers: each only uses sounds taught by that stage
+     *
+     * "Decodable" here means every word on a page is either spelt with
+     * graphemes the path has already taught, or is one of TRICKY_WORDS, which
+     * are learned by sight. The comprehension questions are not held to that:
+     * an adult reads them, and the 🔊 button says them.
+     *
+     * Six of these books used to reach past their stage, in the same way
+     * module 3 did. "Dad and Sam got home" put a magic e in a module 4 book,
+     * six modules before magic e is taught. The module 7 book, whose whole
+     * subject is sh and ch, opened on "the sea" and closed on "sails", both
+     * vowel teams from module 10, and the module 9 book had "flew", "bird"
+     * and "rain". littlek/tests/sequence.mjs now checks all six stages.
+     *
+     * Each stage has at least two books, because lsBook picks one at random
+     * and a stage holding one book hands back the same story every time.
+     */
     const READERS = {
       // Every word here is inside satpinckehrmdgo, the letters taught by the
       // end of module 4. "bag", "van", "what", "fun" and "day" were in these
@@ -3336,12 +3352,12 @@
         qs: [["Where did the cat sit?","mat","on a mat","on the mat"], ["Who ran first?","rat","the rat"]]
       }, {
         title: "Dad and the Map",
-        pages: ["Dad has a map.", "The map is in a tin.", "Dad can tap the map.", "Sam has a red cap.", "Sam and Dad ran.", "Dad and Sam got home."],
+        pages: ["Dad has a map.", "The map is in a tin.", "Dad can tap the map.", "Sam has a red cap.", "Sam and Dad ran.", "Dad and Sam got to the den."],
         qs: [["Where is the map?","tin","in a tin","in the tin"], ["What does Sam have?","cap","a red cap","a cap"]]
       }],
       cvc_all: [{
         title: "The Big Red Bus",
-        pages: ["A big red bus.", "Ten men get on the bus.", "The bus is hot.", "A dog sat on a rug.", "The pup can run.", "Stop! The bus is here."],
+        pages: ["A big red bus.", "Ten men get on the bus.", "The bus is hot.", "A dog sat on a rug.", "The pup can run.", "Stop! Get off the bus."],
         qs: [["What colour is the bus?","red"], ["How many men get on?","ten","10"]]
       }, {
         title: "Pip the Pup",
@@ -3350,23 +3366,55 @@
       }],
       digraph: [{
         title: "The Ship and the Fish",
-        pages: ["A ship is on the sea.", "A fish swims up.", "The fish is thin.", "A chick sits on the ship.", "The chick and the fish chat.", "The ship sails on."],
+        pages: ["A ship is in the dock.", "A fish pops up.", "The fish is thin.", "A chick sits on the ship.", "The chick and the fish chat.", "Then the ship went on."],
         qs: [["Who sits on the ship?","chick","the chick"], ["What is the fish like?","thin"]]
+      }, {
+        title: "The Chick in the Shed",
+        pages: ["A chick ran in the shed.", "It was dim in the shed.", "A duck sat on a sack.", "The chick had a long chat.", "The duck did not chat back.", "The duck had a nap, not a chat!"],
+        qs: [["Who ran in the shed?","chick","a chick","the chick"], ["Why did the duck not chat?","nap","it had a nap","asleep"]]
+      }, {
+        title: "The Fish and the Rock",
+        pages: ["A fish swam up to a rock.", "The rock did not shift.", "The fish hit it with a thump.", "That rock is big, said the fish.", "A crab ran up to help.", "They shifted it with a thud!"],
+        qs: [["What would not shift?","rock","the rock"], ["Who ran up to help?","crab","a crab","the crab"]]
       }],
       blend: [{
         title: "The Frog and the Drum",
-        pages: ["A frog sat on a stump.", "He had a small drum.", "Bang! went the drum.", "The birds took a jump.", "Stop, said the frog.", "Let us sing a song."],
-        qs: [["What did the frog have?","drum","a drum","a small drum"], ["What did the birds do?","jump","took a jump"]]
+        pages: ["A frog sat on a stump.", "He had a small drum.", "Bang! went the drum.", "The ducks did a big jump.", "Stop, said the frog.", "Let us sing a song."],
+        qs: [["What did the frog have?","drum","a drum","a small drum"], ["What did the ducks do?","jump","a big jump","jumped"]]
+      }, {
+        title: "The Nest in the Tent",
+        pages: ["A small nest sat in a tent.", "Six eggs slept in the nest.", "A strong wind went past.", "The tent went flap, flap, flap.", "The nest held fast.", "Then the eggs went crack!"],
+        qs: [["How many eggs were in the nest?","six","6"], ["What went past the tent?","wind","a strong wind","the wind"]]
+      }, {
+        title: "Stamp and Spin",
+        pages: ["Stand up and stamp!", "Clap and spin and jump.", "Twist and bend and stand still.", "Skip to the steps and back.", "Stop! Rest on the grass.", "That was a splendid romp."],
+        qs: [["What do you do on the grass?","rest","you rest","sit"], ["Where do you skip to?","steps","the steps","to the steps"]]
       }],
       magic_e: [{
         title: "The Kite and the Lake",
-        pages: ["Jane made a kite.", "She ran to the lake.", "The kite rose up.", "It flew like a bird.", "Then came the rain.", "Jane came home with a smile."],
+        pages: ["Jane made a kite.", "She ran to the lake.", "The kite rose up.", "It rode on the wind.", "Then came a big gust.", "Jane came home with a smile."],
         qs: [["What did Jane make?","kite","a kite"], ["Where did she run?","lake","to the lake"]]
+      }, {
+        title: "Five Mice and a Hole",
+        pages: ["Five mice made a home.", "The home was a hole in a pine.", "Mike the mole came to dine.", "He gave them a ripe lime.", "The mice ate the whole lime.", "Time to nap, said Mike."],
+        qs: [["Where was the home?","hole","a hole in a pine","in a pine"], ["What did Mike give them?","lime","a ripe lime","a lime"]]
+      }, {
+        title: "The Cake Mistake",
+        pages: ["Kate made a cake.", "She put in five limes.", "The cake was not nice.", "Dave gave it a taste.", "He made a face!", "Next time, said Kate, just one lime."],
+        qs: [["Who made the cake?","kate"], ["How many limes went in?","five","5"]]
       }],
       teams: [{
         title: "Rain on the Road",
-        pages: ["The rain fell on the road.", "A goat stood by a tree.", "A snail went slow.", "The green leaf was wet.", "Soon the sun came out.", "What a bright day!"],
-        qs: [["Which animal went slow?","snail","the snail"], ["What came out at the end?","sun","the sun"]]
+        pages: ["The rain fell on the road.", "A goat stood near a tree.", "A snail went slow.", "The green leaf was wet.", "Soon the sun came up.", "The goat went home down the road."],
+        qs: [["Which animal went slow?","snail","the snail"], ["What came up at the end?","sun","the sun"]]
+      }, {
+        title: "The Green Boat",
+        pages: ["We keep a green boat.", "It sails on the deep sea.", "Today we see a seal.", "The seal eats a meal of eels.", "Soon the moon is up.", "We row the boat home."],
+        qs: [["What colour is the boat?","green"], ["What does the seal eat?","eels","a meal of eels","eels for a meal"]]
+      }, {
+        title: "A Day by the Sea",
+        pages: ["Today is a fine day.", "We go down to the sea.", "I need my big green pail.", "Jean and I dig in the sand.", "We see a crab in a pool.", "Then we eat and go home."],
+        qs: [["Where do we go?","sea","to the sea","the sea"], ["What do we see in the pool?","crab","a crab"]]
       }]
     };
 
