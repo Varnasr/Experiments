@@ -555,6 +555,22 @@ commit `index.html`.
   per-subject comparison and `alab/tests/board.mjs`, which pins the two
   subjects where the app and the board disagree.
 
+- **`web-push` 4.0.0 breaks both push functions, and no import style works on
+  both majors.** `netlify/functions/push-cron.mjs` and `push-subscribe.mjs`
+  do `import webpush from "web-push"`. Version 4.0.0 migrated the package to
+  ESM and dropped the default export, so that line throws
+  `SyntaxError: The requested module 'web-push' does not provide an export
+  named 'default'` at module load, before any handler runs. Switching to
+  named imports does not make it portable: on 3.6.7, which is CommonJS, node
+  detects neither `setVapidDetails` nor `sendNotification` as a named export
+  and the import throws the matching error. Both were tested, on node 22,
+  against each version. `package.json` pins `^3.6.7`, so nothing pulls 4.x
+  today; the hazard is a dependency sweep or a `web-push@latest`. Nothing in
+  this repository exercises the push path, so it would fail silently and only
+  a missing notification would show it. Bump the major and the two import
+  lines in the same commit, and send one notification from the deployed
+  function afterwards.
+
 - **Inline event handlers work here only because `script-src` carries
   `'unsafe-inline'`.** Two of them, both in `library-builder`.
   Tighten that to a nonce or a hash and both stop firing with nothing on
