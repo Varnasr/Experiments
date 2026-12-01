@@ -555,6 +555,22 @@ commit `index.html`.
   per-subject comparison and `alab/tests/board.mjs`, which pins the two
   subjects where the app and the board disagree.
 
+- **`web-push` 4.0.0 breaks both push functions, and no import style works on
+  both majors.** `netlify/functions/push-cron.mjs` and `push-subscribe.mjs`
+  do `import webpush from "web-push"`. Version 4.0.0 migrated the package to
+  ESM and dropped the default export, so that line throws
+  `SyntaxError: The requested module 'web-push' does not provide an export
+  named 'default'` at module load, before any handler runs. Switching to
+  named imports does not make it portable: on 3.6.7, which is CommonJS, node
+  detects neither `setVapidDetails` nor `sendNotification` as a named export
+  and the import throws the matching error. Both were tested, on node 22,
+  against each version. `package.json` pins `^3.6.7`, so nothing pulls 4.x
+  today; the hazard is a dependency sweep or a `web-push@latest`. Nothing in
+  this repository exercises the push path, so it would fail silently and only
+  a missing notification would show it. Bump the major and the two import
+  lines in the same commit, and send one notification from the deployed
+  function afterwards.
+
 - **Inline event handlers work here only because `script-src` carries
   `'unsafe-inline'`.** Two of them, both in `library-builder`.
   Tighten that to a nonce or a hash and both stop firing with nothing on
@@ -662,6 +678,43 @@ The two old folder names are written in exactly two redirect rules in
 are still in the commit history; rewriting it is the owner's decision and has
 not been taken. Do not write either name in a file, a commit message or a
 pull request.
+
+## Six thousand lines stopped being checked, and the app ran the same
+
+`"use strict"` is a directive only while nothing but string literals comes
+before it. One statement above it and the whole script is sloppy again, with
+nothing to show for it: a mistyped name makes a global instead of throwing,
+and `this` in a plain function becomes window.
+
+`littlek` lost strict mode that way. The storage migration that moves progress
+from the old key prefix was added above the directive, so from then until
+1 December 2026 the 6,000 lines below it ran unchecked. Every check in this
+repository stayed green, the page rendered, all 162 lessons generated. The
+directive is the first statement again and the migration sits under it.
+
+`scripts/check-inline-js.mjs` pins it, and lets node do the parsing, because
+reading the text means knowing a brace in a regex from a brace in a block. Two
+questions: is the directive at the script's top level, which is true only when
+everything before it parses on its own; and is the script actually strict,
+which `with({}){}` answers, since it is a SyntaxError in strict mode and legal
+outside it. **A hand-written scanner got this wrong in the obvious way.** The
+first version reported `regression-discontinuity`, where `'use strict'` is the
+first statement inside `const RD = (() => { ... })` and is a correct
+function-level directive.
+
+Four faults were injected. A statement above the directive fails. A
+function-level directive does not, which is the false positive above. The
+unescaped `</script` the file already caught still fails. Deleting the
+directive outright does not fail, on purpose: no directive means none was
+intended, and the check finds a directive that is not working rather than the
+absence of one.
+
+Restoring it was verified in a browser, because six weeks of sloppy mode is
+long enough to write code that needs it: all 162 lesson generators run and
+return questions, the worksheet marks, flashcards open, the course map lists
+71 modules, and a lesson, the daily five and Surprise me all render. Strict
+mode was confirmed from outside the script by reading `.caller` on one of its
+functions, which throws a TypeError only when the function is strict.
 
 ## The reading-font button was missing on both app domains
 
