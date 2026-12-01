@@ -1380,6 +1380,15 @@
   </div>
 
   <script>
+    /* This stays the first statement in the script. A "use strict" is only a
+       directive while nothing but string literals precedes it, so one line of
+       code above it turns the whole file back into sloppy mode, silently: a
+       mistyped name becomes a global instead of throwing, and `this` in a
+       plain function becomes window. The storage migration below was added
+       above it once, and 6,000 lines stopped being checked with nothing to
+       show for it. */
+    "use strict";
+
     /* The name is typed once into the Name field and kept on this device.
        Saved progress from before the storage keys were renamed is moved
        across here, before anything reads it. */
@@ -1395,7 +1404,6 @@
     let KID = "";
     try { KID = (localStorage.getItem("lk-student-name") || "").trim(); } catch (e) {}
     if (!KID) KID = "Ravi";
-    "use strict";
 
     /* ================= helpers ================= */
     const $ = id => document.getElementById(id);

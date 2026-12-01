@@ -663,6 +663,43 @@ are still in the commit history; rewriting it is the owner's decision and has
 not been taken. Do not write either name in a file, a commit message or a
 pull request.
 
+## Six thousand lines stopped being checked, and the app ran the same
+
+`"use strict"` is a directive only while nothing but string literals comes
+before it. One statement above it and the whole script is sloppy again, with
+nothing to show for it: a mistyped name makes a global instead of throwing,
+and `this` in a plain function becomes window.
+
+`littlek` lost strict mode that way. The storage migration that moves progress
+from the old key prefix was added above the directive, so from then until
+1 December 2026 the 6,000 lines below it ran unchecked. Every check in this
+repository stayed green, the page rendered, all 162 lessons generated. The
+directive is the first statement again and the migration sits under it.
+
+`scripts/check-inline-js.mjs` pins it, and lets node do the parsing, because
+reading the text means knowing a brace in a regex from a brace in a block. Two
+questions: is the directive at the script's top level, which is true only when
+everything before it parses on its own; and is the script actually strict,
+which `with({}){}` answers, since it is a SyntaxError in strict mode and legal
+outside it. **A hand-written scanner got this wrong in the obvious way.** The
+first version reported `regression-discontinuity`, where `'use strict'` is the
+first statement inside `const RD = (() => { ... })` and is a correct
+function-level directive.
+
+Four faults were injected. A statement above the directive fails. A
+function-level directive does not, which is the false positive above. The
+unescaped `</script` the file already caught still fails. Deleting the
+directive outright does not fail, on purpose: no directive means none was
+intended, and the check finds a directive that is not working rather than the
+absence of one.
+
+Restoring it was verified in a browser, because six weeks of sloppy mode is
+long enough to write code that needs it: all 162 lesson generators run and
+return questions, the worksheet marks, flashcards open, the course map lists
+71 modules, and a lesson, the daily five and Surprise me all render. Strict
+mode was confirmed from outside the script by reading `.caller` on one of its
+functions, which throws a TypeError only when the function is strict.
+
 ## The reading-font button was missing on both app domains
 
 Both family apps load `../js/dyslexia-font.js`. At `idealogworks.foo/littlek/` that is `/js/dyslexia-font.js` and it loads. At `littlek.in/` and `alab.cloud/` the same address fell under the rule that rewrites the whole domain into the app's folder, so the script and the OpenDyslexic files answered 404 and the button never appeared. Found on 21 November 2026 by fetching the live domains; every test and axe run serves the apps at `/littlek/` and `/alab/`, where it works, so nothing here could see it. `netlify.toml` now rewrites `/js/*` and `/fonts/*` on each domain to the repository root, above the catch-all. A hostname rule cannot be tried on a deploy preview: check the two live addresses after a deploy. Anything else an app loads from outside its own folder needs the same pair of rules.
