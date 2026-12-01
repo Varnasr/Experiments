@@ -31,7 +31,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / 'scripts/seo/tools.json').read_text(encoding='utf-8'))
@@ -40,6 +40,7 @@ ORIGIN = SITE['origin'].rstrip('/')
 
 HEAD_RE = re.compile(r'\n?[ \t]*<!-- seo:start -->.*?<!-- seo:end -->', re.S)
 SHARE_RE = re.compile(r'[ \t]*<!-- share:start -->.*?<!-- share:end -->\n?', re.S)
+CONTACT_RE = re.compile(r'[ \t]*<!-- contact:start -->.*?<!-- contact:end -->\n?', re.S)
 # The home page carried three hand-written Open Graph tags before this script.
 OLD_OG_RE = re.compile(r'\n[ \t]*<meta property="og:(?:title|description|type)" content="[^"]*">')
 DESC_RE = re.compile(r'<meta name="description" content="([^"]*)">')
@@ -63,6 +64,22 @@ CSS = (
     '.xshare [hidden]{display:none!important}'
     '@media print{.xshare{display:none}}'
 )
+
+# The contact line sits under the share row on every tool page, so it carries
+# its own fixed colours like the row does: #382280 on #f5f1fa is 11.6:1, and
+# the links are underlined so colour is not the only cue. The landing page
+# carries neither the line nor its style: it is the notebook's index, and its
+# footer links idealog.works, where the consulting practice is described.
+CSS_CONTACT = (
+    '.xcontact{box-sizing:border-box;width:calc(100% - 2rem);max-width:960px;margin:0 auto 1.5rem;'
+    'padding:.85rem 1rem;background:#f5f1fa;border:1px solid #e6e3ec;border-radius:12px;'
+    'font:400 15px/1.5 "Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;'
+    'color:#382280;text-align:center}'
+    '.xcontact a{color:#382280;font-weight:600;text-decoration:underline;text-underline-offset:2px}'
+    '.xcontact a:focus-visible{outline:3px solid #ff9911;outline-offset:2px}'
+    '@media print{.xcontact{display:none}}'
+)
+DOMAIN = ORIGIN.split('://', 1)[-1]
 
 # Copy link needs a script; without one the button stays hidden and the three
 # links still work, because each is a plain address.
@@ -91,6 +108,14 @@ def pages():
             'image': f"{ORIGIN}/og/{t['dir']}.jpg", 'home': False,
             'share_at': t.get('share_at', 'footer'),
         }
+    # Pages at the root that are not tools, such as How it's built. They take
+    # the home card for their preview and are listed in the sitemap.
+    for g in CFG.get('pages', []):
+        yield {
+            'path': ROOT / g['file'], 'url': f"{ORIGIN}/{g['file']}",
+            'name': g['name'], 'tagline': g['tagline'],
+            'image': f'{ORIGIN}/og/home.jpg', 'home': False, 'page': True,
+        }
 
 
 def ld(p, desc):
@@ -101,6 +126,12 @@ def ld(p, desc):
             'url': p['url'], 'description': desc, 'author': author, 'image': p['image'],
             'hasPart': [{'@type': 'WebApplication', 'name': t['name'],
                          'url': t.get('canonical') or f"{ORIGIN}/{t['dir']}/"} for t in CFG['tools']],
+        }
+    elif p.get('page'):
+        data = {
+            '@context': 'https://schema.org', '@type': 'WebPage', 'name': p['name'],
+            'url': p['url'], 'description': desc, 'image': p['image'], 'author': author,
+            'isPartOf': {'@type': 'WebSite', 'name': SITE['name'], 'url': ORIGIN + '/'},
         }
     else:
         data = {
@@ -137,12 +168,12 @@ def head_block(p, desc):
         f'<script type="application/ld+json">{ld(p, desc)}</script>',
     ]
     if not p['home']:
-        tags.append(f'<style>{CSS}</style>')
+        tags.append(f'<style>{CSS + CSS_CONTACT}</style>')
     return '\n<!-- seo:start -->\n' + '\n'.join(tags) + '\n<!-- seo:end -->'
 
 
 def share_block(p):
-    what = 'this tool'
+    what = 'this page' if p.get('page') else 'this tool'
     text = f"{p['name']}: {p['tagline']}"
     wa = 'https://wa.me/?text=' + quote(f"{text}\n{p['url']}", safe='')
     li = 'https://www.linkedin.com/sharing/share-offsite/?url=' + quote(p['url'], safe='')
@@ -161,10 +192,27 @@ def share_block(p):
     )
 
 
+def contact_block(p):
+    # The page's own domain: the canonical host for the two apps that serve from
+    # their own domain, the site's otherwise.
+    DOMAIN = urlsplit(p['url']).netloc
+    mail = f'mailto:hello@pinpointventures.in?subject=Enquiry%20from%20{DOMAIN}'
+    wa = ('https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20'
+          f'{DOMAIN}.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement.')
+    return (
+        '<!-- contact:start -->\n'
+        '<p class="xcontact">Need help setting out your story, what sets your work apart, the context, '
+        'the return on investment and the projections? Pinpoint Ventures can help. Write to '
+        f'<a href="{a(mail)}">hello@pinpointventures.in</a> or message on '
+        f'<a href="{a(wa)}" target="_blank" rel="noopener">WhatsApp</a>.</p>\n'
+        '<!-- contact:end -->\n'
+    )
+
+
 SCRIPT_RE = re.compile(r'<script\b.*?</script>', re.S)
 
 
-def insert_share(p, out):
+def insert_share(p, out, block):
     """Put the share row just above the page's footer, so it reads as part of
     the page rather than trailing after the credits. Every tool has exactly one
     real <footer>; a <footer> inside a <script> is a document the tool builds
@@ -174,7 +222,7 @@ def insert_share(p, out):
     spans = [(m.start(), m.end()) for m in SCRIPT_RE.finditer(out)]
     real = [m.start() for m in re.finditer(r'<footer\b', out)
             if not any(a <= m.start() < b for a, b in spans)]
-    # kundendu-worksheets keeps its footer inside the control panel, where a
+    # littlek keeps its footer inside the control panel, where a
     # share row lands among the worksheet settings; tools.json sends it to the end.
     if p.get('share_at') == 'end':
         real = []
@@ -185,17 +233,18 @@ def insert_share(p, out):
         indent = out[i:real[0]]
         if indent.strip():
             i, indent = real[0], ''
-        return out[:i] + indent + share_block(p).replace('\n', '\n' + indent).rstrip(' ') + out[i:]
+        return out[:i] + indent + block.replace('\n', '\n' + indent).rstrip(' ') + out[i:]
     i = out.rfind('</body>')
     if i < 0 or out[i:].replace('\n', '').replace(' ', '') not in ('</body></html>', '</body>'):
         raise SystemExit(f'{rel}: the last </body> is not the end of the document')
-    return out[:i] + share_block(p) + out[i:]
+    return out[:i] + block + out[i:]
 
 
 def render(p):
     src = p['path'].read_text(encoding='utf-8')
     out = HEAD_RE.sub('', src)
     out = SHARE_RE.sub('', out)
+    out = CONTACT_RE.sub('', out)
     if p['home']:
         out = OLD_OG_RE.sub('', out)
     m = DESC_RE.search(out)
@@ -203,13 +252,14 @@ def render(p):
         raise SystemExit(f"{p['path'].relative_to(ROOT)}: no <meta name=\"description\">, so no place to put the tags")
     desc = html.unescape(m.group(1))
     out = out[:m.end()] + head_block(p, desc) + out[m.end():]
-    if not p['home']:
-        out = insert_share(p, out)
-    return out
+    if p['home']:
+        return out
+    return insert_share(p, out, share_block(p) + contact_block(p))
 
 
 def sitemap():
-    urls = [ORIGIN + '/'] + [f"{ORIGIN}/{t['dir']}/" for t in CFG['tools'] if not t.get('canonical')]
+    urls = ([ORIGIN + '/'] + [f"{ORIGIN}/{t['dir']}/" for t in CFG['tools'] if not t.get('canonical')]
+            + [f"{ORIGIN}/{g['file']}" for g in CFG.get('pages', [])])
     body = ''.join(f'  <url><loc>{html.escape(u)}</loc></url>\n' for u in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + '</urlset>\n')

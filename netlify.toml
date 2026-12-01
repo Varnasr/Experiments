@@ -67,6 +67,23 @@
   status = 301
   force = true
 
+# The app loads ../js/dyslexia-font.js, which at this domain's root is /js/…,
+# and that script loads /fonts/…. Both live at the repository root, outside the
+# app's folder, so the catch-all below sent them to a path that does not exist
+# and the reading-font button never appeared here (404 until 21 November 2026).
+# These two must stay above the catch-all.
+[[redirects]]
+  from = "https://alab.cloud/js/*"
+  to = "/js/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://alab.cloud/fonts/*"
+  to = "/fonts/:splat"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "https://alab.cloud/*"
   to = "/alab/:splat"
@@ -74,7 +91,7 @@
   force = true
 
 # ---- earlier paths for the same app, both shared before it was renamed ----
-# The Class 8 science lab and the Agastya lab were two takes on the same thing;
+# The Class 8 science lab and an earlier lab under another name were two takes on the same thing;
 # they are now one app. 301 because the merge is permanent, and the old path was
 # shared before the merge.
 [[redirects]]
@@ -89,6 +106,15 @@
   status = 301
   force = true
 
+# ---- the Class 1 app's folder was renamed on 12 November 2026 ----
+# The old address was shared, so it answers 301. This rule and the one above
+# it are the only places the two old folder names are still written.
+[[redirects]]
+  from = "/kundendu-worksheets/*"
+  to = "/littlek/:splat"
+  status = 301
+  force = true
+
 # ---- littlek.in: serve the worksheet app at the domain root ----
 # www → apex
 [[redirects]]
@@ -97,12 +123,29 @@
   status = 301
   force = true
 
-# rewrite (not redirect): littlek.in/* serves kundendu-worksheets/* — the app owns the domain root.
+# rewrite (not redirect): littlek.in/* serves littlek/* — the app owns the domain root.
 # Relative `to` is Netlify's documented hostname-rewrite form; an absolute same-host `to`
 # re-enters rule processing and loops.
+# The app loads ../js/dyslexia-font.js, which at this domain's root is /js/…,
+# and that script loads /fonts/…. Both live at the repository root, outside the
+# app's folder, so the catch-all below sent them to a path that does not exist
+# and the reading-font button never appeared here (404 until 21 November 2026).
+# These two must stay above the catch-all.
+[[redirects]]
+  from = "https://littlek.in/js/*"
+  to = "/js/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://littlek.in/fonts/*"
+  to = "/fonts/:splat"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "https://littlek.in/*"
-  to = "/kundendu-worksheets/:splat"
+  to = "/littlek/:splat"
   status = 200
   force = true
 

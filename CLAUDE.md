@@ -2,9 +2,9 @@
 
 Shared engineering standard: @.claude/engineering-standards.md. It applies to all work in this repository. This file adds what is specific to the project, and wins where the two disagree.
 
-Twenty-one browser tools for development economics, law and data work, each a
-self-contained page: causal workbench, RCT planner, poverty and inequality,
-wage gap, women's indicators, heat exposure, air quality, court translator,
+Thirty browser tools for development economics, law and data work, each a
+self-contained page: causal workbench, regression discontinuity, RCT planner, sampling design, trial checks, poverty and inequality,
+wage gap, fiscal incidence, multidimensional poverty, women's indicators, heat exposure, air quality, court translator,
 court filing formatter, petition builder, statutory interest, land acquisition,
 library builder and the rest. No build step. Deployed to GitHub Pages and to
 Netlify.
@@ -18,6 +18,20 @@ node scripts/axe.mjs               # accessibility over every page, run by CI
 node scripts/axe.mjs --all         # also list the moderate and minor findings
 node scripts/axe.mjs --page wage-gap/index.html
 python3 scripts/bind-labels.py     # report labels bound to nothing; --write to fix
+python3 scripts/seo.py             # head tags, share row, contact line; --check in CI
+python3 scripts/card-dates.py      # months on the landing cards, from git; --check in CI
+node sampling-design/tests/core.mjs  # the sampling arithmetic against outside values, run by CI
+node fiscal-incidence/tests/core.mjs # the incidence arithmetic against outside values, run by CI
+node trial-checks/tests/core.mjs     # multiple-testing and bounds arithmetic, run by CI
+node mpi-calculator/tests/core.mjs   # the Alkire-Foster arithmetic, run by CI
+node causal-workbench/tests/core.mjs # TWFE, wild cluster bootstrap and Bacon decomposition, run by CI
+node robustness-value/tests/core.mjs # robustness value against the Darfur numbers and scipy, run by CI
+node care-valuation/tests/core.mjs   # the valuation, and the data file against MoSPI's figures, run by CI
+node anthro-zscores/tests/core.mjs   # z-scores against 360 values WHO prints, run by CI
+node rupee-converter/tests/core.mjs  # CPI and PPP conversions, and the data file against its CSVs, run by CI
+node poverty-inequality/tests/core.mjs # Lorenz fits and measures against Pareto closed forms and PIP, run by CI
+node wage-gap/tests/core.mjs          # regressions and decompositions against statsmodels, run by CI
+node regression-discontinuity/tests/core.mjs # the rdrobust port against rdrobust 2.1.1, run by CI
 python3 -m http.server 8000        # then open http://localhost:8000
 ```
 
@@ -36,7 +50,7 @@ Content-Security-Policy you see locally is no policy at all.
 either. **`court-translator` calls a Netlify function**, and it calls it by its
 absolute address, `https://varnasr-experiments.netlify.app/.netlify/functions/court-translate`,
 so the Pages copy translates too. The function calls Sarvam AI for translation
-and Groq for refinement. `kundendu-worksheets` calls `/.netlify/functions/tts`
+and Groq for refinement. `littlek` calls `/.netlify/functions/tts`
 (Sarvam's Bulbul voice) by a relative path, so read-aloud works only on Netlify
 and on littlek.in.
 
@@ -54,7 +68,7 @@ October every refinement failed and the page showed Sarvam's raw output with a
 small note. It is `openai/gpt-oss-120b` now, Groq's named replacement, with
 `reasoning_effort: "low"` and `include_reasoning: false`. Sarvam renamed the
 text-to-speech field `target_language_code` to `language_code` and answers the
-old name with a 400, which left every read-aloud button in Kundendu silent.
+old name with a 400, which left every read-aloud button in the Class 1 app silent.
 Check both models against console.groq.com/docs/deprecations and
 docs.sarvam.ai when touching either function.
 
@@ -75,7 +89,7 @@ Two traps found while doing it, both worth not rediscovering:
 
 - **`window.open` is a navigation, not a fetch.** `connect-src` does not govern
   it. A check matching a bare `.open(` reports
-  `https://docs.new` in `kundendu-worksheets` as a violation, and it is not one.
+  `https://docs.new` in `littlek` as a violation, and it is not one.
 - **`tessdata.projectnaptha.com` appears in no file and is load-bearing.**
   `court-translator` calls `Tesseract.createWorker('hin', 1, {...})` with no
   explicit `langPath`, so tesseract.js builds the traineddata URL inside the
@@ -161,6 +175,44 @@ trusting the degraded run: `chromium` with `ctx.route('**://cdnjs.cloudflare.com
 returning a stub `Chart` is enough to make `hyd-sir` render its 199-row list,
 and that is how the fix above was verified before pushing.
 
+## The tool pages share one stylesheet, loaded after their own
+
+Until 2026-11-12 each tool page carried its whole look in its own `<style>`
+block, in a green and grey that matched nothing on the landing page, and on a
+phone every one of them had the same four faults: a header that spent 140
+pixels on a title and a subtitle wrapped mid-phrase, eight to twelve lines of
+explanation before the first field, fields under 16px and about 30px high
+(iOS zooms the page when a field under 16px takes focus), and the font button
+floating over labels at the bottom left. The owner found it, not a check:
+nothing scrolled sideways and axe was green.
+
+`css/tool.css` now carries the look for the 26 pages on the common template
+(`<header><div class="wrap"><h1>… <small>…</small></h1><nav>…`, `.lede`,
+`.panel`). It is linked last in each page's `<head>`, so a rule in it wins
+over the same selector in the page. It sets the landing page's palette and
+type, 16px and 46px-high fields, and a first table column that stays in view
+on a phone. `js/tool.js` folds `.lede` to two lines below 700px behind a
+"Read more" button; without the script the text shows in full. The nav carries
+`data-dyslexia-slot`, which is how `js/dyslexia-font.js` puts its button in
+the band. `alab`, `littlek` and `court-translator` have their own
+layouts and do not load either file.
+
+A new tool page needs the four `<link>` lines before `</head>`, the attribute
+on its nav, and `<script src="../js/tool.js" defer></script>`. Three things
+went wrong in the sweep and are worth not repeating:
+
+- **`flipbook` again.** Its only `dyslexia-font.js` tag is inside the template
+  literal that builds the exported book, so a script tag inserted "before the
+  dyslexia script" landed in the template with an unescaped `</script>` and
+  cut the page's own script in two. `scripts/check-inline-js.mjs` caught it.
+  The fold script goes before the page's real `</body>`.
+- **A page's own button variants sit on the new fill.** `button.danger` is red
+  text, which on the purple fill is 2.4:1; the stylesheet puts it back on
+  white. axe caught it on three pages.
+- **The custom properties are overridden, not replaced.** Each page still
+  declares its own `--accent`; `tool.css` declares it again later. A colour a
+  page writes as a literal, not through a token, keeps its old value.
+
 ## Link previews, search tags and the share row come from one file
 
 `scripts/seo/tools.json` holds each tool's name and a one-line tagline.
@@ -168,7 +220,7 @@ and that is how the fix above was verified before pushing.
 (canonical, Open Graph, Twitter card, JSON-LD) between `<!-- seo:start -->`
 and `<!-- seo:end -->`, a share row just above the page's `<footer>` (WhatsApp with the text
 prefilled, LinkedIn, X, Copy link; `"share_at": "end"` puts it before
-`</body>` instead, which `kundendu-worksheets` needs because its footer sits
+`</body>` instead, which `littlek` needs because its footer sits
 inside the control panel) between `<!-- share:start -->` and
 `<!-- share:end -->`, and `sitemap.xml` and `robots.txt`. CI runs it with
 `--check`, so do not edit inside those markers by hand.
@@ -183,7 +235,7 @@ address, and only the home page had Open Graph tags, so a tool pasted into
 WhatsApp showed a bare URL.
 
 The canonical is `idealogworks.foo` for everything except the two apps that
-own a domain: `kundendu-worksheets` names `littlek.in` and `alab` names
+own a domain: `littlek` names `littlek.in` and `alab` names
 `alab.cloud`, which `netlify.toml` rewrites to them, and neither is in the
 sitemap. The same files are also served at varnasr.github.io/Experiments, and
 the canonical tag is what stops that copy competing with the Netlify one.
@@ -191,6 +243,298 @@ the canonical tag is what stops that copy competing with the Netlify one.
 The JSON-LD blocks are `<script type="application/ld+json">`.
 `scripts/check-inline-js.mjs` parses those as JSON rather than JavaScript;
 before it knew the difference it reported all 22 as syntax errors.
+
+## How it's built
+
+`how-its-built.html` is the page that sets out how the tools are specified and
+tested, for a reader judging the engineering. It sits at the root, not in a
+folder, because a folder holding `index.html` counts as a tool. Its tags and
+share row come from `scripts/seo.py` through the `pages` list in
+`scripts/seo/tools.json`; it uses the home card for its preview. The landing
+page links it from the nav, the Method section and the footer.
+
+It says plainly that the owner writes the specification and chooses each
+reference, and that much of the code is written with Claude. Keep that
+sentence. `scripts/check.py` fails if the number of tested tools it states
+differs from the `*/tests/core.mjs` files on disk, or if a suite is not
+linked. When a tool gains a test suite, add it to the page. Its other figures
+(171 faults injected, 573 accessibility failures) are dated history taken
+from this file; change them only from a record here. The owner asked for it
+to read plainly: no slogan title, no stat tiles, no sentence that ends on a
+moral. Keep it that way when adding to it.
+
+## The landing page is a notebook index, and what it says is checked
+
+The landing page is the index of a working notebook. The portfolio, the bio and
+the consulting practice are at idealog.works, which the page links, so the
+landing page carries no Pinpoint Ventures contact line: `scripts/seo.py` writes
+that line and the share row on the tool pages only.
+
+**Three sites, one job each, decided on 2026-11-12.** The owner has three
+indexes and they had come to list each other's contents. This page lists the
+working tools and nothing that has moved out. idealog.works lists the
+ventures, the writing and the bio. openstacks.dev lists the open-source
+repositories with their status labels. A thing is listed in full in exactly
+one of them and the others carry a link. So the "Graduated" section that named
+four moved-out projects is gone, and the opening paragraph says where such
+work lives. Do not add a list of other projects back to this page.
+
+Until 2026-11-10 the page said "Nothing you type in leaves your browser" and
+"Four public APIs, and only four". Neither was true. `library-builder` sends the
+ISBN or title to Open Library, `court-translator` sends the text of the
+petition to Sarvam AI and Groq through the function, and the read-aloud in
+`littlek` sends the sentence to Sarvam AI. The page now names each
+of those and counts five public data APIs. Since 2026-11-12 that paragraph sits in
+the Method section at the foot of the page: the owner found it unneeded in the
+opening, and it stays on the page because the checks below hold it there and
+because a reader pasting a petition should be able to find out where it goes. `scripts/check.py` holds it there:
+a page that calls a function or Open Library must be named in the paragraph
+that says what leaves the browser, every `connect-src` origin must be a named
+data API or a listed exception, and the count in the tile and in the method
+must equal the number the tools call. Ten faults were injected and each one
+fails.
+
+The tool count and the footer year are written into the HTML as well as by the
+script, because a crawler or a reader without JavaScript saw "0 tools" and
+"2025". The count is compared with the cards and the directories; the year is
+the latest year on any card.
+
+Each card has three panels: what it does, how it is built, and known limits.
+The limits were drafted on 2026-11-10 from each tool's README, its own page and
+this file, and **the owner has not yet read them against the tools**. Treat a
+limit as a claim to verify when touching that tool, and change the card in the
+same commit as the tool.
+
+Each card also says the month the tool was first committed and the month it
+last changed. `scripts/card-dates.py` reads both from git and CI runs it with
+`--check`, so **after changing a tool, run it and commit `index.html`**. A
+commit that touches more than four tool directories is a sweep (the share row,
+the contrast token) and does not count as a change to any of them. The first
+commit is exempt from that rule, because several tools have arrived
+together in one commit. The check needs the full history, so the `checks`
+job fetches it.
+
+## The newer tools keep their arithmetic where a test can run it
+
+`sampling-design/index.html` has two inline scripts. The first, `<script
+id="core">`, is the arithmetic and touches nothing on the page; the second
+reads the inputs and writes the output. `sampling-design/tests/core.mjs` cuts
+the first block out and runs it under node, with no browser, against values
+computed separately in Python and against a second PPS implementation written
+in the test. Keep new arithmetic in the core block and add its reference value
+to the test in the same commit. Thirteen faults were injected into the core
+one at a time (the design effect, the finite population correction, the
+response rate, a one-sided quantile, the stratum cap, certainty selections,
+the second-stage probability, the seed) and the test fails on each.
+
+Since 30 November 2026 its first example frame is real: rural households in
+the 92 districts of Bihar, Jharkhand and Odisha, Census 2011, in
+`sampling-design/data/census2011-rural-districts.csv`, written by
+`tools/build_frame.py` from a GitHub scrape of the Primary Census Abstract
+(pigshell/india-census-2011 at 68d0624). The script pins the file and stops
+unless its district totals add to the published 24,95,01,663 households. The
+page carries the CSV in its core block and the test checks the two are the
+same. The invented 60-village frame stays as the second example.
+
+`fiscal-incidence` is built the same way, with `fiscal-incidence/tests/core.mjs`
+and eleven injected faults. One of them passed at first: with ten groups of
+equal size, forgetting to divide group totals by population changes nothing,
+so the test now carries groups of unequal size entered both ways. Its sign
+conventions are the Commitment to Equity handbook's: a positive Kakwani index
+means progressive for a tax and for a transfer.
+
+Since 30 November 2026 `fiscal-incidence` opens on MoSPI's HCES 2023-24,
+rural, by State/UT: MPCE without imputation as income and the imputed free
+items (with minus without) as a transfer, weighted by the factsheet's
+estimated rural households. The source is `fiscal-incidence/data/hces-2023-24-rural.json`
+and the test checks every line of the example against it. Two limits are
+MoSPI's, not ours: the with-imputation series is not tabulated by fractile
+class (Final Report, para 3.1.4), so this is between-state incidence only;
+and the factsheet gives households, not persons, by state, which puts the
+weighted national means about 2% above MoSPI's person-weighted ones. Both
+are said on the page. The invented ten-decile example stays as the second.
+
+`trial-checks` follows the pattern too (`trial-checks/tests/core.mjs`, twelve
+injected faults; Holm and Benjamini-Hochberg are compared with statsmodels).
+Its first browser run passed every assertion with no stylesheet at all: the
+page had been assembled by copying the first `<style>` block of
+`sampling-design`, which after `scripts/seo.py` is the share row's style and
+not the page's. Nothing failed except a 20-pixel overflow at phone width.
+**Look at the screenshot, and when copying a stylesheet take the block that
+contains `:root`.**
+
+`mpi-calculator` is the fourth (`mpi-calculator/tests/core.mjs`, ten injected
+faults, reference values in exact fractions). Removing its rounding tolerance
+passed at first, because 1/6 + 1/6 is exactly 1/3 in floating point and the
+example never falls short of a cutoff. **A tolerance needs a test built to
+need it**: 0.7 + 0.1 + 0.1 + 0.1 is 0.9999999999999999, and that is what the
+test now uses. Since 30 November 2026 its simulated example uses NITI Aayog's
+twelve indicators and weights (14, 7, 7, 14, 14 and seven 4s, on a scale of
+84) and three states, Bihar, Odisha and Kerala, each with a multiplier set so
+that 100,000 simulated people have the headcount in NITI Aayog's "A Progress
+Review 2023" (33.76%, 15.68%, 0.55%). The report's per-indicator state charts
+were not used: their text comes out as two unlabelled bars per state and could
+not be read reliably. The exact-fraction reference values were recomputed in
+Python from the rows the new demo draws.
+
+`causal-workbench` was split the same way on 2026-11-11: its linear algebra,
+`olsCluster`, `demeanTwoWay`, the wild cluster bootstrap and the Goodman-Bacon
+decomposition sit in `<script id="core">`, and the rest of the page uses them
+as globals. `causal-workbench/tests/core.mjs` compares them with Python on
+the two panels in `causal-workbench/tests/`. The bootstrap counts the sign
+patterns that reproduce the original t, so its p-value is never zero; the
+`wildboottest` package leaves them out, and the two differ by exactly 2/2^G.
+A browser check of the staggered case first toggled the wrong control and
+reported an empty decomposition table as a pass. **Assert that the thing
+under test is on the page before reading anything else from it.**
+
+Four more arrived on 2026-11-11 with the same split: `robustness-value`,
+`care-valuation`, `anthro-zscores` and `rupee-converter`. Forty-seven faults
+were injected across the four and each one fails. One passed at first: the
+standard error of the care minutes was read from the wrong column and no
+check looked at it.
+
+`poverty-inequality` and `wage-gap` were split the same way on 30 November
+2026. The poverty suite checks the measures against Pareto closed forms, the
+two Lorenz fits by recovering known parameters, and the decile-based results
+against PIP rows saved in `poverty-inequality/tests/pip-reference.json`
+(retrieved 30 November 2026). That comparison found the one range ten decile
+shares cannot see: a line in the poorest tenth. The United States in 2022 at
+$3.00 gives 0% on the page and 1.4% in PIP, so the page now warns whenever the
+headcount is under 10%. The warning quotes Bangladesh in 2022 at $3.00, where
+the headcounts agree (6.1% and 5.9%) and the poverty gap does not (0.56% and
+0.97%), because a South Asian case fits the site better and shows that a close
+headcount does not make the other measures close. The wage-gap suite compares both regressions, HC1
+errors and every decomposition with statsmodels 0.15.0 on
+`wage-gap/tests/simulated-1500.csv`. statsmodels' `neumark` option returns the
+same numbers as its pooled-with-dummy option, so Neumark (1988) without the
+dummy is compared with numpy least squares. Fourteen faults were injected into
+the poverty core and eleven into the wage-gap core, and each fails. One more
+in wage-gap, scaling the intercept of the reference coefficients, passed, and
+should: that intercept cancels out of every term. The bootstrap standard
+errors in wage-gap have no outside reference. Since 30 November 2026 the wage-gap simulator draws
+Indian regular wage earners: `SIM_FEMALE_SHARE` is the PLFS 2024 sample share
+(12,362 of 46,760, unweighted) and `SIM_INTERCEPT` puts mean monthly earnings
+at the defaults near the published Rs 22,891 and Rs 17,126. The test reads
+those figures from `care-valuation/data/care-data.js`. Changing either constant
+or the default penalty means regenerating `simulated-1500.csv` and the
+statsmodels reference.
+
+`regression-discontinuity` arrived on 30 November 2026 and is the one tool
+here that is not MIT. Its `<script id="core">` is a JavaScript port of the
+default path of rdrobust 2.1.1 (Python), which is GPL-3.0, so the directory
+carries its own `LICENSE` (the GPL text) and says so in its footer, README and
+landing card. The owner chose this over a clean-room rewrite. Do not copy code
+out of that directory into an MIT tool. Only the sharp design with rdrobust's
+defaults is ported: p = 1, q = 2, triangular kernel, `mserd`, `vce = "nn"` with
+three matches, `masspoints = "adjust"`, `stdvars = True`. The suite compares
+every number with `tests/rdrobust-reference.json` on seven data sets to 1e-8,
+including two built so that the ten-distinct-values rule and the cap on the
+bias pilot bind. Twenty-one injected faults fail it. Two clamps are untested
+because nothing realistic reaches them: the range cap on the first pilot
+bandwidth (it binds only below about eight observations) and the
+ten-values floor on the bias pilot d (d always comes out wider). The page opens on `lok-sabha-2019-2024.csv`, built by
+`tools/build_lok_sabha.py` from ECI report 33 for 2019 (the owner downloaded
+it; ECI refuses automated requests, and its SHA-256 is in the script) and
+for 2024 (via in-rolls/eci_results at c4d63a03). Match seats within a state:
+three seat names (Aurangabad, Maharajganj, Hamirpur) exist in two states, and
+a first draft that matched on the name alone paired the wrong seats. `senate.csv`
+is rdrobust's own example data, cut to four columns, and stays as the second
+example. To regenerate the
+reference, install rdrobust in a scratch environment and rerun the cases the
+test names; numpy draws the simulated fixtures, which are committed.
+
+**Three of the four carry data, and the data is a snapshot.** None of them
+calls an API from the browser, so `connect-src` did not change and the count
+of public data APIs on the landing page is still five. Each loads a
+`data/*.js` file that sets one property on `window`, and each test compares
+that file with the source files beside it, so a hand edit to one and not the
+other fails. To refresh: PLFS and CPI through the MoSPI connector, the PPP
+factors from `api.worldbank.org`, then rebuild the `.js` file.
+
+**The MoSPI connector returns TUS indicator 8 for All India only.** Every
+state code comes back empty, for 2024 and 2019. The state minutes in
+`care-valuation` were therefore computed from the unit-level file with
+`care-valuation/tools/tus_minutes.py`. MoSPI distributes that file in Nesstar
+format, which has no published specification; the script's docstring records
+the layout it relies on. The script refuses to write anything unless its
+all-India results equal the eight figures the connector returns, and its
+output is byte for byte the `min` entries in `care-data.js`. The unit-level
+file is not in the repository and must not be added: it is 899 MB and it is
+row-level survey data.
+
+**The wages are published figures, and the unit-level file says how few
+workers some rest on.** `care-valuation/tools/plfs_cells.py` reads the PLFS
+2024 person-level file and writes `plfs_cells.csv`: workers in the sample and
+their hours, for each state and sex. The page divides a wage by those hours
+and refuses a wage from fewer than 30 workers. Chandigarh's ₹200 and
+Mizoram's ₹500 for women in casual work each come from one woman. The script
+reproduces every regular wage to 0.02%; its casual wages are within 0.5%
+except in one cell of 21 workers, where it is 5% from MoSPI's, so the page
+keeps the published wages and takes only counts and hours from the file.
+
+**Two choices in that script are the owner's to confirm.** Weights are MULT
+as released. Dividing by NSC gives the same all-India figures and moves a
+state's domestic minutes by at most 6. And the CPI join in `rupee-converter`
+is the ratio of the two series' 2025 averages, 1.8985; whether MoSPI has
+published a linking factor of its own was not checked.
+
+**The 2019 side of `care-valuation` was added on 2026-11-12 and rests on
+different files.** MoSPI's Nesstar file for the 2019 Time Use Survey has the
+"time from" and "time to" columns empty on all 9,436,777 diary rows, and the
+catalogue offers no other format, so no minutes can be computed from it. The
+minutes come from the report instead: `tools/tus2019_report.py` runs
+`pdftotext` over "Time Use in India-2019" and reads Statement 7.1 and Table
+(3RSE)_State for 36 States/UTs, and stops unless the all-India figures equal
+the four the connector returns. `tools/plfs_2019.py` computes calendar-2019
+wages, hours and counts from the first-visit and revisit person files of the
+2018-19 and 2019-20 rounds (Q7, Q8, Q1, Q2), with urban records at a quarter
+of their weight, and stops unless its all-India quarterly figures are within
+0.2% of MoSPI's regular wages and 2% of the casual ones; it reached 0.15% and
+1.75%. Published PLFS wages for those years need `year_type_code=1` in the
+connector call and come by quarter. `tools/build_2019.py` writes
+`data/care-2019.js` from the two CSVs and the CPI file in `rupee-converter`.
+Fourteen faults were injected into `change()` and the data file and each
+fails. None of the source files is in the repository.
+
+**What the comparison cannot carry.** The 2019 standard errors are the survey
+office's and the 2024 ones are computed here ignoring stratification, and they
+differ by a factor of about three at all-India level, so "clear of sampling
+error" on the page is a guide. The 2019 wage cells count four urban visits and
+the 2024 cells one, and state regular wages move with that: Delhi's for women
+falls 45% in real terms and Himachal Pradesh's rises 48%. The owner was told
+not to quote state regular wages. The 1.75% casual gap is largest for women in
+July to September 2019 and its cause was not found.
+
+`robustness-value` was chosen over Oster's delta because delta's reference
+implementation is Stata's `psacalc`, which could not be run. Since 30
+November 2026 the page opens on an Indian example: stunting on women's
+schooling and drinking water across 34 states, from NFHS-6 (2023-24), in
+`robustness-value/data/nfhs6-states.csv` (copied from how-india-lives at
+618c11c; `data/README.md` gives the sources). The test refits it and holds it
+to statsmodels and PySensemakr (`tests/nfhs6-reference.json`), and checks that
+the bias formula, given rural consumption's two partial R² values, reproduces
+the regression that includes consumption. That identity is exact for one
+omitted variable, which is why it is a test and not a tolerance. PySensemakr
+refuses alpha = 1 and needs plain floats and an array t; the point robustness
+value is checked against the closed form. Darfur is the second example. Its
+covariate t-statistics are derived from the bounds the paper reports, and the
+README says so.
+
+On 30 November 2026 the examples in the other simulated tools were given an
+Indian setting, each labelled on the page as invented: Trial Checks (a made-up
+scholarship for girls in rural schools), RCT Planner (three real Bihar
+district names, invented households), Survey Audit (south Bihar place names
+and GPS area, invented answers), Cost-Benefit (a made-up rural livelihoods
+programme in Rs lakh) and Causal Workbench (simulated units are made-up
+districts). No published figure was attached to any of them, because none
+would have been true of the invented numbers. The Cost-Benefit label had never
+shown: `compute()` set the status to "Done." after the example set its
+warning, so the example now sets the warning after computing.
+
+A new tool's card gets its dates only after the tool has a commit, because
+`scripts/card-dates.py` reads them from git: commit the tool, run the script,
+commit `index.html`.
 
 ## Watch out for
 
@@ -260,6 +604,68 @@ before it knew the difference it reported all 22 as syntax errors.
   notifications as page images with no text layer, and the circular itself is
   numbered No.Rule/P.1604/2021 and dated 14 July 2021. Whether P.1604/2021
   also numbers a notification of 6 July is outstanding and needs the gazette.
+
+## The phonics path taught letters it had not taught yet
+
+`littlek` holds a 162-lesson course. Its phonics path teaches
+`s a t p i n` in module 2, and module 3 is called "First words to read" and
+says six letters is enough to read real words. That is true: at, an, in, it,
+sat, pat, pan, tap, nap, tin, tan, sit, pit, tip, pin, nip, and with two
+sounds at the start, spin, spit, span, snap.
+
+Module 3 did not use them. Every one of its five lessons drew on the full
+word families, so a child who knew six letters was shown cat, van, fish and
+bag, and the lesson that said "You know enough sounds to read a whole book"
+handed him a book with c, h, m, r, b, g, d, o and e in it. Module 4 had a
+milder version: `p4c` and `p4d` asked for whole words using f, b, j, l and u
+before any of them were taught.
+
+**Nothing failed.** The worksheet generated, the answers marked, the book
+turned its pages, every check in this repository stayed green. The only way
+to find it was to sit with a six-year-old who could not do it.
+
+Fixed on 2026-10-19 by giving module 3 the set-1 words and captions it can
+actually read, and moving the first book to module 4 as `p4f`, where every
+word in it is inside `satpinckehrmdgo`. "bag" was the one word that had to
+change. Lesson ids are unchanged, so saved progress still maps.
+
+`littlek/tests/sequence.mjs` pins it, and runs in CI beside axe
+because it needs the same browser. It serves the repository itself, the
+way `scripts/axe.mjs` does, so the workflow step is one command: a step
+that backgrounds a server with `&` can hold itself open after the test
+has finished, because the server inherits the step's stdout. It drives each lesson's own generator
+rather than reading its word bank: the bank was never wrong, the lesson
+reached past it, and a check written against the bank passes a lesson
+written as `lsBlend(SET1.concat(FAM.at))`. That exact shape is one of the
+five faults it was injected against, along with one untaught word in a
+caption, one letter reverted in the book, the book moved back to module 3,
+and a filter that empties a bank, which passes every "is each word allowed?"
+test ever written because there is nothing left to fail.
+
+A picture cue is not a word he reads. `p2c`, `p4a` and `p4b` ask only for the
+first sound, so "elephant" and "ox" are fine there and the check leaves them
+alone.
+
+## Neither child is named, on the site or in these files
+
+Decided by the owner on 2026-11-12. The two family apps are "Little K Learn
+& Play" (`littlek/`, littlek.in) and "A Lab" (`alab/`, alab.cloud). Inside
+the Class 1 app the name is typed once into the Name field and kept on the
+device under `lk-student-name`; the stories and sums read it from there as
+`KID`, and use a stock name until one is typed. Storage keys are `lk-…`. The
+first lines of the page's script move progress saved under the old prefix
+across, and a backup saved before the change still restores.
+
+The two old folder names are written in exactly two redirect rules in
+`netlify.toml`, which keep shared links working, and nowhere else.
+`scripts/card-dates.py` reads a renamed folder's old name from git. The names
+are still in the commit history; rewriting it is the owner's decision and has
+not been taken. Do not write either name in a file, a commit message or a
+pull request.
+
+## The reading-font button was missing on both app domains
+
+Both family apps load `../js/dyslexia-font.js`. At `idealogworks.foo/littlek/` that is `/js/dyslexia-font.js` and it loads. At `littlek.in/` and `alab.cloud/` the same address fell under the rule that rewrites the whole domain into the app's folder, so the script and the OpenDyslexic files answered 404 and the button never appeared. Found on 21 November 2026 by fetching the live domains; every test and axe run serves the apps at `/littlek/` and `/alab/`, where it works, so nothing here could see it. `netlify.toml` now rewrites `/js/*` and `/fonts/*` on each domain to the repository root, above the catch-all. A hostname rule cannot be tried on a deploy preview: check the two live addresses after a deploy. Anything else an app loads from outside its own folder needs the same pair of rules.
 
 ## Testing
 

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unpaid Care Valuation · Experiments</title>
+<meta name="description" content="What unpaid domestic and care work in India is worth at market wages: minutes per person from the Time Use Survey 2024 and wages from the Periodic Labour Force Survey 2024, by state and sex.">
+<!-- seo:start -->
+<link rel="canonical" href="https://idealogworks.foo/care-valuation/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Experiments">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Unpaid Care Valuation">
+<meta property="og:description" content="What unpaid domestic and care work is worth at market wages, by Indian state and sex.">
+<meta property="og:url" content="https://idealogworks.foo/care-valuation/">
+<meta property="og:image" content="https://idealogworks.foo/og/care-valuation.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Unpaid Care Valuation: What unpaid domestic and care work is worth at market wages, by Indian state and sex.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Unpaid Care Valuation">
+<meta name="twitter:description" content="What unpaid domestic and care work is worth at market wages, by Indian state and sex.">
+<meta name="twitter:image" content="https://idealogworks.foo/og/care-valuation.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Unpaid Care Valuation","url":"https://idealogworks.foo/care-valuation/","description":"What unpaid domestic and care work in India is worth at market wages: minutes per person from the Time Use Survey 2024 and wages from the Periodic Labour Force Survey 2024, by state and sex.","image":"https://idealogworks.foo/og/care-valuation.jpg","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"Varna Sri Raman"},"isPartOf":{"@type":"WebSite","name":"Experiments","url":"https://idealogworks.foo/"}}</script>
+<style>.xshare{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem .6rem;box-sizing:border-box;width:calc(100% - 2rem);max-width:960px;margin:2.5rem auto 1.5rem;padding:.85rem 1rem;background:#f5f1fa;border:1px solid #e6e3ec;border-radius:12px;font:600 15px/1.4 "Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#382280;text-align:center}.xshare .xshare-t{margin-right:.25rem;color:#382280}.xshare .xshare-l{display:inline-flex;align-items:center;min-height:36px;margin:0;padding:.3rem .95rem;border:1px solid #572e91;border-radius:99px;background:#fff;color:#382280;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;box-shadow:none}.xshare .xshare-l:hover{background:#ece4f5}.xshare .xshare-l:focus-visible{outline:3px solid #ff9911;outline-offset:2px}.xshare [hidden]{display:none!important}@media print{.xshare{display:none}}.xcontact{box-sizing:border-box;width:calc(100% - 2rem);max-width:960px;margin:0 auto 1.5rem;padding:.85rem 1rem;background:#f5f1fa;border:1px solid #e6e3ec;border-radius:12px;font:400 15px/1.5 "Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#382280;text-align:center}.xcontact a{color:#382280;font-weight:600;text-decoration:underline;text-underline-offset:2px}.xcontact a:focus-visible{outline:3px solid #ff9911;outline-offset:2px}@media print{.xcontact{display:none}}</style>
+<!-- seo:end -->
+<style>
+  :root { --bg:#fafafa; --surface:#fff; --border:#e5e7eb; --text:#1a1a2e; --dim:#4b5563; --muted:#6b7280; --accent:#1B6B4A; --accent-soft:#e6f2ec; --mono:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+  a { color:var(--accent); }
+  header { border-bottom:1px solid var(--border); background:#fff; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 1.25rem; }
+  header .wrap { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; padding:.9rem 1.25rem; flex-wrap:wrap; }
+  header h1 { font-family:Georgia,serif; font-size:1.35rem; font-weight:400; }
+  header h1 small { font-size:.8rem; color:var(--muted); margin-left:.5rem; }
+  header nav a { font-size:.85rem; margin-left:1rem; text-decoration:none; }
+  main { padding:1.5rem 0 3rem; }
+  .lede { color:var(--dim); font-size:.95rem; max-width:66ch; margin-bottom:1.25rem; }
+  .top-tabs { display:flex; gap:.25rem; border-bottom:1px solid var(--border); margin-bottom:1.25rem; flex-wrap:wrap; }
+  .top-tabs button { font:inherit; font-size:.95rem; background:none; border:none; color:var(--dim); padding:.5rem .9rem; border-bottom:2px solid transparent; border-radius:0; cursor:pointer; }
+  .top-tabs button.on { color:var(--accent); border-bottom-color:var(--accent); font-weight:600; }
+  .view { display:none; } .view.on { display:block; }
+  .grid { display:grid; grid-template-columns:330px 1fr; gap:1.25rem; align-items:start; }
+  /* A grid item's default min-width:auto lets a wide table size the shared
+     track, and then the page is wider than the phone. */
+  .grid > * { min-width:0; }
+  @media (max-width:860px){ .grid { grid-template-columns:1fr; } }
+  .panel { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1rem 1.15rem; margin-bottom:1rem; }
+  .panel h2 { font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:700; margin-bottom:.7rem; }
+  label { display:block; font-size:.8rem; color:var(--dim); margin:.5rem 0 .2rem; }
+  select, input[type=text], input[type=number], textarea { width:100%; font:inherit; font-size:.9rem; padding:.4rem .5rem; border:1px solid var(--border); border-radius:6px; background:#fff; color:var(--text); }
+  textarea { font-family:var(--mono); font-size:.82rem; min-height:8.5rem; resize:vertical; }
+  input[type=file] { font-size:.85rem; max-width:100%; }
+  .row { display:flex; gap:.5rem; } .row > * { flex:1; min-width:0; }
+  button { font:inherit; font-size:.88rem; padding:.5rem .9rem; border-radius:6px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; margin-top:.6rem; }
+  button.secondary { background:#fff; color:var(--accent); }
+  .stat { display:inline-block; margin:.25rem 1.25rem .25rem 0; vertical-align:top; }
+  .stat b { display:block; font-size:1.4rem; font-family:Georgia,serif; font-weight:400; } .stat span { font-size:.75rem; color:var(--muted); }
+  table { border-collapse:collapse; width:100%; font-size:.84rem; margin:.5rem 0; }
+  th, td { text-align:right; padding:.3rem .5rem; border-bottom:1px solid var(--border); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; } th { color:var(--dim); font-weight:600; font-size:.75rem; }
+  .tscroll { overflow:auto; max-width:100%; max-height:420px; }
+  .tscroll:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .note { font-size:.82rem; color:var(--dim); margin-top:.5rem; max-width:70ch; }
+  .warn { background:#fff7ed; border:1px solid #fed7aa; color:#9a3412; padding:.5rem .7rem; border-radius:6px; font-size:.83rem; margin:.5rem 0; }
+  .ok { background:var(--accent-soft); color:var(--accent); padding:.5rem .7rem; border-radius:6px; font-size:.83rem; margin:.5rem 0; }
+  .mini { font-size:.78rem; color:var(--muted); } code { font-family:var(--mono); font-size:.8em; background:#f3f4f6; padding:.05em .3em; border-radius:3px; }
+  pre { font-family:var(--mono); font-size:.78rem; background:#f8f9fa; border:1px solid var(--border); border-radius:6px; padding:.6rem .8rem; white-space:pre-wrap; overflow-wrap:anywhere; color:var(--dim); }
+  ol.work { margin:.4rem 0 .2rem 1.2rem; font-size:.86rem; color:var(--dim); } ol.work li { margin-bottom:.3rem; } ol.work b { color:var(--text); font-variant-numeric:tabular-nums; }
+  footer { border-top:1px solid var(--border); padding:1.25rem; text-align:center; font-size:.8rem; color:var(--muted); }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tool.css">
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Unpaid Care Valuation <small>Time Use Survey × PLFS wages, 2019 and 2024</small></h1>
+  <nav data-dyslexia-slot><a href="../">Experiments</a><a href="https://github.com/Varnasr/Experiments/tree/main/care-valuation">Source</a></nav>
+</div></header>
+<main><div class="wrap">
+<p class="lede">A rupee value for the unpaid domestic and care work that women and men do in each Indian state. The minutes come from the Time Use Survey and the wages from the Periodic Labour Force Survey, for 2024 or for 2019, and the page sets the two years side by side in 2024 prices. Every assumption that turns a wage into an hourly rate is an input you can change.</p>
+<div class="grid">
+<div>
+  <div class="panel">
+    <h2>Place and people</h2>
+    <label for="year">Year</label>
+    <select id="year"><option value="2024">2024</option><option value="2019">2019</option></select>
+    <label for="state">State or union territory</label><select id="state"></select>
+    <label for="age">Age group for the minutes</label>
+    <select id="age"><option value="15-59">15 to 59 years</option><option value="6+">6 years and above</option></select>
+    <label for="scope">Work counted</label>
+    <select id="scope"><option value="both">Domestic services and caregiving</option><option value="domestic">Domestic services only</option><option value="care">Caregiving only</option></select>
+  </div>
+  <div class="panel">
+    <h2>Wage used as the price of an hour</h2>
+    <label for="wage">Wage series</label>
+    <select id="wage"><option value="casual">Casual labour, daily earnings</option><option value="regular">Regular wage or salary, monthly earnings</option></select>
+    <label for="wsex">Whose wage</label>
+    <select id="wsex"><option value="person">All workers in the state, for both sexes</option><option value="own">Each sex at its own wage</option></select>
+    <label for="hrs">Hours behind the wage</label>
+    <select id="hrs"><option value="survey">Hours the same workers reported in the survey</option><option value="own">My own figures</option></select>
+    <div class="row" id="ownRow" style="display:none">
+      <div><label for="hpd">Hours in a paid day</label><input type="number" id="hpd" value="8" min="1" max="24" step="0.5"></div>
+      <div><label for="dpm">Paid days in a month</label><input type="number" id="dpm" value="26" min="1" max="31" step="1"></div>
+    </div>
+    <p class="mini">A casual wage is divided by the hours worked on a casual day. A monthly salary is divided by the hours worked in a month, taken as the hours in the survey week times 52 ÷ 12. With your own figures, a salary is divided by paid days and then by hours a day.</p>
+  </div>
+  <div class="panel">
+    <h2>Minutes per day, editable</h2>
+    <div class="row">
+      <div><label for="mF">Women</label><input type="number" id="mF" min="0" max="1440" step="1"></div>
+      <div><label for="mM">Men</label><input type="number" id="mM" min="0" max="1440" step="1"></div>
+    </div>
+    <button type="button" class="secondary" id="reset">Use the survey figure</button>
+    <p class="mini">Filled from the survey for the state, age group and work chosen above. Type over them to value a different figure.</p>
+  </div>
+</div>
+<div>
+  <div class="panel"><h2>Value per person</h2><div id="out" aria-live="polite"></div></div>
+  <div class="panel"><h2>How the figure is reached</h2><div id="work"></div></div>
+  <div class="panel"><h2>2019 and 2024, in 2024 prices</h2><div id="chg" aria-live="polite"></div>
+    <div class="tscroll" tabindex="0" role="region" aria-label="Change in women's unpaid work by state, 2019 to 2024" id="chgAll"></div>
+    <p class="note">Women, at the settings chosen, with the survey minutes of each year. A change in minutes is marked clear when it is at least 1.96 times its standard error. The standard errors of the two years were computed in different ways, which the method below sets out, so the mark is a guide. Sorted by the change in minutes.</p></div>
+  <div class="panel"><h2>All states, at these settings</h2><div class="tscroll" tabindex="0" role="region" aria-label="Value of unpaid work by state" id="all"></div>
+    <p class="note">Sorted by the annual value of a woman's unpaid work. The table uses the survey minutes for every state, including the one whose minutes you may have edited above.</p></div>
+  <div class="panel"><h2>Method and limits</h2>
+    <p class="note">Minutes are the average per person per day, counting people who did none of the activity as zero. When a person reported two or three activities in the same time slot, the slot is shared equally among them, which is how the survey's own published tables count time "irrespective of major activity". Domestic services are ICATUS major division 3 and caregiving is major division 4. The state figures were computed from the unit-level data with the survey multipliers, and the same computation returns the published all-India figures: 283 and 58 minutes for women aged 15 to 59, 26 and 16 for men.</p>
+    <p class="note">The value is a replacement cost at a generalist wage: what the hours would cost if someone were paid the state's average wage to do them. It is a floor for some tasks and a ceiling for others. Childcare and care of the sick are valued at the same wage as sweeping. Supervision that overlaps another task gets only its share of the slot.</p>
+    <p class="note">Valuing each sex at its own wage builds the gender wage gap into the answer: an hour of a woman's cooking is then worth less than an hour of a man's. The default prices both at the wage of all workers in the state.</p>
+    <p class="note">Small states and union territories rest on few sample households. The standard error beside each minutes figure treats the first-stage sample unit as a cluster and ignores stratification. A wage that rests on fewer than 30 workers in the survey sample is not used. The published casual wage for women is ₹200 in Chandigarh and ₹500 in Mizoram, and each comes from one woman; Delhi's ₹500 comes from three. Eighteen casual-wage cells fall below 30 workers, most of them women in small states and union territories, and two regular-wage cells do. Lakshadweep has no woman in casual labour in the sample. The page gives a value per person and no state total, because a total needs the population in each age group.</p>
+    <p class="note">The 2019 figures come from different files. MoSPI's unit-level file for the 2019 survey has no start or end time on any diary row, so the minutes are the ones printed in the survey report, Statement 7.1, in whole minutes, with the relative standard errors of its Table (3RSE). Those errors are the survey office's own and are larger than the ones computed here for 2024, which ignore stratification: for women aged 15 to 59 across India the 2019 error is 2.3 minutes on 290 and the 2024 error is 0.8 on 283. The 2019 wages are computed from the unit-level data of two survey rounds, January to June 2019 from the 2018-19 round and July to December 2019 from the 2019-20 round, because the published figures are by quarter. The computation returns MoSPI's all-India quarterly regular wages to 0.15% and casual wages to 1.75%. The 2019 cells count every visit to an urban household and the 2024 cells count the first visit only, so the worker counts of the two years are not comparable, and a state's regular wage can move with who is in the sample.</p>
+    <p class="note">Prices: 2019 rupees are multiplied by the ratio of the all-India Consumer Price Index averaged over 2024 to its average over 2019, base 2012, which is <span id="cpiRatio"></span>. One national index is used for every state. In 2019 Dadra and Nagar Haveli and Daman and Diu were separate and Ladakh was part of Jammu and Kashmir, so those places have no comparison.</p>
+    <p class="note">Hours are what the same workers reported for the survey week: for casual labourers the hours on a day of casual work, and for regular employees the hours in all their work that week. Across India in 2024 a casual day is 7.7 hours and a regular employee's week is 48.8 hours.</p>
+    <p class="note">Sources: Time Use Survey 2024, Ministry of Statistics and Programme Implementation, unit-level data. Periodic Labour Force Survey, calendar year 2024: wages from indicators 6 and 7 through the MoSPI data service, read on 11 November 2026; sample counts and hours from the unit-level data. For 2019: Time Use in India-2019, National Statistical Office, 2020; Periodic Labour Force Survey unit-level data, July 2018 to June 2019 and July 2019 to June 2020; Consumer Price Index, base 2012, MoSPI.</p>
+  </div>
+</div>
+</div>
+</div></main>
+<!-- share:start -->
+<aside class="xshare" aria-label="Share this tool"><span class="xshare-t">Share this tool</span><a class="xshare-l" href="https://wa.me/?text=Unpaid%20Care%20Valuation%3A%20What%20unpaid%20domestic%20and%20care%20work%20is%20worth%20at%20market%20wages%2C%20by%20Indian%20state%20and%20sex.%0Ahttps%3A%2F%2Fidealogworks.foo%2Fcare-valuation%2F" target="_blank" rel="noopener">WhatsApp</a><a class="xshare-l" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fidealogworks.foo%2Fcare-valuation%2F" target="_blank" rel="noopener">LinkedIn</a><a class="xshare-l" href="https://twitter.com/intent/tweet?text=Unpaid%20Care%20Valuation%3A%20What%20unpaid%20domestic%20and%20care%20work%20is%20worth%20at%20market%20wages%2C%20by%20Indian%20state%20and%20sex.&amp;url=https%3A%2F%2Fidealogworks.foo%2Fcare-valuation%2F" target="_blank" rel="noopener">X</a><button type="button" class="xshare-l" data-xshare-copy data-url="https://idealogworks.foo/care-valuation/" hidden>Copy link</button><script>(function(){var b=document.currentScript.parentNode.querySelector('[data-xshare-copy]');if(!b||!navigator.clipboard)return;b.hidden=false;var u=b.getAttribute('data-url');b.addEventListener('click',function(){navigator.clipboard.writeText(u).then(function(){b.textContent='Link copied';setTimeout(function(){b.textContent='Copy link';},2000);});});})();</script></aside>
+<!-- share:end -->
+<!-- contact:start -->
+<p class="xcontact">Need help setting out your story, what sets your work apart, the context, the return on investment and the projections? Pinpoint Ventures can help. Write to <a href="mailto:hello@pinpointventures.in?subject=Enquiry%20from%20idealogworks.foo">hello@pinpointventures.in</a> or message on <a href="https://wa.me/919871777110?text=Hi%20Pinpoint%20Ventures%2C%20I%20found%20you%20through%20idealogworks.foo.%20I%27d%20like%20to%20discuss%20a%20research%20or%20advisory%20engagement." target="_blank" rel="noopener">WhatsApp</a>.</p>
+<!-- contact:end -->
+<footer>Part of <a href="../">Experiments</a> by Varna Sri Raman · Idealog Works · MIT licence · Computation in the browser.</footer>
+<script src="data/care-data.js"></script>
+<script src="data/care-2019.js"></script>
+<script id="core">
+// The arithmetic of the page. It touches nothing on the page, so that
+// care-valuation/tests/core.mjs can run it under node.
+const CV = (() => {
+  // Rupees for one hour of work, from a daily casual wage or a monthly salary.
+  function hourly(series, wage, hoursPerDay, daysPerMonth) {
+    if (wage == null || !(wage > 0)) return null;
+    if (!(hoursPerDay > 0)) return null;
+    if (series === 'casual') return wage / hoursPerDay;
+    if (!(daysPerMonth > 0)) return null;
+    return wage / (daysPerMonth * hoursPerDay);
+  }
+  // The same, with the hours the workers themselves reported: hours on a
+  // casual day, or hours in the survey week for a regular employee.
+  const WEEKS_PER_MONTH = 52 / 12;
+  function hourlySurvey(series, wage, hours) {
+    if (wage == null || !(wage > 0) || !(hours > 0)) return null;
+    return series === 'casual' ? wage / hours : wage / (hours * WEEKS_PER_MONTH);
+  }
+  // A wage from fewer than this many workers in the sample is not used.
+  const MIN_N = 30;
+  // Minutes for the work counted. rec is [domestic, care, se domestic, se care, n].
+  function minutes(rec, scope) {
+    if (scope === 'domestic') return rec[0];
+    if (scope === 'care') return rec[1];
+    return rec[0] + rec[1];
+  }
+  // The standard error of a sum of two means from the same people is not the
+  // sum of the two errors. The covariance is not in the data file, so the sum
+  // is reported with the upper bound se1 + se2.
+  function minutesSe(rec, scope) {
+    if (scope === 'domestic') return rec[2];
+    if (scope === 'care') return rec[3];
+    return rec[2] + rec[3];
+  }
+  function value(mins, rate) {
+    if (rate == null || mins == null || !(mins >= 0)) return null;
+    const day = mins / 60 * rate;
+    return { day, month: day * 365 / 12, year: day * 365 };
+  }
+  // One state: the value for women and for men.
+  function state(d, o) {
+    const out = {};
+    for (const sex of ['female', 'male']) {
+      const rec = d.min[o.age + '|' + sex];
+      const who = o.wsex === 'own' ? sex : 'person';
+      const cell = d.cells[who], casual = o.wage === 'casual';
+      const n = casual ? cell[2] : cell[0], hours = casual ? cell[3] : cell[1];
+      const thin = n < MIN_N;
+      const wage = thin ? null : d[o.wage][who];
+      const rate = o.hours === 'own' ? hourly(o.wage, wage, o.hoursPerDay, o.daysPerMonth) : hourlySurvey(o.wage, wage, hours);
+      const mins = o.override && o.override[sex] != null ? o.override[sex] : minutes(rec, o.scope);
+      out[sex] = { minutes: mins, se: minutesSe(rec, o.scope), n: rec[4], wage, rate, value: value(mins, rate), workers: n, thin, hours };
+    }
+    const f = out.female.value, m = out.male.value;
+    out.ratio = f && m && m.year > 0 ? f.year / m.year : null;
+    return out;
+  }
+  function table(states, o) {
+    const rows = Object.keys(states).map(name => ({ name, ...state(states[name], { ...o, override: null }) }));
+    rows.sort((a, b) => (b.female.value ? b.female.value.year : -1) - (a.female.value ? a.female.value.year : -1));
+    return rows;
+  }
+  // Two years of one state, set side by side. a is state() for the earlier
+  // year and b for the later; ratio is later prices over earlier prices.
+  // The minutes of the two years come from separate samples, so the error
+  // of their difference is the root of the sum of the two squared errors.
+  const Z = 1.96;
+  function change(a, b, ratio) {
+    const out = {};
+    for (const sex of ['female', 'male']) {
+      const x = a[sex], y = b[sex], diff = y.minutes - x.minutes, se = Math.hypot(x.se, y.se);
+      const then = x.value && ratio > 0 ? x.value.year * ratio : null, now = y.value ? y.value.year : null;
+      out[sex] = { minutes: [x.minutes, y.minutes], diff, se, clear: se > 0 ? Math.abs(diff) >= Z * se : null,
+        value: [then, now], real: then > 0 && now != null ? now / then - 1 : null,
+        rate: x.rate != null && y.rate != null && ratio > 0 ? y.rate / (x.rate * ratio) - 1 : null };
+    }
+    return out;
+  }
+  return { hourly, hourlySurvey, minutes, minutesSe, value, state, table, change, MIN_N, Z };
+})();
+if (typeof module !== 'undefined') module.exports = CV;
+</script>
+<script>
+const $ = s => document.querySelector(s);
+const YEARS = { 2024: window.CARE_DATA, 2019: window.CARE_DATA_2019 };
+const RATIO = YEARS[2019].cpi['2024'] / YEARS[2019].cpi['2019'];
+let D = YEARS[2024].states;
+const rs = v => v == null ? 'not reported' : '₹' + Math.round(v).toLocaleString('en-IN');
+const rs2 = v => v == null ? 'not reported' : '₹' + v.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function setYear() {
+  const keep = $('#state').value;
+  D = YEARS[$('#year').value].states;
+  $('#state').innerHTML = Object.keys(D).map(s => `<option>${esc(s)}</option>`).join('');
+  if (D[keep]) $('#state').value = keep;
+}
+setYear();
+$('#cpiRatio').textContent = RATIO.toFixed(4);
+// 283 + 57.9 is 340.90000000000003 in floating point; a tenth of a minute is all the survey gives.
+const mins = v => String(+v.toFixed(1));
+const pct = v => v == null ? 'no wage' : (v >= 0 ? '+' : '−') + Math.abs(v * 100).toFixed(1) + '%';
+const signed = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(0);
+let edited = false;
+function opts() {
+  return { age: $('#age').value, scope: $('#scope').value, wage: $('#wage').value, wsex: $('#wsex').value, hours: $('#hrs').value, hoursPerDay: +$('#hpd').value, daysPerMonth: +$('#dpm').value };
+}
+function fill() {
+  const d = D[$('#state').value], o = opts();
+  $('#mF').value = Math.round(CV.minutes(d.min[o.age + '|female'], o.scope));
+  $('#mM').value = Math.round(CV.minutes(d.min[o.age + '|male'], o.scope));
+  edited = false;
+}
+function render() {
+  const name = $('#state').value, d = D[name], o = opts();
+  if (edited) o.override = { female: $('#mF').value === '' ? null : +$('#mF').value, male: $('#mM').value === '' ? null : +$('#mM').value };
+  const r = CV.state(d, o);
+  const unit = o.wage === 'casual' ? 'a day' : 'a month';
+  const who = o.wsex === 'own' ? 'own-sex' : 'all-worker';
+  const stat = (lab, x) => `<div class="stat"><b>${x.value ? rs(x.value.year) : 'no wage'}</b><span>${lab}, a year</span></div><div class="stat"><b>${x.value ? rs(x.value.day) : 'no wage'}</b><span>${lab}, a day</span></div>`;
+  let h = stat('a woman', r.female) + '<br>' + stat('a man', r.male);
+  if (r.ratio != null) h += `<p class="note">A woman's unpaid work in ${esc(name)} is worth ${r.ratio.toFixed(1)} times a man's at these settings.</p>`;
+  for (const [sex, lab] of [['female', 'women'], ['male', 'men']]) {
+    if (r[sex].wage == null && !(o.wsex !== 'own' && sex === 'male')) h += `<p class="warn">${r[sex].workers === 0 ? `The survey sample has no ${o.wsex === 'own' ? lab : 'workers'} in ${o.wage} work in ${esc(name)}` : `The ${o.wage} wage for ${o.wsex === 'own' ? lab : 'workers'} in ${esc(name)} rests on ${r[sex].workers} ${r[sex].workers === 1 ? 'worker' : 'workers'} in the survey sample, fewer than ${CV.MIN_N}`}, so no value is shown. Choose the other wage series${o.wsex === 'own' ? ' or the all-worker wage' : ''}.</p>`;
+  }
+  if (edited) h += `<p class="warn">The minutes were typed in and are not the survey figure for ${esc(name)}.</p>`;
+  $('#out').innerHTML = h;
+  const line = (lab, x, sex) => x.value ? `<li>${lab}: <b>${mins(x.minutes)}</b> minutes a day${edited ? '' : ` (survey: standard error ${x.se.toFixed(1)}, ${x.n.toLocaleString('en-IN')} people in the sample)`}. The ${who} ${o.wage} wage is <b>${rs2(x.wage)}</b> ${unit}, from ${x.workers.toLocaleString('en-IN')} workers in the sample, which is <b>${rs2(x.rate)}</b> an hour. ${mins(x.minutes)} ÷ 60 × ${x.rate.toFixed(2)} = <b>${rs2(x.value.day)}</b> a day, and × 365 = <b>${rs(x.value.year)}</b> a year.</li>` : `<li>${lab}: no wage that can be used.</li>`;
+  $('#work').innerHTML = `<ol class="work">${line('Women', r.female)}${line('Men', r.male)}</ol><p class="mini">Hourly rate: ${o.hours === 'own' ? (o.wage === 'casual' ? `daily wage ÷ ${o.hoursPerDay} hours` : `monthly earnings ÷ ${o.daysPerMonth} days ÷ ${o.hoursPerDay} hours`) : (o.wage === 'casual' ? `daily wage ÷ ${r.female.hours ?? r.male.hours} hours on a casual day` : `monthly earnings ÷ (${r.female.hours ?? r.male.hours} hours a week × 52 ÷ 12)`) + (o.wsex === 'own' ? ' for women; men have their own hours' : '')}.</p>`;
+  const so = { ...o, override: null }, A = YEARS[2019].states, B = YEARS[2024].states;
+  if (A[name] && B[name]) {
+    const c = CV.change(CV.state(A[name], so), CV.state(B[name], so), RATIO);
+    const li = (lab, x) => `<li>${lab}: <b>${x.minutes[0]}</b> minutes a day in 2019 and <b>${x.minutes[1].toFixed(0)}</b> in 2024, a change of ${signed(x.diff)} with a standard error of ${x.se.toFixed(1)}: ${x.clear ? 'clear of sampling error' : 'within sampling error'}. ${x.real == null ? `No value for one of the years, because the ${o.wage} wage rests on fewer than ${CV.MIN_N} workers.` : `A year of it was worth <b>${rs(x.value[0])}</b> in 2019 at 2024 prices and <b>${rs(x.value[1])}</b> in 2024, a real change of <b>${pct(x.real)}</b>. The real hourly rate changed by ${pct(x.rate)}.`}</li>`;
+    $('#chg').innerHTML = `<p class="note">${esc(name)}, survey minutes of each year${edited ? ', not the minutes typed in' : ''}.</p><ol class="work">${li('Women', c.female)}${li('Men', c.male)}</ol>`;
+  } else $('#chg').innerHTML = `<p class="note">${esc(name)} was not reported as the same unit in both years, so there is no comparison.</p>`;
+  const cmp = Object.keys(B).filter(k => A[k]).map(k => ({ name: k, ...CV.change(CV.state(A[k], so), CV.state(B[k], so), RATIO).female })).sort((x, y) => x.diff - y.diff);
+  $('#chgAll').innerHTML = `<table><thead><tr><th scope="col">State</th><th scope="col">Women, min 2019</th><th scope="col">2024</th><th scope="col">Change</th><th scope="col">Clear?</th><th scope="col">Real change in value</th></tr></thead><tbody>${cmp.map(x => `<tr><td>${esc(x.name)}</td><td>${x.minutes[0]}</td><td>${x.minutes[1].toFixed(0)}</td><td>${signed(x.diff)} ± ${(CV.Z * x.se).toFixed(0)}</td><td>${x.clear ? 'yes' : 'no'}</td><td>${pct(x.real)}</td></tr>`).join('')}</tbody></table>`;
+  const rows = CV.table(D, o);
+  $('#all').innerHTML = `<table><thead><tr><th scope="col">State</th><th scope="col">Women, min</th><th scope="col">Men, min</th><th scope="col">₹ an hour, women</th><th scope="col">Women, ₹ a year</th><th scope="col">Men, ₹ a year</th><th scope="col">Ratio</th></tr></thead><tbody>${rows.map(x => `<tr><td>${esc(x.name)}</td><td>${Math.round(x.female.minutes)}</td><td>${Math.round(x.male.minutes)}</td><td>${x.female.rate == null ? 'none' : x.female.rate.toFixed(0)}</td><td>${x.female.value ? rs(x.female.value.year) : 'none'}</td><td>${x.male.value ? rs(x.male.value.year) : 'none'}</td><td>${x.ratio == null ? 'none' : x.ratio.toFixed(1)}</td></tr>`).join('')}</tbody></table>`;
+}
+$('#year').addEventListener('change', () => { setYear(); fill(); render(); });
+for (const id of ['state', 'age', 'scope']) $('#' + id).addEventListener('change', () => { fill(); render(); });
+for (const id of ['wage', 'wsex', 'hpd', 'dpm']) $('#' + id).addEventListener('input', render);
+$('#hrs').addEventListener('change', () => { $('#ownRow').style.display = $('#hrs').value === 'own' ? '' : 'none'; render(); });
+for (const id of ['mF', 'mM']) $('#' + id).addEventListener('input', () => { edited = true; render(); });
+$('#reset').addEventListener('click', () => { fill(); render(); });
+fill(); render();
+</script>
+<script src="../js/tool.js" defer></script>
+<script src="../js/dyslexia-font.js" data-accent="var(--purple2)" data-radius="99px" defer></script>
+</body>
+</html>

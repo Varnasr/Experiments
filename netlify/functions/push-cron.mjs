@@ -6,7 +6,7 @@ import webpush from "web-push";
 export default async () => {
   const pub = process.env.VAPID_PUBLIC_KEY, priv = process.env.VAPID_PRIVATE_KEY;
   if (!pub || !priv) return new Response("no vapid keys", { status: 503 });
-  webpush.setVapidDetails("mailto:varna.sr@gmail.com", pub, priv);
+  webpush.setVapidDetails("mailto:info@idealog.works", pub, priv);
 
   const hour = new Date().getUTCHours();
   const store = getStore("push-subs");
@@ -19,7 +19,7 @@ export default async () => {
     try {
       await webpush.sendNotification(rec.sub, JSON.stringify({
         title: "⭐ Today's 5 time!",
-        body: "Five little questions with Kundendu — little and often wins!",
+        body: "Five little questions today. Little and often wins!",
         url: "https://littlek.in/"
       }));
       sent++;

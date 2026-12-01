@@ -113,6 +113,77 @@ Python implementation.
 
 ---
 
+### Fiscal Incidence
+
+Who pays a tax and who receives a transfer, from a table of income groups:
+concentration coefficients, Kakwani indices, the Reynolds–Smolensky
+redistributive effect split into vertical equity and reranking, and the
+marginal contribution of each instrument to the fall in the Gini.
+
+**Directory:** `fiscal-incidence/`
+**Stage:** Active
+
+---
+
+### Multidimensional Poverty
+
+The Alkire–Foster adjusted headcount ratio from an uploaded file of 0/1
+deprivations: H, A and M₀, censored headcounts and indicator shares, a
+breakdown by group, vulnerable and severe shares, and the index at other
+cutoffs.
+
+**Directory:** `mpi-calculator/`
+**Stage:** Active
+
+---
+
+### Robustness Value
+
+How strong an unobserved confounder would have to be to overturn a regression
+estimate: the Cinelli–Hazlett robustness value, the partial R² of the
+treatment, and the adjusted estimate for a confounder as strong as a named
+covariate.
+
+**Directory:** `robustness-value/`
+**Stage:** Active
+
+---
+
+### Unpaid Care Valuation
+
+Unpaid domestic and care work valued at market wages, by state and sex:
+minutes from the Time Use Survey 2024 unit-level data and wages from the
+Periodic Labour Force Survey 2024. A year switch gives 2019 as well, from the
+survey report and the PLFS unit-level data, and the page sets the two years
+side by side in 2024 prices and marks which changes in minutes are clear of
+sampling error.
+
+**Directory:** `care-valuation/`
+**Stage:** Active
+
+---
+
+### Child Growth z-scores
+
+Height-for-age, weight-for-height, weight-for-age and BMI-for-age for children
+under five against the WHO 2006 Child Growth Standards, for one child or a
+pasted list.
+
+**Directory:** `anthro-zscores/`
+**Stage:** Active
+
+---
+
+### Rupee Converter
+
+Rupee amounts restated across months and years with the all-India Consumer
+Price Index, and converted to and from 2021 PPP dollars.
+
+**Directory:** `rupee-converter/`
+**Stage:** Active
+
+---
+
 ### RCT Planner
 
 Power and minimum detectable effect for individual and cluster designs (ICC,
@@ -122,6 +193,30 @@ randomiser for an uploaded baseline with a balance table, joint F-test and a
 randomisation record for the pre-analysis plan.
 
 **Directory:** `rct-planner/`
+**Stage:** Active
+
+---
+
+### Sampling Design
+
+Sample size for a survey estimate or a change between two rounds (design
+effect, finite population correction, non-response); proportional, Neyman and
+equal allocation across strata with the standard error under each; and a
+seeded systematic PPS draw of clusters from an uploaded frame, with weights and
+a sampling record.
+
+**Directory:** `sampling-design/`
+**Stage:** Active
+
+---
+
+### Multiple Outcomes & Attrition Bounds
+
+P-values for a family of outcomes adjusted by Bonferroni, Holm,
+Benjamini–Hochberg and sharpened q-values; and Lee and Manski bounds on a
+treatment effect under differential attrition, with bootstrap intervals.
+
+**Directory:** `trial-checks/`
 **Stage:** Active
 
 ---
@@ -300,7 +395,7 @@ An AI-powered tool for translating Hindi Supreme Court and High Court petitions 
 
 ---
 
-### Kundendu's Learn & Play
+### Little K Learn & Play
 
 A playful Class 1 CBSE worksheet generator for a young learner, with a structured course running alongside it.
 
@@ -317,10 +412,10 @@ A playful Class 1 CBSE worksheet generator for a young learner, with a structure
 
 Following a synthetic-phonics scope and sequence, the reading path introduces sounds before letters and letters in the order that makes words fastest, and includes eight decodable readers across six stages, each using only the sounds taught by that point, with word-by-word read-along audio. Every lesson also carries a short note for the grown-up explaining the rule and how to teach it.
 
-**Directory:** `kundendu-worksheets/`
+**Directory:** `littlek/`
 **Stage:** Active
 
-Installable PWA: add it to a phone or tablet home screen and it works fully offline after the first visit. Single dependency-free HTML file plus a small service worker; open `kundendu-worksheets/index.html` or visit it on the deployed site.
+Installable PWA: add it to a phone or tablet home screen and it works fully offline after the first visit. Single dependency-free HTML file plus a small service worker; open `littlek/index.html` or visit it on the deployed site.
 
 ---
 
@@ -408,6 +503,8 @@ Projects in this repo follow a simple lifecycle:
 ```
 Experiments/
 ├── index.html                          # Experiments index page
+├── css/tool.css                        # the look the tool pages share, loaded after their own styles
+├── js/tool.js                          # folds a tool page's opening text to two lines on a phone
 ├── causal-workbench/                   # DiD, event study, synthetic control
 ├── poverty-inequality/                 # Lorenz curves, FGT, Datt–Ravallion, live PIP
 ├── survey-audit/                       # field-data quality checks
@@ -415,7 +512,15 @@ Experiments/
 ├── women-indicators/                   # NFHS women's indicators, live DHS API
 ├── heat-exposure/                      # WBGT, safe hours, wages lost, 35-year trend
 ├── wage-gap/                           # Oaxaca–Blinder decomposition
+├── fiscal-incidence/                   # Kakwani, Reynolds–Smolensky, reranking from grouped data
+├── mpi-calculator/                     # Alkire–Foster index from 0/1 deprivations
+├── robustness-value/                   # Cinelli–Hazlett sensitivity to an omitted variable
+├── care-valuation/                     # unpaid care valued at PLFS wages, by state and sex
+├── anthro-zscores/                     # WHO 2006 child growth z-scores
+├── rupee-converter/                    # CPI across time and 2021 PPP dollars
 ├── rct-planner/                        # power/MDE and stratified randomiser
+├── sampling-design/                    # sample size, allocation, PPS draw of clusters
+├── trial-checks/                       # multiple-testing adjustments, Lee and Manski bounds
 ├── cost-benefit/                       # NPV/BCR/IRR with Monte Carlo
 ├── land-acquisition/                   # RFCTLARR 2013 compensation
 ├── expense-ledger/                     # election expenses against the Rule 90 ceiling
@@ -428,7 +533,7 @@ Experiments/
 ├── flipbook/                           # PDF to page-turning book, self-contained export
 ├── court-translator/
 │   └── index.html                      # Court Petition Translator UI
-├── kundendu-worksheets/
+├── littlek/
 │   ├── index.html                      # worksheet generator + structured course
 │   └── sw.js                           # offline service worker
 ├── netlify/
@@ -473,4 +578,4 @@ This repository is part of the [OpenStacks for Change](https://github.com/Varnas
 
 ## License
 
-MIT License. See [LICENSE](LICENSE) for details.
+MIT License. See [LICENSE](LICENSE) for details. One directory is the exception: `regression-discontinuity/` ports part of rdrobust, which is GPL-3.0, so that directory is licensed GPL-3.0 under its own [LICENSE](regression-discontinuity/LICENSE).
