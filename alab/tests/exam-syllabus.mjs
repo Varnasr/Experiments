@@ -25,12 +25,25 @@
  */
 import { chromium } from 'playwright-core';
 import { deflateSync } from 'node:zlib';
-import { writeFileSync, mkdtempSync } from 'node:fs';
+import { writeFileSync, mkdtempSync, existsSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const BASE = process.env.ALAB_URL || 'http://localhost:8199/alab/';
-const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+/* Find the browser rather than name a build of it. This line used to read
+   chromium-1194, which is one sandbox image: the directory is chromium-1243
+   today, so the test failed to launch while the other seven suites, which
+   scan for it, all passed. A hardcoded path here fails on any version bump
+   and says nothing about the app. */
+const pwDir = '/opt/pw-browsers';
+const EXE = process.env.CHROME || process.env.PW_CHROMIUM || (() => {
+  const roots = existsSync(pwDir)
+    ? readdirSync(pwDir).filter(d => d.startsWith('chromium')).map(d => `${pwDir}/${d}`) : [];
+  for (const r of roots)
+    for (const bin of ['/chrome-linux/chrome', '/chrome-linux/headless_shell'])
+      if (existsSync(r + bin)) return r + bin;
+  return undefined;
+})();
 
 let pass = 0, fail = 0;
 const ok = (c, m) => { if(c){ pass++; console.log('ok   ' + m); } else { fail++; console.log('FAIL ' + m); } };
@@ -50,7 +63,7 @@ function makePdf(line){
   return Buffer.concat([head, z, tail]);
 }
 
-const b = await chromium.launch({ executablePath: EXE });
+const b = await chromium.launch(EXE ? { executablePath: EXE } : {});
 const ctx = await b.newContext({ viewport:{width:390, height:844} });
 const p = await ctx.newPage();
 const errors = [];
