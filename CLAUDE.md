@@ -977,10 +977,45 @@ to seven blocks in one sheet, with no page errors and no sideways scroll.
 Before this the generator could produce neither form for English, although
 `MARKS()` and `LINES()` had priced and ruled both since they were written.
 
-**Still open, in the same shape.** Social Science has 277 questions and no
-assertion-reason; AI and Thinking has 79 and none. Check the book covers
-Sanskrit 0 of 19 chapters, Maths 2 of 14, AI and Thinking 1 of 5, Science 7
-of 13, Social Science 7 of 15 and Hindi 8 of 18.
+**Still open.** Check the book covers Sanskrit 0 of 19 chapters, Maths 2 of
+14, AI and Thinking 1 of 5, Science 7 of 13, Social Science 7 of 15 and
+Hindi 8 of 18. The assertion-reason gap in Social Science and AI and
+Thinking was closed the same day, in the section below.
+
+## Every subject can now set an assertion and reason
+
+Counted on 24 December 2026, Social Science had 277 questions and not one
+assertion and reason, and AI and Thinking had 79 and none. `SST_BANK3` adds
+fifteen, one per chapter, and `CT_BANK2` adds five, one per chapter. Social
+Science goes to 292 and AI and Thinking to 84, and all seven subjects now
+carry the form.
+
+**Spread by design, as in English and Maths.** Social Science answers (a)
+four times, (b) four, (c) four and (d) three; AI and Thinking (a) twice and
+each of the others once. Across the whole bank the form now answers (a) 88
+times out of 127 against 76 of 77 at the start of the day, with (b) and (d)
+used 21 times between them where they had never been used at all.
+
+Four of the fifteen Social Science reasons are false statements a student is
+likely to believe, which is the useful kind: the Tropic of Cancer put in the
+southern hemisphere, the Rajya Sabha able to pass a motion of no confidence,
+the Supreme Court as the court of first instance in criminal cases, and 1707
+as the year the Mughal empire was overthrown in a battle. Two assertions are
+false the same way: that the Congress of 1885 demanded complete independence,
+and that most Indians now live in towns.
+
+Figures and dates used, all of them checkable: the Permanent Settlement of
+1793; Aurangzeb's death in 1707; Shivaji crowned at Raigad in 1674; the
+Lahore session of December 1929 and 26 January 1930 observed as Independence
+Day; Article 326 and the voting age lowered from twenty-one to eighteen in
+1989; Part IVA and Article 51A added by the Forty-second Amendment in 1976;
+and the urban share of the population at 31.2 per cent in the 2011 Census
+against 17.3 per cent in 1951.
+
+Verified in a browser at 390x844: fourteen Social Science worksheets
+produced the form in ten of them and fourteen AI and Thinking worksheets in
+nine, each with the four options printed, no page errors and no sideways
+scroll.
 
 ## The reading-font button was missing on both app domains
 
