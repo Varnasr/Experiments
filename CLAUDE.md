@@ -772,6 +772,46 @@ return questions, the worksheet marks, flashcards open, the course map lists
 mode was confirmed from outside the script by reading `.caller` on one of its
 functions, which throws a TypeError only when the function is strict.
 
+## A Lab's subject ledes counted their own chapters wrong
+
+The lede above each subject's chapter list is the first thing a reader is
+told about that subject, and three of its claims had stopped being true.
+The Sanskrit lede said "The twelve lessons are listed" against a list of
+thirteen. It named four grammar sections of the six that exist, and Hindi
+named four of its eight. Both ended by saying the grammar sections "carry
+the drills", which was true only while the lessons had no questions of
+their own; `LESSON_BANK` gave them all some and the sentence stayed.
+
+Underneath those was the defect that caused them. `lesson:true` is
+authored on 13 Sanskrit rows and 10 Hindi rows, and it never reached the
+app: the chapter maps in `SUBJECTS` rebuild each chapter from an explicit
+field list, and `lesson` was not in it. So the line under the book name
+that reads "10 lessons + 8 grammar" could not render at all. It was
+keyed off `!c.bank`, a proxy that worked only while the lessons had no
+bank, so after `LESSON_BANK` every subject counted nought lessons and the
+line always fell through to "N chapters". Nothing threw, every suite
+stayed green, and the two numbers never met.
+
+The counts and the grammar list are read off `S.chapters` now, by
+`langLede` in `renderLearn`, and `NUMWORD` runs to twenty because the
+chapter lists run past ten. Two Sanskrit grammar titles carry commas of
+their own, so the list is joined with middots: comma-joined it reads as
+nine sections rather than six.
+
+`alab/tests/lede-counts.mjs` holds prose and data together. It builds the
+phrase it expects from the chapter list and fails when the page does not
+carry it, for the typed ledes as well: Science claims thirteen chapters
+and six set in the September paper, Maths fourteen, Social Science
+fifteen, CT and AI four AI chapters, and each is derived rather than
+read. It also compares `HIN` and `SKT` against `SUBJECTS` directly, so
+the flag going missing between the source rows and the chapter map fails
+on its own, and checks that a lede promising questions behind every
+chapter or a mind map on every chapter is telling the truth. `CLAIMS`
+names every subject, so a new one fails until somebody decides whether
+its lede states a count. Fault-injected four ways: the dropped flag, the
+old typed Sanskrit lede, a grammar list cut short, and a chapter added to
+Science with the typed count left behind.
+
 ## The reading-font button was missing on both app domains
 
 Both family apps load `../js/dyslexia-font.js`. At `idealogworks.foo/littlek/` that is `/js/dyslexia-font.js` and it loads. At `littlek.in/` and `alab.cloud/` the same address fell under the rule that rewrites the whole domain into the app's folder, so the script and the OpenDyslexic files answered 404 and the button never appeared. Found on 21 November 2026 by fetching the live domains; every test and axe run serves the apps at `/littlek/` and `/alab/`, where it works, so nothing here could see it. `netlify.toml` now rewrites `/js/*` and `/fonts/*` on each domain to the repository root, above the catch-all. A hostname rule cannot be tried on a deploy preview: check the two live addresses after a deploy. Anything else an app loads from outside its own folder needs the same pair of rules.

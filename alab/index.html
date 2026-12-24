@@ -8309,13 +8309,13 @@ const SUBJECTS = {
   hin:{
     id:'hin', name:'Hindi', book:'\u092e\u0932\u094d\u0939\u093e\u0930 (Malhar)', hasExam:false, script:'deva',
     chapters:HIN.map((c,i) => ({key:'hin'+c.n, n:c.n, title:c.title, sub:c.sub,
-                           hue:HIN_HUES[i % HIN_HUES.length], exam:false, bank:hasBank('hin', c.n),
+                           hue:HIN_HUES[i % HIN_HUES.length], exam:false, bank:hasBank('hin', c.n), lesson:!!c.lesson,
                            map:c.map, mind:HIN_MIND[c.n], notes:c.notes, art:HIN_ART[i]}))
   },
   skt:{
     id:'skt', name:'Sanskrit', book:'\u0930\u0941\u091a\u093f\u0930\u093e \u092d\u093e\u0917 \u0969 (Ruchira 3)', hasExam:false, script:'deva',
     chapters:SKT.map((c,i) => ({key:'skt'+c.n, n:c.n, title:c.title, sub:c.sub,
-                           hue:SKT_HUES[i % SKT_HUES.length], exam:false, bank:hasBank('skt', c.n),
+                           hue:SKT_HUES[i % SKT_HUES.length], exam:false, bank:hasBank('skt', c.n), lesson:!!c.lesson,
                            map:c.map, mind:SKT_MIND[c.n], notes:c.notes, art:SKT_ART[i]}))
   },
   math:{
@@ -8635,14 +8635,43 @@ function renderLearn(){
     math:'Class VIII mathematics, from the NCERT <em>Ganita Prakash</em> textbook: all fourteen chapters across Part 1 and Part 2.',
     eng:'Class VIII English: grammar, usage, vocabulary and the writing formats. Deliberately not the reader: an MCQ on a poem tests whether you recognise the answer, not whether you can read or write about it. This is the half of the paper that drills, and it is the same whichever reader your school sets.',
     sst:'Class VIII Social Science, from the NCERT <em>Exploring Society: India and Beyond</em> textbook: both parts, fifteen chapters, spanning geography, history, civics, economics and heritage. Every chapter opens with a mind map. The notes follow the book, because the paper is set from the book. Where the book is wrong, thin, or handing you one side of an argument without saying so, a <b>Check the book</b> panel says what is actually the case, gives the source, and then says what to write in the exam anyway.',
-    ct:'Computational Thinking and Artificial Intelligence, from the CBSE Class 8 Student Handbook. Part 1 of that handbook works through the first seven chapters of <em>Ganita Prakash</em>, which are already in the Maths tab, so chapter 1 here covers the thinking skills themselves and the four AI chapters carry the new material.',
-    hin:'Class VIII Hindi, from the NCERT <em>\u092e\u0932\u094d\u0939\u093e\u0930</em> textbook: not Vasant, which it replaced. The ten \u092a\u093e\u0920 are listed with their \u0935\u093f\u0927\u093e and what to note as you read; the \u0935\u094d\u092f\u093e\u0915\u0930\u0923 sections after them, \u0938\u0902\u0927\u093f, \u0938\u092e\u093e\u0938, \u0905\u0932\u0902\u0915\u093e\u0930, \u0915\u093e\u0930\u0915, are where the marks go, and those carry the drills.',
-    skt:'Class VIII Sanskrit, from the NCERT <em>\u0930\u0941\u091a\u093f\u0930\u093e \u092d\u093e\u0917 \u0969</em> textbook. The twelve lessons are listed with what each title means; the grammar sections that follow, \u0936\u092c\u094d\u0926\u0930\u0942\u092a, \u0927\u093e\u0924\u0941\u0930\u0942\u092a, \u0915\u093e\u0930\u0915, \u0938\u0928\u094d\u0927\u093f, are where the marks are, and those carry the drills.'
+    ct:'Computational Thinking and Artificial Intelligence, from the CBSE Class 8 Student Handbook. Part 1 of that handbook works through the first seven chapters of <em>Ganita Prakash</em>, which are already in the Maths tab, so chapter 1 here covers the thinking skills themselves and the four AI chapters carry the new material.'
   };
-  $('#learnLede').innerHTML = (LEDE[S.id] || '') + checkIndex(S.id, S.chapters);
+  /* Hindi and Sanskrit are a run of lessons followed by a run of grammar
+     sections, and both counts are facts about the chapter list rather than
+     prose. They were typed, and they had drifted: the Sanskrit lede said
+     "twelve lessons" against a list of thirteen, and both named four grammar
+     sections of the six and eight that exist. They also still claimed the
+     grammar sections "carry the drills", which stopped being true the day
+     LESSON_BANK gave every lesson questions. All of it is read off
+     S.chapters now, and tests/lede-counts.mjs fails if prose and data part
+     company again. */
+  const langLede = () => {
+    const ls = S.chapters.filter(c => c.lesson), gs = S.chapters.filter(c => !c.lesson);
+    if(!ls.length) return null;
+    const w = n => NUMWORD[n] || n;
+    /* Two of the Sanskrit grammar titles contain commas of their own
+       (\u0938\u0902\u0916\u094d\u092f\u093e, \u0935\u093e\u0938\u0930\u093e\u0903, \u092e\u093e\u0938\u093e\u0903), so a comma-joined list would read
+       as nine sections rather than six. Middots keep the groups apart. */
+    const list = gs.map(c => c.title).join(' &middot; ');
+    if(S.id === 'hin') return 'Class VIII Hindi, from the NCERT <em>\u092e\u0932\u094d\u0939\u093e\u0930</em> textbook: '
+      + `not Vasant, which it replaced. The ${w(ls.length)} \u092a\u093e\u0920 are listed with their `
+      + `\u0935\u093f\u0927\u093e and what to note as you read. The ${w(gs.length)} \u0935\u094d\u092f\u093e\u0915\u0930\u0923 sections after them, `
+      + `${list}, are where the marks go. Every chapter has questions behind it, the \u092a\u093e\u0920 included.`;
+    if(S.id === 'skt') return 'Class VIII Sanskrit, from the NCERT <em>\u0930\u0941\u091a\u093f\u0930\u093e \u092d\u093e\u0917 \u0969</em> textbook. '
+      + `The ${w(ls.length)} lessons are listed with what each title means. The ${w(gs.length)} grammar `
+      + `sections that follow, ${list}, are where the marks are. Every chapter has questions behind it, `
+      + 'the lessons included.';
+    return null;
+  };
+  $('#learnLede').innerHTML = (langLede() || LEDE[S.id] || '') + checkIndex(S.id, S.chapters);
   /* "18 chapters" is true but unhelpful for the language subjects, where the
-     lessons and the grammar sections are quite different animals. */
-  const lessons = S.chapters.filter(c => !c.bank).length;
+     lessons and the grammar sections are quite different animals. The split
+     used to be read off `bank`, which worked only while the lessons had no
+     questions of their own; once LESSON_BANK gave them some, every subject
+     reported nought lessons and this sentence never ran again. It reads the
+     flag the source rows carry, which the chapter maps now keep. */
+  const lessons = S.chapters.filter(c => c.lesson).length;
   const drills  = S.chapters.length - lessons;
   /* innerHTML, not textContent: a book name may carry an entity (CT &amp; AI).
      The publisher belongs to the subject, the CT handbook is CBSE's own, and
@@ -8687,7 +8716,9 @@ function renderLearn(){
 /* Both subjects have a bank now. The gate stays because it is cheap insurance:
    if a subject ever has notes and no questions, say so plainly rather than hand
    over a generator with nothing behind it. */
-const NUMWORD = ['no','one','two','three','four','five','six','seven','eight','nine','ten'];
+const NUMWORD = ['no','one','two','three','four','five','six','seven','eight','nine','ten',
+                 'eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen',
+                 'eighteen','nineteen','twenty'];
 function renderKicker(){
   const n = Object.keys(SUBJECTS).length;
   $('#kicker').innerHTML = `CBSE Class VIII &middot; ${NUMWORD[n] || n} subjects`;
