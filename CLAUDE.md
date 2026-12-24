@@ -555,6 +555,22 @@ commit `index.html`.
   per-subject comparison and `alab/tests/board.mjs`, which pins the two
   subjects where the app and the board disagree.
 
+- **`web-push` 4.0.0 breaks both push functions, and no import style works on
+  both majors.** `netlify/functions/push-cron.mjs` and `push-subscribe.mjs`
+  do `import webpush from "web-push"`. Version 4.0.0 migrated the package to
+  ESM and dropped the default export, so that line throws
+  `SyntaxError: The requested module 'web-push' does not provide an export
+  named 'default'` at module load, before any handler runs. Switching to
+  named imports does not make it portable: on 3.6.7, which is CommonJS, node
+  detects neither `setVapidDetails` nor `sendNotification` as a named export
+  and the import throws the matching error. Both were tested, on node 22,
+  against each version. `package.json` pins `^3.6.7`, so nothing pulls 4.x
+  today; the hazard is a dependency sweep or a `web-push@latest`. Nothing in
+  this repository exercises the push path, so it would fail silently and only
+  a missing notification would show it. Bump the major and the two import
+  lines in the same commit, and send one notification from the deployed
+  function afterwards.
+
 - **Inline event handlers work here only because `script-src` carries
   `'unsafe-inline'`.** Two of them, both in `library-builder`.
   Tighten that to a nonce or a hash and both stop firing with nothing on
@@ -630,7 +646,8 @@ word in it is inside `satpinckehrmdgo`. "bag" was the one word that had to
 change. Lesson ids are unchanged, so saved progress still maps.
 
 `littlek/tests/sequence.mjs` pins it, and runs in CI beside axe
-because it needs the same browser. It serves the repository itself, the
+because it needs the same browser. It checked this by letter, which is why the
+five later books went unchecked; the section above carries what replaced it. It serves the repository itself, the
 way `scripts/axe.mjs` does, so the workflow step is one command: a step
 that backgrounds a server with `&` can hold itself open after the test
 has finished, because the server inherits the step's stdout. It drives each lesson's own generator
@@ -645,6 +662,61 @@ test ever written because there is nothing left to fail.
 A picture cue is not a word he reads. `p2c`, `p4a` and `p4b` ask only for the
 first sound, so "elephant" and "ox" are fine there and the check leaves them
 alone.
+
+## The five later books reached past their stage too, and a letter check cannot see it
+
+The module 3 fix below was checked by LETTER: `littlek/tests/sequence.mjs`
+compared each word against `satpin`, then `satpinckehrmdgo`. That works for
+modules 3 and 4 and stops working at module 5, which finishes the alphabet.
+From `p5e` on every letter is taught, so a letter check passes everything, and
+the five later books were never checked by anything.
+
+All five reached past their stage, in the same way module 3 had. The module 7
+book, whose whole subject is sh and ch, opened on "A ship is on the sea" and
+closed on "The ship sails on": `ea` and `ai` are module 10. The module 9 book
+had "flew", "bird" and "rain". The module 8 book had "birds" and "took". And
+"Dad and Sam got home" put a magic e in a module 4 book, six modules early.
+Twelve words across six of the eight books. Nothing failed, every check stayed
+green, and the books turned their pages.
+
+**So the unit is the grapheme now, not the letter.** The test carries a list of
+multi-letter spellings with the module that teaches each (`sh ch th ng ck` at
+7, `ee ea oo ai ay oa ow` at 10), a list this path never teaches at all, magic
+e as a word shape, and a final y as a vowel. `TRICKY_WORDS` are exempt, which
+is how decodable readers are normally built: a handful of sight words buys
+readable sentences. The comprehension questions are not checked, because an
+adult reads those.
+
+Three things about that check are worth not rediscovering:
+
+- **It has to look for spellings whose letters are all taught.** "bird" is
+  b-i-r-d, every one a module 5 letter, and it is still not readable, because
+  `ir` is one sound no lesson gives him. A segmenter alone passes it.
+- **Overlapping spellings must be resolved longest-first.** "near" is n + ea +
+  r. A first version searched for substrings, found the `ar` lying across the
+  `ea`, and failed a correct module 10 word. Segment left to right and take
+  the longest match at each position, from the taught and never-taught lists
+  together.
+- **Blends and the -s ending are deliberately not modelled.** Both are taught
+  later than some books use them ("swims" in a module 7 book, "digs" before
+  module 12), and both are made of letters he already has, one sound each.
+  Flagging them fails almost every reader here and says nothing about whether
+  a child can read it.
+
+Six faults were injected and each fails: the module 10 team back in the module
+7 book, the magic e back in the module 4 book, the r-controlled vowel, a final
+y, a stage dropped from three books to one, and an emptied book bank. The
+first three are the original text restored, which is what shows the check
+would have caught the real thing.
+
+**Every stage has at least two books now, and the word-count floors hold it
+there.** `lsBook` picks one at random, so `digraph`, `blend`, `magic_e` and
+`teams`, holding one book each, handed back the same story every visit. Eight
+books were added, two to each of those four, taking the course from 8 books to
+16 and from 48 pages to 96. The floors in `MINIMUM` are set at about four
+fifths of what each lesson yields, and the counts are deterministic because 25
+runs of a generator exhausts its bank, so a stage falling back to one book
+loses about a third of its words and fails.
 
 ## Neither child is named, on the site or in these files
 
@@ -662,6 +734,43 @@ The two old folder names are written in exactly two redirect rules in
 are still in the commit history; rewriting it is the owner's decision and has
 not been taken. Do not write either name in a file, a commit message or a
 pull request.
+
+## Six thousand lines stopped being checked, and the app ran the same
+
+`"use strict"` is a directive only while nothing but string literals comes
+before it. One statement above it and the whole script is sloppy again, with
+nothing to show for it: a mistyped name makes a global instead of throwing,
+and `this` in a plain function becomes window.
+
+`littlek` lost strict mode that way. The storage migration that moves progress
+from the old key prefix was added above the directive, so from then until
+1 December 2026 the 6,000 lines below it ran unchecked. Every check in this
+repository stayed green, the page rendered, all 162 lessons generated. The
+directive is the first statement again and the migration sits under it.
+
+`scripts/check-inline-js.mjs` pins it, and lets node do the parsing, because
+reading the text means knowing a brace in a regex from a brace in a block. Two
+questions: is the directive at the script's top level, which is true only when
+everything before it parses on its own; and is the script actually strict,
+which `with({}){}` answers, since it is a SyntaxError in strict mode and legal
+outside it. **A hand-written scanner got this wrong in the obvious way.** The
+first version reported `regression-discontinuity`, where `'use strict'` is the
+first statement inside `const RD = (() => { ... })` and is a correct
+function-level directive.
+
+Four faults were injected. A statement above the directive fails. A
+function-level directive does not, which is the false positive above. The
+unescaped `</script` the file already caught still fails. Deleting the
+directive outright does not fail, on purpose: no directive means none was
+intended, and the check finds a directive that is not working rather than the
+absence of one.
+
+Restoring it was verified in a browser, because six weeks of sloppy mode is
+long enough to write code that needs it: all 162 lesson generators run and
+return questions, the worksheet marks, flashcards open, the course map lists
+71 modules, and a lesson, the daily five and Surprise me all render. Strict
+mode was confirmed from outside the script by reading `.caller` on one of its
+functions, which throws a TypeError only when the function is strict.
 
 ## The reading-font button was missing on both app domains
 

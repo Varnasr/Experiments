@@ -73,6 +73,33 @@ function blocks(html) {
   return found;
 }
 
+/* "use strict" is a directive only while nothing but string literals comes
+   before it. One statement above it and the whole script silently becomes
+   sloppy: a mistyped name makes a global instead of throwing, and `this` in
+   a plain function becomes window. Nothing errors and nothing logs.
+
+   littlek/index.html lost strict mode that way for six weeks, when a
+   localStorage migration was inserted above the directive.
+
+   Node does the parsing, because deciding this by reading the text means
+   knowing a brace in a regex from a brace in a block. Two questions:
+
+   is the "use strict" at the script's top level?  everything before it
+     parses on its own only when the braces before it are balanced, so a
+     directive inside a function (`(() => { 'use strict'; ... })`, which is
+     correct and is what regression-discontinuity has) does not parse and is
+     left alone;
+   is the script actually strict?  `with` is a SyntaxError in strict mode
+     and legal outside it, so appending one answers it without running
+     anything. */
+async function strictModeIsOff(body, parses) {
+  const found = /(?:^|[;{}\n])[ \t]*(['"])use strict\1[ \t]*;/m.exec(body);
+  if (!found) { return false; }
+  const at = found.index + found[0].indexOf(found[1]);
+  if (!await parses(body.slice(0, at))) { return false; }   // inside a function: fine
+  return await parses(`${body}\n;with({}){}\n`);           // still legal: not strict
+}
+
 let checked = 0;
 const failures = [];
 
@@ -87,16 +114,33 @@ for (const page of await pages()) {
       }
       continue;
     }
+    let seq = 0;
+    const parses = async code => {
+      const file = path.join(tmpdir(), `inline-${process.pid}-${checked}-${seq += 1}.js`);
+      await writeFile(file, code);
+      try { await run(process.execPath, ['--check', file]); return true; }
+      catch { return false; }
+      finally { await unlink(file).catch(() => {}); }
+    };
+
     const tmp = path.join(tmpdir(), `inline-${process.pid}-${checked}.js`);
     await writeFile(tmp, b.body);
+    let parsed = true;
     try {
       await run(process.execPath, ['--check', tmp]);
     } catch (err) {
+      parsed = false;
       const why = String(err.stderr || err).split('\n')
         .find(l => /SyntaxError|Unexpected/.test(l)) || 'did not parse';
       failures.push({ page, line: b.line, why: why.trim(), terminated: b.terminated });
     } finally {
       await unlink(tmp).catch(() => {});
+    }
+
+    if (parsed && await strictModeIsOff(b.body, parses)) {
+      failures.push({ page, line: b.line, terminated: b.terminated,
+                      why: '"use strict" is not the first statement here, so it is not a '
+                         + 'directive and this script runs in sloppy mode' });
     }
   }
 }
@@ -108,8 +152,9 @@ if (failures.length) {
     console.log(`  ${f.page}:${f.line}  ${f.why}`);
     if (!f.terminated) { console.log('    (this block has no closing </script> at all)'); }
   }
-  console.error(`\nFAIL: ${failures.length} inline script(s) do not parse as the browser cuts them.` +
-                `\nA script tag written from JavaScript must escape its closing tag as <\\/script.`);
+  console.error(`\nFAIL: ${failures.length} inline script problem(s).` +
+                `\nA script tag written from JavaScript must escape its closing tag as <\\/script.` +
+                `\nA "use strict" must be the first statement in its script or function to count.`);
   process.exit(1);
 }
 console.log('OK: every inline script parses.');
