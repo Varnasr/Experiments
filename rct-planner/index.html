@@ -173,17 +173,9 @@
 <!-- contact:end -->
 <footer>Part of <a href="../">Experiments</a> by Varna Sri Raman · Idealog Works · MIT licence · Computation in the browser; uploaded baselines never leave it.</footer>
 
-<script>
-'use strict';
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fmt=(x,d=3)=>(x==null||!isFinite(x))?'—':Number(x).toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:0});
-const pct=(x,d=1)=>(x==null||!isFinite(x))?'—':(100*x).toFixed(d)+'%';
-function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
-function randn(r){let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
-const tip=$('#tip'); document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t){tip.innerHTML=t.getAttribute('data-tip');tip.style.display='block';tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY-10)+'px';}else tip.style.display='none';});
-document.querySelectorAll('.top-tabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.top-tabs button').forEach(x=>x.classList.toggle('on',x===b)); document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v)); });
-
+<script id="core">
+/* The arithmetic, with no reference to the page, so that
+   rct-planner/tests/core.mjs can run it under node. */
 // ── distributions ──
 function lgamma(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];let y=x,t=x+5.5;t-=(x+0.5)*Math.log(t);let s=1.000000000190015;for(let j=0;j<6;j++)s+=c[j]/++y;return -t+Math.log(2.5066282746310005*s/x);}
 function betacf(a,b,x){let m2,aa,c=1,d=1-(a+b)*x/(a+1);if(Math.abs(d)<1e-300)d=1e-300;d=1/d;let h=d;for(let m=1;m<=300;m++){m2=2*m;aa=m*(b-m)*x/((a-1+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;h*=d*c;aa=-(a+m)*(a+b+m)*x/((a+m2)*(a+1+m2));d=1+aa*d;if(Math.abs(d)<1e-300)d=1e-300;c=1+aa/c;if(Math.abs(c)<1e-300)c=1e-300;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-14)break;}return h;}
@@ -200,12 +192,30 @@ function mde(o, N, J){ // returns ITT MDE for given effective N (individuals) or
   const a=o.alpha/o.nout; let n=N, df, deff=1; if(o.design==='clu'){ n=J*o.m; df=Math.max(J-2,1); deff=1+(o.m-1)*o.icc; } else df=Math.max(n-2,1);
   const ta=tInv(1-a/2,df), tb=tInv(o.power,df); return (ta+tb)*Math.sqrt(1/(o.P*(1-o.P)))*Math.sqrt(o.sigma2*(1-o.r2)*deff/n); }
 function powerFor(o,effect,N,J){ const a=o.alpha/o.nout; let n=N, df, deff=1; if(o.design==='clu'){ n=J*o.m; df=Math.max(J-2,1); deff=1+(o.m-1)*o.icc; } else df=Math.max(n-2,1); const se=Math.sqrt(1/(o.P*(1-o.P)))*Math.sqrt(o.sigma2*(1-o.r2)*deff/n); const ta=tInv(1-a/2,df); const lam=Math.abs(effect)/se; return 1-tCdf(ta-lam,df)+tCdf(-ta-lam,df); }
+
+// Smallest number of clusters, or of units enrolled, whose MDE on compliers is
+// no larger than the target. Both searches are bisections on a monotone MDE.
+function needClusters(oc,target,comp){ let lo=4,hi=100000; for(let i=0;i<60;i++){ const mid=Math.floor((lo+hi)/2); if(mde(oc,null,mid)/comp>target) lo=mid+1; else hi=mid; } return hi; }
+function needUnits(o,target,comp,keep){ let lo=10,hi=1e7; for(let i=0;i<60;i++){ const mid=Math.floor((lo+hi)/2); if(mde(o,Math.floor(mid*keep),null)/comp>target) lo=mid+1; else hi=mid; } return hi; }
+if (typeof module !== 'undefined') module.exports = { mde, powerFor, needClusters, needUnits, tInv, tCdf, normCdf, ibeta, fCdfUpper };
+</script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=(x,d=3)=>(x==null||!isFinite(x))?'—':Number(x).toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:0});
+const pct=(x,d=1)=>(x==null||!isFinite(x))?'—':(100*x).toFixed(d)+'%';
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+function randn(r){let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+const tip=$('#tip'); document.addEventListener('mousemove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(t){tip.innerHTML=t.getAttribute('data-tip');tip.style.display='block';tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY-10)+'px';}else tip.style.display='none';});
+document.querySelectorAll('.top-tabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.top-tabs button').forEach(x=>x.classList.toggle('on',x===b)); document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v)); });
+
 $('#otype').onchange=()=>{ $('#contIn').style.display=$('#otype').value==='cont'?'block':'none'; $('#binIn').style.display=$('#otype').value==='bin'?'block':'none'; };
 $('#design').onchange=()=>{ $('#indIn').style.display=$('#design').value==='ind'?'block':'none'; $('#cluIn').style.display=$('#design').value==='clu'?'block':'none'; };
 $('#calc').onclick=()=>{ const o=readPower(); const keep=1-o.attr; const Neff=Math.floor(o.N*keep), Jeff=o.J, meff=o.m*keep; const oc={...o,m:meff}; const itt=o.design==='clu'?mde(oc,null,Jeff):mde(o,Neff,null); const comp=Math.max(o.tu1-o.tu0,1e-9); const late=itt/comp; const unit=o.type==='bin'?'percentage points':(o.sd===1?'SD':'units');
   const show=v=>o.type==='bin'?fmt(100*v,1):fmt(v,3); const sdUnits=o.type==='bin'?null:itt/o.sd;
   // required sample for target
-  let need=null; if(o.target>0){ if(o.design==='clu'){ let lo=4,hi=100000; for(let i=0;i<60;i++){ const mid=Math.floor((lo+hi)/2); if(mde(oc,null,mid)*(1/comp)>o.target) lo=mid+1; else hi=mid; } need=`${hi} clusters of ${o.m} (${hi*o.m} units enrolled)`; } else { let lo=10,hi=1e7; for(let i=0;i<60;i++){ const mid=Math.floor((lo+hi)/2); if(mde(o,Math.floor(mid*keep),null)*(1/comp)>o.target) lo=mid+1; else hi=mid; } need=`${fmt(hi,0)} units enrolled (${fmt(Math.floor(hi*keep),0)} after attrition)`; } }
+  let need=null; if(o.target>0){ if(o.design==='clu'){ const hi=needClusters(oc,o.target,comp); need=`${hi} clusters of ${o.m} (${hi*o.m} units enrolled)`; } else { const hi=needUnits(o,o.target,comp,keep); need=`${fmt(hi,0)} units enrolled (${fmt(Math.floor(hi*keep),0)} after attrition)`; } }
   const pw=o.target>0?(o.design==='clu'?powerFor(oc,o.target*comp,null,Jeff):powerFor(o,o.target*comp,Neff,null)):null;
   $('#mdeOut').innerHTML=`<span class="stat"><b>${show(itt)}</b><span>MDE, intention to treat (${unit})</span></span>${sdUnits!=null&&o.sd!==1?`<span class="stat"><b>${fmt(sdUnits,3)}</b><span>in SD units</span></span>`:''}${comp<1?`<span class="stat"><b>${show(late)}</b><span>MDE on compliers (÷ ${fmt(comp,2)} take-up difference)</span></span>`:''}<span class="stat"><b>${o.design==='clu'?`${Jeff} × ${fmt(meff,1)}`:fmt(Neff,0)}</b><span>${o.design==='clu'?'clusters × units after attrition':'analysed sample after attrition'}</span></span>${o.design==='clu'?`<span class="stat"><b>${fmt(1+(meff-1)*o.icc,2)}</b><span>design effect 1 + (m−1)ρ</span></span>`:''}${o.nout>1?`<span class="stat"><b>${fmt(o.alpha/o.nout,4)}</b><span>α per outcome (Bonferroni, ${o.nout} outcomes)</span></span>`:''}
   ${need?`<div class="ok">To detect an effect of ${o.type==='bin'?fmt(100*o.target,1)+' percentage points':fmt(o.target,3)+' '+unit}${comp<1?' on compliers':''} with power ${pct(o.power,0)}: <b>${need}</b>. With the current design, power for that effect is <b>${pct(pw)}</b>.</div>`:''}

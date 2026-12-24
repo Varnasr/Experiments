@@ -91,6 +91,10 @@ jobs:
       - name: Regression discontinuity against rdrobust
         run: node regression-discontinuity/tests/core.mjs
 
+      # The MDE and power against statsmodels, and clustered designs against scipy.
+      - name: RCT Planner power against statsmodels
+        run: node rct-planner/tests/core.mjs
+
   # axe over every page, in a desktop and a phone viewport, plus a horizontal
   # overflow measurement at 390px. Separate from the job above because it
   # installs a browser and is the slow half; a contributor waiting on the

@@ -32,6 +32,7 @@ node rupee-converter/tests/core.mjs  # CPI and PPP conversions, and the data fil
 node poverty-inequality/tests/core.mjs # Lorenz fits and measures against Pareto closed forms and PIP, run by CI
 node wage-gap/tests/core.mjs          # regressions and decompositions against statsmodels, run by CI
 node regression-discontinuity/tests/core.mjs # the rdrobust port against rdrobust 2.1.1, run by CI
+node rct-planner/tests/core.mjs      # MDE and power against statsmodels, run by CI
 python3 -m http.server 8000        # then open http://localhost:8000
 ```
 
@@ -531,6 +532,21 @@ districts). No published figure was attached to any of them, because none
 would have been true of the invented numbers. The Cost-Benefit label had never
 shown: `compute()` set the status to "Done." after the example set its
 warning, so the example now sets the warning after computing.
+
+## The calculators whose answers go into documents
+
+From 24 December 2026 the tools whose results someone may put in a proposal or
+a filing carry test suites too, in the same split. `rct-planner` came first,
+because the power formula in the sibling deveconomics-toolkit repository had
+dropped a factor of two for as long as it existed and reading the code did not
+show it. Here the formula was right: an effect of 0.5 SD at 80% power needs 128
+people in all, and the test pins that number. `tests/core.mjs` compares the MDE
+with statsmodels' `TTestIndPower` to 3e-4 and the power to 0.006, the gap
+between the page's central-t closed form and statsmodels' noncentral t;
+clustered and binary designs are compared with `tests/make_reference.py`, the
+same formula written separately with scipy. Ten faults were injected and each
+fails, among them the per-arm factor of two, n for n-2 degrees of freedom,
+attrition and take-up ignored in the sample search.
 
 A new tool's card gets its dates only after the tool has a commit, because
 `scripts/card-dates.py` reads them from git: commit the tool, run the script,

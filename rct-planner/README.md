@@ -25,6 +25,13 @@ against the intra-cluster correlation, and power against the true effect. The t
 distribution is computed from the regularised incomplete beta function in the
 page; no statistics library.
 
+The arithmetic sits in `<script id="core">`, and `tests/core.mjs` checks it
+against statsmodels' `TTestIndPower` for individual randomisation and against
+the same formula written separately in Python (`tests/make_reference.py`) for
+clustered and binary designs. The closed form uses central t quantiles, so the
+MDE is within 0.03% of statsmodels' at 50 units, and the power curve, a
+shifted central t, reads up to 0.006 below the noncentral t at small samples.
+
 ## Randomise a baseline
 
 Upload a baseline CSV (or use the simulated demo of 720 households in 36
