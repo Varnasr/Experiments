@@ -1060,8 +1060,9 @@ the same reason `src` is mostly the computation itself
 than a book citation nobody opened.
 
 **Still open.** Check the book now covers Sanskrit 0 of 19 chapters and
-Hindi 8 of 18; AI and Thinking, Science and Social Science were all closed
-the same day, in the three sections below.
+Hindi 12 of 18; AI and Thinking, Science and Social Science were all closed
+the same day, in the three sections below, and Hindi's grammar chapters in
+the fourth.
 Sanskrit is the hard one: a correction there has to be written in Devanagari
 with the grammar right, and the same reason that keeps Hindi and Sanskrit out
 of `ar-spread.mjs` applies to it.
@@ -1179,7 +1180,7 @@ publisher is bot protection and not a dead link, but a link a reader cannot
 open is not worth printing.
 
 **Still open.** Check the book now covers Sanskrit 0 of 19 chapters and
-Hindi 8 of 18.
+Hindi 12 of 18.
 
 Verified in a browser at 390x844: all six panels render in the Science Learn
 tab with their kind label, the book's wording, the correction, the exam line
@@ -1266,10 +1267,47 @@ fifteen, all three kind labels appear, no page errors, no unrendered entities,
 no sideways scroll. `mind-render.mjs` failed twice on the way, at `got 18` and
 then `got 22`, which is the pin working; `CHECKS` is `sst:22`.
 
-**Still open.** Check the book now covers Hindi 8 of 18 chapters and Sanskrit
-0 of 19. Sanskrit is the one to leave: a correction there has to be written in
-Devanagari with the grammar right, and no native reader has read what is
-already on the page.
+**Still open.** Check the book now covers Hindi 12 of 18 chapters and
+Sanskrit 0 of 19. Sanskrit is the one to leave: a correction there has to be
+written in Devanagari with the grammar right, and no native reader has read
+what is already on the page.
+
+## The Hindi grammar chapters had no notes, and that is where the marks go
+
+Hindi had Check the book on eight chapters, all of them literature, and none
+on the eight grammar chapters. The four written on 24 December 2026 are
+grammar: समास (12), कारक (14), काल और वाच्य (15) and शब्द-भण्डार (18), taking
+Hindi to 12 of 18 chapters and 13 entries. They are written in Devanagari,
+like the nine before them.
+
+The कारक note is the one that matters most and is the only `wrong` of the
+four. The chapter lists &lsquo;ने&rsquo; as the कर्ता चिह्न, and a child who reads that
+as a general rule writes मैंने किताब पढ़ा. Two things the list leaves out: ने
+appears only with a सकर्मक verb in the perfective, and where it appears the
+verb agrees with the कर्म rather than the कर्ता (लड़की ने आम खाया, लड़की ने
+रोटियाँ खाईं), or with nothing at all when the कर्म carries को. The note
+names the pattern as ergative and says the name is not worth memorising. It
+also gives the exceptions the chapter does not: बोलना, लाना, भूलना and
+समझना take no ने although transitive, and नहाना, छींकना and खाँसना take one
+although intransitive. Sources: Yamuna Kachru, *Hindi*, London Oriental and
+African Language Library 12, John Benjamins, 2006, and Colin P. Masica,
+*The Indo-Aryan Languages*, Cambridge Language Surveys, Cambridge University
+Press, 1991. Both were confirmed before they were cited.
+
+The other three are `thin`. समास: the भेद lives in the विग्रह rather than in
+the compound, so नीलकंठ is कर्मधारय read one way and बहुव्रीहि read the other,
+and द्विगु is a कर्मधारय with a numeral in front rather than a separate kind,
+which is why the two are confused. काल और वाच्य: the three tenses are crossed
+with three aspects, so वह खाता है, वह खा रहा है and वह खा चुका है are all
+present, and the six भेद of भूतकाल are that crossing rather than six tenses;
+the practical use is that a काल-परिवर्तन question changes the auxiliary and
+leaves the aspect form alone. शब्द-भण्डार: पर्यायवाची are not
+interchangeable (nobody asks for नीर at a table), and आलय in modern Hindi is
+almost always bound inside a compound while the list prints it beside गृह and
+सदन.
+
+**Still open in Hindi**: chapters 2, 8, 11, 13, 16 and 17. Sanskrit is still
+0 of 19 and is still the one to leave.
 
 ## The reading-font button was missing on both app domains
 
