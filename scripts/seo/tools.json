@@ -196,6 +196,11 @@
       "file": "how-its-built.html",
       "name": "How it's built · Experiments",
       "tagline": "What each tool is checked against, with a link to every test."
+    },
+    {
+      "file": "year-2026.html",
+      "name": "The notebook in 2026 · Experiments",
+      "tagline": "What was added in 2026, month by month, and how the checking changed."
     }
   ]
 }
