@@ -977,10 +977,9 @@ to seven blocks in one sheet, with no page errors and no sideways scroll.
 Before this the generator could produce neither form for English, although
 `MARKS()` and `LINES()` had priced and ruled both since they were written.
 
-**Still open.** Check the book covers Sanskrit 0 of 19 chapters, Maths 2 of
-14, AI and Thinking 1 of 5, Science 7 of 13, Social Science 7 of 15 and
-Hindi 8 of 18. The assertion-reason gap in Social Science and AI and
-Thinking was closed the same day, in the section below.
+The assertion-reason gap in Social Science and AI and Thinking was closed the
+same day, in the section below, and the Maths gap in Check the book two
+sections down.
 
 ## Every subject can now set an assertion and reason
 
@@ -1016,6 +1015,55 @@ Verified in a browser at 390x844: fourteen Social Science worksheets
 produced the form in ten of them and fourteen AI and Thinking worksheets in
 nine, each with the four options printed, no page errors and no sideways
 scroll.
+
+## Maths had corrections for two chapters out of fourteen
+
+`CHECK_DATA` covered Maths at chapters 3 and 9 and nowhere else, which is the
+subject where a correction is cheapest to check: the claim is arithmetic, and
+arithmetic can be computed rather than argued about. Twelve notes were written
+on 24 December 2026, taking Maths to 14 of 14 and the file to 45 keys.
+
+Every figure in them was computed before it was written, 27 assertions in a
+throwaway script, each printing `ok`: that both 5 and minus 5 square to 25 and
+(minus 2) cubed is minus 8; that 3&#8309; divided by 3&#8308; is 3, which is
+where a&#8304; = 1 comes from; that half of (a plus a) times h is the
+parallelogram's own area, which is the inclusive trapezium definition's
+argument; that 1234 and its digit sum 10 leave the same remainder on division
+by 3, and 2728 has alternating sum minus 11 and equals 11 times 248; that
+12 divided by 6 is 2 while 12&divide;2 plus 12&divide;4 is 9, and (3 plus 4)
+squared is 49 while 9 plus 16 is 25; that a fare of 50 plus 10 a kilometre
+gives 70 at 2 km and 90 at 4 km, so twice 70 is not 90; that 100 times 1.2
+times 0.8 is 96, and 1 minus r&sup2;/10000 is below 1 for every r above nought;
+that ten workers at 12 days and twenty at 7 give products of 120 and 140;
+that Euler's F plus V minus E is 2 for a cube, a square pyramid, a tetrahedron,
+a triangular prism and a pentagonal prism, and **0** for a square picture
+frame with 16 faces, 16 vertices and 32 edges; that the innings 24, 0, 56, 24,
+144, 8, 24 have mean 40 against a median and mode of 24, with five of the seven
+below the mean; that n&sup2; + n + 41 is prime for every n from 0 to 39 and is
+41&sup2; at n = 40; and that a 1 by 11 rectangle and a 6 by 6 square share a
+perimeter of 24 with areas of 11 and 36, against about 45.8 for the circle.
+
+Six are `wrong`, five `thin` and one `contested`. The contested one is the
+trapezium: Indian school books use the exclusive definition and the paper will
+be set from it, the inclusive definition is held by others and is not a
+mistake, and the same word names a different shape in British and American
+usage, which matters the moment a reader looks anything up online.
+
+**The book field states the rule as it is taught, not as the chapter prints
+it.** *Ganita Prakash* has not been read here, so a note that purported to
+quote a chapter would be inventing a quotation. The existing `math3` note set
+that precedent, and the twelve follow it: each argues with the standard
+school formulation and says where the formulation is loose, and several say in
+as many words that the chapter is right to make the distinction it makes. For
+the same reason `src` is mostly the computation itself
+(`Check: 100 &times; 1.2 &times; 0.8 = 96`), which a child can redo, rather
+than a book citation nobody opened.
+
+**Still open.** Check the book now covers Sanskrit 0 of 19 chapters, AI and
+Thinking 1 of 5, Science 7 of 13, Social Science 7 of 15 and Hindi 8 of 18.
+Sanskrit is the hard one: a correction there has to be written in Devanagari
+with the grammar right, and the same reason that keeps Hindi and Sanskrit out
+of `ar-spread.mjs` applies to it.
 
 ## The reading-font button was missing on both app domains
 

@@ -8309,6 +8309,164 @@ const CHECK_DATA = {
       {t:'Zhoubi Suanjing, Chinese'}]}
 ],
 
+/* Maths had corrections for two chapters out of fourteen, which is the
+   subject where a correction is cheapest to check: every claim below was
+   computed before it was written, and the computation is given as the
+   source so he can redo it. Where the formulation named in `book` is the
+   standard school wording rather than a quotation, the note argues with
+   the wording and not with the chapter. */
+'math1':[
+{k:'thin',
+ h:'25 has two square roots, and the sign means only one of them',
+ book:'The square root of 25 is 5. We write &radic;25 = 5.',
+ real:[
+  'As written the equation is right, and the sentence around it is loose in a way that costs marks two years later. Twenty-five has <b>two</b> square roots, 5 and &minus;5, because 5 &times; 5 = 25 and (&minus;5) &times; (&minus;5) = 25. The radical sign is defined to mean the non-negative one, so &radic;25 = 5 and not &plusmn;5.',
+  'The difference shows up the moment an equation appears. <i>x&sup2; = 49</i> has two solutions, x = 7 and x = &minus;7, and writing only 7 loses half the answer. But <i>&radic;49</i> is 7 on its own, so <i>&radic;49 = &plusmn;7</i> is wrong. Both facts are needed and they are easy to run together.',
+  'Cubes behave differently, and that is worth noticing now. A positive number has two square roots and a negative number has none among the ordinary numbers, because a square is never negative. A cube root is single: the cube root of 8 is 2 and the cube root of &minus;8 is &minus;2, since (&minus;2) &times; (&minus;2) &times; (&minus;2) = &minus;8. Odd powers keep the sign and even powers destroy it.'],
+ exam:'Use the book&rsquo;s wording for the root of a number, because the question will be phrased that way. When a question gives you an <i>equation</i> in x&sup2;, write both solutions; that is where the mark actually moves.',
+ src:[{t:'Check: 5 &times; 5 = 25 and (&minus;5) &times; (&minus;5) = 25'},
+      {t:'Check: (&minus;2)&sup3; = &minus;8'}]}
+],
+
+'math2':[
+{k:'wrong',
+ h:'Anything to the power zero is 1, except the one case the rule is silent about',
+ book:'Any number raised to the power zero equals 1.',
+ real:[
+  'True for every base except nought, and the exception is not a quibble, because it is where the rule comes from. a&#8304; = 1 is not an extra fact to memorise: it follows from the division law. a&#8309; &divide; a&#8309; is plainly 1, and the law says it is a&#8309;&#8315;&#8309; = a&#8304;, so a&#8304; has to be 1 for the laws to agree with arithmetic.',
+  'Put nought in and the derivation collapses. 0&#8304; would be 0&sup1; &divide; 0&sup1;, which is 0 &divide; 0, and division by nought is not defined. So the laws of exponents say nothing about 0&#8304;. Several branches of mathematics do define it as 1 by convention, because it makes other formulas come out right, and that is a decision rather than a consequence.',
+  'Check the division law on a case you can compute: 3&#8309; &divide; 3&#8308; = 243 &divide; 81 = 3, and 3&#8309;&#8315;&#8308; = 3&sup1; = 3. The same working with equal powers gives the zero case.'],
+ exam:'Write 1, which is what the paper wants. Carry the reason with it: a&#8304; = 1 because a&#8319; &divide; a&#8319; = 1. A derived answer survives a question that asks you to justify it, and a memorised one does not.',
+ src:[{t:'Check: 3&#8309; &divide; 3&#8308; = 243 &divide; 81 = 3'}]}
+],
+
+'math4':[
+{k:'contested',
+ h:'Whether a parallelogram is a trapezium depends on whose definition you use',
+ book:'A trapezium is a quadrilateral with one pair of parallel sides.',
+ real:[
+  'That is the <b>exclusive</b> definition, and under it a parallelogram is not a trapezium, because it has two such pairs. Indian school books use it and the paper will be set from it, so use it. It is one of two definitions in use, and the other one is not a mistake.',
+  'The <b>inclusive</b> definition says at least one pair, which makes every parallelogram a trapezium. The area formula is the argument for it: half the sum of the parallel sides times the height. Put a = b and it gives &frac12;(a + a)h = ah, which is exactly the parallelogram&rsquo;s area, so the formula already treats the parallelogram as a special trapezium whichever definition the text prefers.',
+  'The word itself moves across countries. In British usage a trapezium has a pair of parallel sides and a trapezoid has none; in American usage the two names are the other way round. So a textbook from elsewhere can use the same word for a different shape, which is worth knowing before you look anything up online.'],
+ exam:'Answer from the book: one pair, and a parallelogram is not a trapezium. If a question gives you a parallelogram and the trapezium area formula, use it; it gives the right answer, which is the whole point of the inclusive reading.',
+ src:[{t:'Check: &frac12;(a + a)h = ah, the area of a parallelogram'}]}
+],
+
+'math5':[
+{k:'thin',
+ h:'The divisibility tests are one idea, not four rules',
+ book:'A number is divisible by 3 if the sum of its digits is divisible by 3, and by 9 if the sum is divisible by 9.',
+ real:[
+  'Both are true and both are consequences of the same thing, which the chapter can show you in a line. Ten leaves remainder 1 on division by 3, and so does every power of ten: 100, 1000 and the rest. So a number leaves the same remainder as the sum of its digits, which is why the test works and why it works for 9 as well.',
+  'Try it: 1234 leaves remainder 1 on division by 3, and its digit sum 10 leaves remainder 1 too. The test is not a coincidence about digits, it is a fact about ten.',
+  'That also tells you why 11 is different. Ten leaves remainder &minus;1 on division by 11, so the powers of ten alternate between +1 and &minus;1, and the test is an alternating sum. For 2728 that is 2 &minus; 7 + 2 &minus; 8 = &minus;11, which is divisible by 11, and indeed 2728 = 11 &times; 248. Learn the one idea and the rules follow; learn four rules and the fifth has to be memorised too.'],
+ exam:'Apply the tests as given, which is all the question asks. Keep the reason for the questions that ask you to invent a number with a given property, where knowing the remainder is what lets you build one.',
+ src:[{t:'Check: 1234 and 10 both leave remainder 1 on division by 3'},
+      {t:'Check: 2728 = 11 &times; 248, alternating sum &minus;11'}]}
+],
+
+'math6':[
+{k:'wrong',
+ h:'Multiplication distributes over a sum; division does not, in the direction people try it',
+ book:'The distributive property lets us split a product over a sum: a(b + c) = ab + ac.',
+ real:[
+  'Right, and the chapter is right to make it the centre of the unit. What the wording invites is the move in the other direction, with the sum underneath: a &divide; (b + c) is <b>not</b> a&divide;b + a&divide;c. Check it: 12 &divide; (2 + 4) = 12 &divide; 6 = 2, while 12&divide;2 + 12&divide;4 = 6 + 3 = 9. Not close.',
+  'The direction that does work is the sum on top: (b + c) &divide; a = b&divide;a + c&divide;a, because dividing by a is multiplying by 1/a, and multiplication does distribute. So (2 + 4) &divide; 12 really is 2&divide;12 + 4&divide;12. One of the two looks like the other and only one is true.',
+  'The same trap in squares is the commonest error in the chapter: (a + b)&sup2; is not a&sup2; + b&sup2;. With a = 3 and b = 4, (3 + 4)&sup2; = 49 while 9 + 16 = 25. The missing 24 is the 2ab, and the square cut into four pieces is the picture that shows where it went.'],
+ exam:'Use the identity as given and expand in full. Before you cancel anything in a fraction, ask whether the thing you are cancelling is a factor of the whole top or just one term of it; that single question prevents most of the marks lost in this chapter.',
+ src:[{t:'Check: 12 &divide; 6 = 2 against 6 + 3 = 9'},
+      {t:'Check: (3 + 4)&sup2; = 49 against 9 + 16 = 25'}]}
+],
+
+'math7':[
+{k:'wrong',
+ h:'Increasing together is not the same as being in proportion',
+ book:'Two quantities are in direct proportion when an increase in one causes an increase in the other.',
+ real:[
+  'That describes far too many relationships. Direct proportion means the <b>ratio</b> stays the same: y = kx, and the graph is a straight line through the origin. Doubling one then doubles the other, which is a consequence of the ratio being fixed rather than the definition.',
+  'A taxi that charges fifty rupees to start and ten rupees a kilometre is the counterexample to carry. At 2 km the fare is 70 and at 4 km it is 90. The distance doubled and the fare did not, because 2 &times; 70 is 140. The fare rises with the distance throughout, and the two are not in proportion, because the line does not pass through the origin.',
+  'The test is arithmetic rather than a story: divide, and see whether you get the same number every time. 70 &divide; 2 is 35 and 90 &divide; 4 is 22.5, so the ratio is not constant and the unitary method does not apply. Applying it anyway is how a wrong answer is got confidently.'],
+ exam:'Use the unitary method where the question is a proportion question, which in this chapter it will be. Check the ratio on two rows of the table before you trust it; one fixed charge anywhere in the problem breaks the method.',
+ src:[{t:'Check: 50 + 10&times;2 = 70 and 50 + 10&times;4 = 90, while 2&times;70 = 140'}]}
+],
+
+'math8':[
+{k:'wrong',
+ h:'A 20 per cent rise and a 20 per cent fall do not cancel',
+ book:'A price rises by 20% and then falls by 20%, so it returns to what it was.',
+ real:[
+  'It does not. Take 100: a rise of 20 per cent gives 120, and a fall of 20 per cent takes 20 per cent <b>of 120</b>, which is 24, leaving 96. The net result is a loss of 4 per cent, and it is a loss whichever order you do them in.',
+  'The reason is that a percentage is always of something, and the two percentages are of different bases. The rise is of the original and the fall is of the raised figure, so the second is the larger amount.',
+  'In general a rise of r per cent followed by a fall of r per cent leaves 1 &minus; r&sup2;/10000 of what you started with, which at r = 20 is 0.96 and at any r other than nought is less than 1. There is no value of r for which the two cancel. The same arithmetic is why a shop can mark up and then advertise an equal discount.'],
+ exam:'Work it in two steps on the actual numbers and never add or subtract the percentages. Write the base you are taking each percentage of; an examiner can see from that line alone whether you understood the question.',
+ src:[{t:'Check: 100 &times; 1.2 &times; 0.8 = 96'},
+      {t:'Check: 1 &minus; 20&sup2;/10000 = 0.96'}]}
+],
+
+'math10':[
+{k:'thin',
+ h:'For inverse proportion the product has to be constant, not merely the direction',
+ book:'In inverse proportion, as one quantity increases the other decreases.',
+ real:[
+  'Necessary and not enough, in exactly the way direct proportion was in the earlier chapter. Inverse proportion means the <b>product</b> is fixed: xy = k. One quantity going down as the other goes up is a consequence and not a test.',
+  'Here is a table that passes the direction test and is not inverse proportion. Ten workers take 12 days; twenty workers take 7 days. More workers, fewer days. But 10 &times; 12 = 120 and 20 &times; 7 = 140, so the products differ and the relation is not inverse. If it were inverse, twenty workers would take 6 days.',
+  'So multiply across each row before you use the method. Real work often behaves like the table above rather than like the model, because a bigger team gets in its own way, and the chapter&rsquo;s idealisation is worth naming as one.'],
+ exam:'Use xy = k, which is what the questions are built on. Show the product for the row you are given; it is the line that proves you applied the right method rather than guessing the direction.',
+ src:[{t:'Check: 10 &times; 12 = 120 against 20 &times; 7 = 140'}]}
+],
+
+'math11':[
+{k:'thin',
+ h:'Euler&rsquo;s formula needs the solid to have no hole in it',
+ book:'For any polyhedron, F + V &minus; E = 2.',
+ real:[
+  'It holds for every solid in the chapter, and it holds because those solids are all convex. Check a few: a cube is 6 + 8 &minus; 12 = 2, a square pyramid 5 + 5 &minus; 8 = 2, a tetrahedron 4 + 4 &minus; 6 = 2, a triangular prism 5 + 6 &minus; 9 = 2, a pentagonal prism 7 + 10 &minus; 15 = 2.',
+  'Now drill a square hole straight through a cube, so the solid is a picture frame. Count the flat faces and you get 16, the corners 16 and the edges 32, which gives 16 + 16 &minus; 32 = 0. The formula has not broken; the word <i>any</i> has. What 2 measures is the shape of the surface, and a surface with a hole through it gives a different number.',
+  'The honest statement is that F + V &minus; E = 2 for a polyhedron whose surface can be stretched onto a sphere without tearing, which every convex solid can. That is a bigger idea than a counting rule, and it is the first thing most people meet from the branch of mathematics that studies it.'],
+ exam:'Use F + V &minus; E = 2 on the solids the question gives you; they will be convex. The hole is worth one sentence if a question ever asks whether the formula always holds, and it is the kind of sentence that is remembered.',
+ src:[{t:'Check: cube 6 + 8 &minus; 12 = 2; square pyramid 5 + 5 &minus; 8 = 2; tetrahedron 4 + 4 &minus; 6 = 2'},
+      {t:'Check: square picture frame, 16 faces, 16 vertices, 32 edges, gives 0'}]}
+],
+
+'math12':[
+{k:'wrong',
+ h:'The mean is not the typical value when the data has an extreme in it',
+ book:'The mean, or average, tells us the typical value of the data.',
+ real:[
+  'Only when the data is reasonably even. Take a batsman&rsquo;s seven innings: 24, 0, 56, 24, 144, 8, 24. The total is 280, so the mean is 40. But <b>five of the seven scores are below 40</b>, and calling 40 typical describes none of his innings. The 144 pulled it up on its own.',
+  'The median is the middle value when the scores are put in order: 0, 8, 24, 24, 24, 56, 144, so the median is 24. The mode, the commonest score, is also 24. Those two agree with each other and with what the innings actually look like, and they are unmoved by the 144.',
+  'The rule worth carrying: the mean uses every value and is therefore dragged by an extreme one; the median only cares about position and is not. For incomes, house prices and cricket scores the median is the honest summary, which is why reports of pay quote it. Report both when they disagree, because the disagreement is itself the finding.'],
+ exam:'Compute whichever measure the question names, and show the ordered list when you give a median. If a question asks which measure is more suitable, say the median and name the extreme value that is your reason.',
+ src:[{t:'Check: 24+0+56+24+144+8+24 = 280, mean 40, median 24, mode 24'}]}
+],
+
+'math13':[
+{k:'thin',
+ h:'A pattern that holds for the first few cases can still fail',
+ book:'Check the pattern for the first few cases, then write the general term.',
+ real:[
+  'Checking cases is how you find a pattern and it is not how you establish one. The standard warning is the expression n&sup2; + n + 41. Put in n = 0, 1, 2 and on up to 39 and every single value is a prime number, forty cases in a row. At n = 40 it gives 1681, and 1681 = 41 &times; 41. A pattern can survive forty tests and be false.',
+  'What makes a general term safe is an argument about where it comes from. For the sequence 5, 9, 13, 17 the term is 4n + 1 because each step adds 4, so n steps add 4n, and the 1 is the value you would have at n = 0. That reasoning also predicts the 20th term, 81, without anyone checking it.',
+  'So write the general term and then say why: what is being added each time, and what the starting value is. That sentence is the difference between a guess that happens to work and algebra.'],
+ exam:'Give the general term the question asks for, and add the one line that says where it comes from. Many questions award a mark for the justification separately from the formula.',
+ src:[{t:'Check: n&sup2; + n + 41 is prime for every n from 0 to 39; at n = 40 it is 1681 = 41&sup2;'},
+      {t:'Check: 4n + 1 gives 81 at n = 20'}]}
+],
+
+'math14':[
+{k:'wrong',
+ h:'The same perimeter does not mean the same area',
+ book:'Two figures with the same perimeter enclose the same area.',
+ real:[
+  'They do not, and the gap can be enormous. A rectangle 1 unit by 11 has perimeter 24 and area 11. A square of side 6 has perimeter 24 as well and area 36, more than three times as much. Perimeter measures the boundary and area measures the inside, and one does not fix the other.',
+  'There is a pattern in which shape wins. Among all rectangles of a given perimeter the square encloses the most, and among all flat figures whatever their shape the circle does. A circle of circumference 24 has radius 24 &divide; 2&pi;, about 3.82, and area about 45.8, which beats the square.',
+  'The same thing runs the other way: of all figures enclosing a given area, the circle has the shortest boundary. That is why a drop of water pulls itself into a ball, and why a cooking pot is round rather than square.'],
+ exam:'Compute the area from the formula for that shape every time, and never carry a figure across from the perimeter. If a question asks which of two figures with equal perimeters has the greater area, the answer is the one nearer in shape to a square or a circle.',
+ src:[{t:'Check: 1 &times; 11 rectangle, perimeter 24, area 11'},
+      {t:'Check: 6 &times; 6 square, perimeter 24, area 36'},
+      {t:'Check: circle of circumference 24, radius 3.82, area 45.8'}]}
+],
+
 'ct4':[
 {k:'thin',
  h:'The face-recognition study has a name, a date and numbers',
