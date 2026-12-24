@@ -1430,6 +1430,36 @@ history. Re-flagging chapters for the annual paper depends on what the school
 sets, so nothing was changed; configure the annual exam in the Exams card and
 the fallback stops being used.
 
+## A printed match question had nowhere to write the answer
+
+`LINES(q)` returns 0 for a match question, which is correct in that a match
+needs no ruled lines, and `sheetQuestion` read it as licence to print the two
+columns and stop. The child got Column A, Column B and no place to put the
+pairing. Counted on 24 December 2026: **69 match questions, in every one of the
+seven subjects** (Science 13, Social Science 17, English 12, Hindi 11, Sanskrit
+7, AI and Thinking 5, Maths 4), and every one of them with zero answer slots on
+the printed sheet.
+
+Nothing errored. The columns rendered, the shuffle worked, the answer key was
+right and the marks added up. It was wrong only on the page a child writes on,
+which is where the headings defect above was wrong too.
+
+The question now ends in a `.mans` row: one labelled slot per pair, `(a)`
+onwards in the order the left column prints, each a 46px rule. The `@media
+print` block gives that rule the same `#bbb` as the ruled lines of a written
+answer, so it prints as something to write on.
+
+`exam-syllabus.mjs` renders **every** match question in the bank rather than
+waiting for one to be drawn into a sheet, because a sheet is a sample and the
+defect was in all 69. It checks the slots against the pairs, the labels against
+the letters, and the table rows against the pair count. Fault-injected three
+ways, each failing the right assertion: the answer row taken out, which is the
+state above; a fixed four slots, which passes on the four-pair questions and
+fails on the five-pair ones; and the slots numbered rather than lettered.
+
+Verified in a browser at 390x844 and under `emulateMedia({media:'print'})`: all
+69 render their slots, the print rule applies, and no page scrolls sideways.
+
 ## The reading-font button was missing on both app domains
 
 Both family apps load `../js/dyslexia-font.js`. At `idealogworks.foo/littlek/` that is `/js/dyslexia-font.js` and it loads. At `littlek.in/` and `alab.cloud/` the same address fell under the rule that rewrites the whole domain into the app's folder, so the script and the OpenDyslexic files answered 404 and the button never appeared. Found on 21 November 2026 by fetching the live domains; every test and axe run serves the apps at `/littlek/` and `/alab/`, where it works, so nothing here could see it. `netlify.toml` now rewrites `/js/*` and `/fonts/*` on each domain to the repository root, above the catch-all. A hostname rule cannot be tried on a deploy preview: check the two live addresses after a deploy. Anything else an app loads from outside its own folder needs the same pair of rules.

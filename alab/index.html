@@ -473,6 +473,12 @@ input.answer:focus,select.mt:focus{border-color:var(--accent)}
 .q .lines{margin-top:8px}
 .q .lines i{display:block; border-bottom:1px solid var(--rule); height:23px}
 .q .mtable{margin-top:6px; font-size:.94rem}
+/* A match question is answered by writing a number against each letter, so the
+   printed sheet needs that row. Without it the two columns print and there is
+   nowhere to put the answer. */
+.q .mans{display:flex; flex-wrap:wrap; gap:7px 18px; margin-top:10px; font-size:.94rem}
+.q .mans span{display:inline-flex; align-items:baseline; gap:7px}
+.q .mans i{display:inline-block; width:46px; border-bottom:1px solid var(--rule)}
 .answerkey{margin-top:34px; border-top:2px solid var(--ink); padding-top:16px}
 .answerkey ol{padding-left:24px; margin:10px 0 0}
 .answerkey li{padding:5px 0; font-size:.93rem; break-inside:avoid}
@@ -718,6 +724,7 @@ ul.mindlist ul li::marker{color:var(--bhue)}
   .sheet-head{border-bottom:2px solid #000}
   .q{border-bottom:1px dotted #999}
   .q .lines i{border-bottom:1px solid #bbb}
+  .q .mans i{border-bottom:1px solid #bbb}
   .answerkey{page-break-before:always; border-top:2px solid #000}
   .syl,.card{border:1px solid #bbb; background:#fff}
   .mindwrap .mind{display:block}
@@ -3608,7 +3615,8 @@ function sheetQuestion(q, n){
       ${p.left.map((pr, i) => `<tr>
         <td style="padding:4px 8px 4px 0; vertical-align:top">(${LETTERS[i].toLowerCase()}) ${pr[0]}</td>
         <td style="padding:4px 0; vertical-align:top">(${i + 1}) ${p.right[i]}</td></tr>`).join('')}
-    </table></div></div>`;
+    </table></div></div>
+      <div class="mans">${p.left.map((_, i) => `<span>(${LETTERS[i].toLowerCase()}) <i></i></span>`).join('')}</div>`;
   } else {
     body = q.q + (q.t === 'num' && q.u ? ` <span class="sup">(answer in ${q.u})</span>` : '');
   }

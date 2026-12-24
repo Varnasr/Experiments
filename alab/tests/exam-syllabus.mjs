@@ -295,6 +295,39 @@ for(const id of ['sci', 'math', 'hin', 'ct', 'skt', 'eng', 'sst']){
      `${id}: a sheet for chapter ${one.first} alone names it (${one.sub.split('\u00b7')[0].trim()})`);
 }
 
+/* A match question is answered by writing a number against each letter, and
+   until 24 December 2026 the printed sheet gave it nowhere to go: the two
+   columns printed and the answer row did not exist. All 69 of them, in every
+   one of the seven subjects. Nothing errored, the columns rendered, the answer
+   key was right, and the marks added up, so only a child with a pencil would
+   have found it. Every match question is rendered here rather than waiting for
+   one to be drawn into a sheet. */
+{
+  const m = await p.evaluate(() => {
+    const d = document.createElement('div');
+    document.body.appendChild(d);
+    const bad = [];
+    const all = BANK.filter(q => q.t === 'match');
+    for(const q of all){
+      d.innerHTML = sheetQuestion(q, 1).html;
+      const rows = d.querySelectorAll('table tr').length - 1;
+      const slots = d.querySelectorAll('.mans i').length;
+      const labels = [...d.querySelectorAll('.mans span')]
+        .map(x => x.textContent.trim().split(' ')[0]).join('');
+      const want = q.pairs.map((_, i) => '(' + 'abcdef'[i] + ')').join('');
+      if(rows !== q.pairs.length || slots !== q.pairs.length || labels !== want){
+        bad.push(`${q.s || 'sci'}:${q.c} ${q.pairs.length} pairs, ${rows} rows, ${slots} slots, labels ${labels || 'none'}`);
+      }
+    }
+    d.remove();
+    return { total: all.length, bad };
+  });
+  ok(m.total > 0, 'the bank holds match questions to check (' + m.total + ')');
+  ok(m.bad.length === 0,
+     'every printed match question carries one labelled answer slot per pair ('
+     + (m.bad.length ? m.bad.slice(0, 4).join(' | ') : m.total + ' checked') + ')');
+}
+
 ok(errors.length === 0, 'no page errors throughout (' + errors.join(' | ') + ')');
 
 await b.close();
