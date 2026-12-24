@@ -36,6 +36,7 @@ node rct-planner/tests/core.mjs      # MDE and power against statsmodels, run by
 node cost-benefit/tests/core.mjs     # NPV, IRR and payback against numpy-financial, run by CI
 node statutory-interest/tests/core.mjs # compounding against Python, three time zones, run by CI
 node compensation-calculator/tests/core.mjs # Sarla Verma and Pranay Sethi, run by CI
+node land-acquisition/tests/core.mjs  # the 2013 Act's schedules against Python, run by CI
 python3 -m http.server 8000        # then open http://localhost:8000
 ```
 
@@ -582,6 +583,16 @@ Indian Kanoon copy of Pranay Sethi numbers its conclusions para 61, where SCC
 has 59; the page cites SCC. Twelve of thirteen injected faults fail. Reading the
 dates as UTC again passes, because the base date and the award date move
 together; that was checked in a browser and is not a defect here.
+
+`land-acquisition` was fifth. Its test compares the First Schedule award and
+the section 30(3) additional amount with a separate Python version on four cases,
+values the item 4(c) annuity in closed form, and checks each Second Schedule
+amount and the conditions on it. The Act was read in full on Indian Kanoon. The
+page had cited the Second Schedule one item short from item 3 on, because it
+skips item 3 (developed land for urbanisation); the numbers now follow the Act.
+Fourteen of fifteen faults fail. Reading dates as UTC passes for the reason it
+did in the motor accident calculator, and a daylight-saving case holds the day
+count to whole days.
 
 A new tool's card gets its dates only after the tool has a commit, because
 `scripts/card-dates.py` reads them from git: commit the tool, run the script,
