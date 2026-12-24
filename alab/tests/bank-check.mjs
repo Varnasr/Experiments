@@ -124,17 +124,24 @@ const r = await p.evaluate((NO_WRITTEN) => {
     } else if (q.t === 'match') {
       if (!Array.isArray(q.pairs) || q.pairs.length < 2) problems.push(`${where}: match needs pairs`);
       else {
-        /* Repeated right-hand values are fine and often the point: a
-           categorisation match has several items in one category, and
-           the marking compares by value rather than by position, so
-           picking either copy is correct. What is not fine is a repeated
-           left-hand item, which the learner cannot tell apart, or a
-           single right-hand value, which makes the question free. */
+        /* This block used to allow a repeated right-hand value, on the
+           reasoning that a categorisation match puts several items in
+           one category and practice marks by value, so either copy
+           counts. That is true of practice and false of the printed
+           sheet, which nobody had looked at: there the same words appear
+           under two numbers, so two numbers are right for one letter,
+           and keyFor resolves the pairing with right.indexOf(text) and
+           prints only the first. Three questions were in that state
+           (sci 4, sst 1, eng 5) and are one-to-one pairings now. A
+           repeated left-hand item is the same fault from the other side.
+           Distinct rights also subsume the old check for a single
+           right-hand value across every pair, which is why it is gone. */
         const lefts = q.pairs.map(x => norm(x[0]));
+        const rights = q.pairs.map(x => norm(x[1]));
         if (new Set(lefts).size !== lefts.length)
           problems.push(`${where}: two left-hand items are identical`);
-        if (new Set(q.pairs.map(x => norm(x[1]))).size < 2)
-          problems.push(`${where}: every pair has the same answer, so there is nothing to match`);
+        if (new Set(rights).size !== rights.length)
+          problems.push(`${where}: two right-hand values are identical, so one letter has two correct numbers`);
       }
     } else if (q.t === 'short') {
       if (!q.a) problems.push(`${where}: short answer has no model answer`);

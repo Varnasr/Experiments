@@ -1497,6 +1497,51 @@ render in the Hindi Learn tab, the index at the head of the tab lists all
 eighteen chapters in order and counts 19 notes, there are no page errors, no
 unrendered entities and no sideways scroll.
 
+## Three match questions had two right answers for one letter
+
+`keyFor` resolves a match pairing with `p.right.indexOf(pr[1])`, which finds
+the **first** cell holding that text. So a question whose Column B repeats a
+value prints a key naming one of two numbers that are both correct, and the
+child who wrote the other one is marked wrong. Three questions were in that
+state on 24 December 2026: Science chapter 4 put six devices onto two effects,
+Social Science chapter 1 put five resources onto three categories, and English
+chapter 5 put four subjects onto three verbs.
+
+**Practice never saw it**, which is why it survived. The Practice tab marks a
+match by comparing text (`current.right[+s.value] === current.left[i][1]`), so
+either copy counts there and the child is marked right. It is wrong only on the
+printed sheet and in the answer key beside it, which is where a parent checks
+the work.
+
+All three are one-to-one pairings now, and each stays inside its own chapter's
+material: the Science question names nichrome, a tungsten filament, a fuse
+wire, the bell's electromagnet, the motor's coil and a scrapyard crane, so the
+heating and magnetic effects are still the point without two devices sharing an
+answer. The Social Science question gives each resource the reason it sits in
+its category rather than the category name, which is the chapter's own argument
+about rate of use. The English question's third verb is `have` rather than a
+second `are`.
+
+`bank-check.mjs` now fails on a repeated value in either column. The comment
+that used to sit there **licensed** the repeats, on the reasoning that a
+categorisation match puts several items in one category and practice marks by
+value, so either copy counts. That reasoning is true of practice and false of
+the sheet, and the comment is rewritten to say so. The old check for a single
+right-hand value across every pair is gone, because distinct rights subsume it.
+
+Verified by rendering every match question in the bank through `sheetQuestion`
+thirty times each, 54 distinct questions across 69 instances, and comparing the
+printed key letter by letter against the pairing the question declares: zero
+mismatches, zero page errors. **Decode the entities before comparing.** The
+first run reported 240 mismatches, every one of them `&frac12;` against the
+half sign in the same Maths question, which is the probe reading raw source
+against rendered text rather than anything wrong with the page.
+
+Fault-injected twice, each restored afterwards: putting `['Ram and Shyam','are']`
+back failed with `eng ch5 #1417: two right-hand values are identical, so one
+letter has two correct numbers`, and duplicating a left-hand item failed the
+pre-existing Column A check.
+
 ## The reading-font button was missing on both app domains
 
 Both family apps load `../js/dyslexia-font.js`. At `idealogworks.foo/littlek/` that is `/js/dyslexia-font.js` and it loads. At `littlek.in/` and `alab.cloud/` the same address fell under the rule that rewrites the whole domain into the app's folder, so the script and the OpenDyslexic files answered 404 and the button never appeared. Found on 21 November 2026 by fetching the live domains; every test and axe run serves the apps at `/littlek/` and `/alab/`, where it works, so nothing here could see it. `netlify.toml` now rewrites `/js/*` and `/fonts/*` on each domain to the repository root, above the catch-all. A hostname rule cannot be tried on a deploy preview: check the two live addresses after a deploy. Anything else an app loads from outside its own folder needs the same pair of rules.
