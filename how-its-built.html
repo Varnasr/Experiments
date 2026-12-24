@@ -90,7 +90,7 @@
     <h1>How these tools are built and tested</h1>
     <p>I am a development economist and a lawyer, and I built these tools for my own work: impact evaluation, poverty and labour data, and legal calculations.</p>
     <p>For each tool I take the method from the paper, the survey manual or the statute, and I choose a source outside the tool to check its answers against. That source is usually a Python library, a table the publisher prints, or a worked example. I write much of the code with Claude, an AI coding assistant. The tests compare the code's answers with those sources, and they run every time the repository changes. The code and the tests are on <a href="https://github.com/Varnasr/Experiments">GitHub</a>.</p>
-    <p>At present <span id="nTested">12</span> tools have their arithmetic in a separate test suite, listed below. The rest were checked by hand when they were built.</p>
+    <p>At present <span id="nTested">17</span> tools have their arithmetic in a separate test suite, listed below. The rest were checked by hand when they were built.</p>
 </div></header>
 
 <main class="wrap">
@@ -155,8 +155,33 @@
             <p>Both tools carry data. The tests compare it with the source files: MoSPI's published time-use and wage figures for the first, and the CPI and PPP series from MoSPI and the World Bank for the second.</p>
             <p class="ref">Tests: <a href="https://github.com/Varnasr/Experiments/blob/main/care-valuation/tests/core.mjs">care-valuation/tests/core.mjs</a>, <a href="https://github.com/Varnasr/Experiments/blob/main/rupee-converter/tests/core.mjs">rupee-converter/tests/core.mjs</a></p>
         </li>
+        <li>
+            <h3><a href="rct-planner/">RCT Planner</a></h3>
+            <p>The minimum detectable effect and the power of a two-arm trial, individual or clustered, compared with statsmodels' <code>TTestIndPower</code>. The page uses the closed form of Bloom (1995) with central t quantiles, so its MDE sits within 0.03% of statsmodels' at 50 units, and its power reads up to 0.006 low at small samples. Clustered and binary designs have no statsmodels routine and are compared with the same formula written separately in Python. The test also checks that an effect of 0.5 SD at 80% power needs 128 people in all: a formula that confuses people per arm with people in total gives 64.</p>
+            <p class="ref">Test: <a href="https://github.com/Varnasr/Experiments/blob/main/rct-planner/tests/core.mjs">rct-planner/tests/core.mjs</a></p>
+        </li>
+        <li>
+            <h3><a href="cost-benefit/">Cost-Benefit Analysis</a></h3>
+            <p>The example programme is rebuilt in Python from the same item definitions and discounted with <code>numpy-financial</code>: the yearly flows, the present values, NPV, the benefit-cost ratio, the IRR, the discounted payback year and the cost per outcome, to nine decimal places. A loan repaid as an annuity is checked against its closed form, and a cash flow with two IRRs, 10% and 20%, must be reported as having no single IRR. The triangular draws behind the Monte Carlo are checked against the distribution's mean, median and the share below the mode.</p>
+            <p class="ref">Test: <a href="https://github.com/Varnasr/Experiments/blob/main/cost-benefit/tests/core.mjs">cost-benefit/tests/core.mjs</a></p>
+        </li>
+        <li>
+            <h3><a href="statutory-interest/">Statutory Interest</a></h3>
+            <p>Compound interest with monthly rests under section 16 of the MSMED Act, and quarterly or yearly rests, compared row by row with a separate Python version: every rest date, day count, rate and amount, on five cases including a change in the bank rate and a start on the 31st through a leap-year February. Constant-rate cases are checked against the closed form. The start of interest under sections 2(b), 15 and 16, the three periods under section 34 of the Code of Civil Procedure with its six per cent cap, and post-award interest under section 31(7) of the Arbitration Act on the sum that includes pre-award interest (<em>Hyder Consulting v Orissa</em>, 2015) are worked by hand. The same cases run in three time zones and must agree: the first run found that a reader west of UTC saw every date on the page a day early.</p>
+            <p class="ref">Test: <a href="https://github.com/Varnasr/Experiments/blob/main/statutory-interest/tests/core.mjs">statutory-interest/tests/core.mjs</a></p>
+        </li>
+        <li>
+            <h3><a href="compensation-calculator/">Motor Accident Compensation</a></h3>
+            <p>The steps of a fatal-accident award are checked against the two Supreme Court judgments that set them. Every age from 15 to 70 is checked against the <em>Sarla Verma</em> multiplier table (2009), as are the deductions for personal expenses by marital status and number of dependants. The page must also reproduce that judgment's own award: ₹4,004 a month, 50% for future prospects, one-fifth deducted, multiplier 15, ₹8,64,870. From <em>Pranay Sethi</em> (2017) come the future-prospects brackets on both sides of 40, 50 and 60, and the conventional heads: ₹15,000, ₹40,000 and ₹15,000, raised 10% on each third anniversary of 31 October 2017 and checked on both sides of each one. The date checks run in four time zones.</p>
+            <p class="ref">Test: <a href="https://github.com/Varnasr/Experiments/blob/main/compensation-calculator/tests/core.mjs">compensation-calculator/tests/core.mjs</a></p>
+        </li>
+        <li>
+            <h3><a href="land-acquisition/">Land Acquisition</a></h3>
+            <p>The award under the 2013 land acquisition Act is compared line by line with a separate Python version on four cases: market value under section 26, the rural factor, assets, the one hundred per cent solatium and the twelve per cent additional amount under section 30(3), across a leap day and an award dated before the notification. The annuity in the Second Schedule, ₹2,000 a month for twenty years with yearly indexation, is checked against its closed form. Every cash amount in the Second Schedule is checked with the conditions on it, such as the house and the subsistence grant going only to displaced families. Day counts must agree in four time zones, across daylight-saving changes. Writing the test found the Second Schedule cited by the wrong item numbers from item 3 on.</p>
+            <p class="ref">Test: <a href="https://github.com/Varnasr/Experiments/blob/main/land-acquisition/tests/core.mjs">land-acquisition/tests/core.mjs</a></p>
+        </li>
     </ul>
-    <p>To see whether a test can fail, I broke the code on purpose, one change at a time, and confirmed the test failed each time. The repository's notes record 171 such changes across these suites.</p>
+    <p>To see whether a test can fail, I broke the code on purpose, one change at a time, and confirmed the test failed each time. The repository's notes record 227 such changes across these suites.</p>
 </section>
 
 <section id="microdata">

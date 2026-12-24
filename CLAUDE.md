@@ -32,6 +32,11 @@ node rupee-converter/tests/core.mjs  # CPI and PPP conversions, and the data fil
 node poverty-inequality/tests/core.mjs # Lorenz fits and measures against Pareto closed forms and PIP, run by CI
 node wage-gap/tests/core.mjs          # regressions and decompositions against statsmodels, run by CI
 node regression-discontinuity/tests/core.mjs # the rdrobust port against rdrobust 2.1.1, run by CI
+node rct-planner/tests/core.mjs      # MDE and power against statsmodels, run by CI
+node cost-benefit/tests/core.mjs     # NPV, IRR and payback against numpy-financial, run by CI
+node statutory-interest/tests/core.mjs # compounding against Python, three time zones, run by CI
+node compensation-calculator/tests/core.mjs # Sarla Verma and Pranay Sethi, run by CI
+node land-acquisition/tests/core.mjs  # the 2013 Act's schedules against Python, run by CI
 python3 -m http.server 8000        # then open http://localhost:8000
 ```
 
@@ -532,6 +537,63 @@ districts). No published figure was attached to any of them, because none
 would have been true of the invented numbers. The Cost-Benefit label had never
 shown: `compute()` set the status to "Done." after the example set its
 warning, so the example now sets the warning after computing.
+
+## The calculators whose answers go into documents
+
+From 24 December 2026 the tools whose results someone may put in a proposal or
+a filing carry test suites too, in the same split. `rct-planner` came first,
+because the power formula in the sibling deveconomics-toolkit repository had
+dropped a factor of two for as long as it existed and reading the code did not
+show it. Here the formula was right: an effect of 0.5 SD at 80% power needs 128
+people in all, and the test pins that number. `tests/core.mjs` compares the MDE
+with statsmodels' `TTestIndPower` to 3e-4 and the power to 0.006, the gap
+between the page's central-t closed form and statsmodels' noncentral t;
+clustered and binary designs are compared with `tests/make_reference.py`, the
+same formula written separately with scipy. Ten faults were injected and each
+fails, among them the per-arm factor of two, n for n-2 degrees of freedom,
+attrition and take-up ignored in the sample search.
+
+`cost-benefit` followed, checked against `numpy-financial` on its example
+programme. Ten faults were injected and nine fail. The tenth, counting a
+cumulative of exactly zero as paid back, passes because which way that goes is
+a convention, and the test does not pin it. The triangular-draw fault passed at
+first because the example range is symmetric about its mode; a skewed range now
+catches it. A cash flow with two IRRs gets no IRR on the page, by design.
+
+`statutory-interest` was third, and its test found a real defect on its first
+run. **`new Date('2025-10-01')` is midnight UTC**, and the page then did its
+arithmetic with local getters (`getDate`, `setDate`). East of UTC, India
+included, the two agree. West of it the date lands on the evening before, so a
+reader in the Americas saw the start of MSMED interest, every monthly rest and
+every date in the other four tabs one day early. The totals in the default
+case happened to match, which is why nothing showed. `toDay()` in the core
+block reads a 'YYYY-MM-DD' string as local midnight, and the test runs the same
+cases under TZ=UTC, Asia/Kolkata and America/New_York and requires identical
+output. Any other tool here that mixes `new Date(string)` with local getters
+has the same trap. Eleven faults were injected and each fails.
+
+`compensation-calculator` (the motor accident calculator) was fourth. Its test
+holds the page to Sarla Verma (2009) 6 SCC 121 and Pranay Sethi (2017) 16 SCC
+680, both read in full on Indian Kanoon: the multiplier for every age from 15 to
+70, the deductions, the prospects brackets, and the conventional heads on both
+sides of each third anniversary of 31 October 2017. It also checks Sarla Verma's
+own award, ₹8,64,870 in the judgment and ₹8,64,864 on the page, because the
+judgment rounds the multiplicand first. That judgment's family was eight
+including the deceased, so seven dependants; the README had said eight. The
+Indian Kanoon copy of Pranay Sethi numbers its conclusions para 61, where SCC
+has 59; the page cites SCC. Twelve of thirteen injected faults fail. Reading the
+dates as UTC again passes, because the base date and the award date move
+together; that was checked in a browser and is not a defect here.
+
+`land-acquisition` was fifth. Its test compares the First Schedule award and
+the section 30(3) additional amount with a separate Python version on four cases,
+values the item 4(c) annuity in closed form, and checks each Second Schedule
+amount and the conditions on it. The Act was read in full on Indian Kanoon. The
+page had cited the Second Schedule one item short from item 3 on, because it
+skips item 3 (developed land for urbanisation); the numbers now follow the Act.
+Fourteen of fifteen faults fail. Reading dates as UTC passes for the reason it
+did in the motor accident calculator, and a daylight-saving case holds the day
+count to whole days.
 
 A new tool's card gets its dates only after the tool has a commit, because
 `scripts/card-dates.py` reads them from git: commit the tool, run the script,
