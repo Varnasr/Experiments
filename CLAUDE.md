@@ -536,6 +536,14 @@ A new tool's card gets its dates only after the tool has a commit, because
 `scripts/card-dates.py` reads them from git: commit the tool, run the script,
 commit `index.html`.
 
+## The year page
+
+`year-2026.html` is a dated record of what was added in 2026, written from the
+commit history, linked from the footers of the landing page and How it's built.
+Its tags come from `scripts/seo.py` through the `pages` list. It is fixed
+history: do not add to it after the year ends, and do not restate its counts
+elsewhere.
+
 ## Watch out for
 
 - **`hyd-sir` moved out on 2026-09-29** to the SIR analyses hub, now Off the
