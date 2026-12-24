@@ -40,3 +40,12 @@ receives them. Both are deliberate omissions to keep the page readable; both are
 where a serious appraisal would go next.
 
 No dependencies. One HTML file. MIT.
+
+## Tests
+
+The arithmetic sits in `<script id="core">`, and `tests/core.mjs` checks it
+against `numpy-financial` on the example programme (`tests/make_reference.py`),
+against the closed form of an annuity, and against a cash flow with two IRRs,
+for which the page reports none. Payback is the first year the cumulative
+discounted net benefit is above zero; a year in which it is exactly zero does
+not count, and the test does not pin that choice.

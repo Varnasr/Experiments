@@ -90,7 +90,7 @@
     <h1>How these tools are built and tested</h1>
     <p>I am a development economist and a lawyer, and I built these tools for my own work: impact evaluation, poverty and labour data, and legal calculations.</p>
     <p>For each tool I take the method from the paper, the survey manual or the statute, and I choose a source outside the tool to check its answers against. That source is usually a Python library, a table the publisher prints, or a worked example. I write much of the code with Claude, an AI coding assistant. The tests compare the code's answers with those sources, and they run every time the repository changes. The code and the tests are on <a href="https://github.com/Varnasr/Experiments">GitHub</a>.</p>
-    <p>At present <span id="nTested">13</span> tools have their arithmetic in a separate test suite, listed below. The rest were checked by hand when they were built.</p>
+    <p>At present <span id="nTested">14</span> tools have their arithmetic in a separate test suite, listed below. The rest were checked by hand when they were built.</p>
 </div></header>
 
 <main class="wrap">
@@ -160,8 +160,13 @@
             <p>The minimum detectable effect and the power of a two-arm trial, individual or clustered, compared with statsmodels' <code>TTestIndPower</code>. The page uses the closed form of Bloom (1995) with central t quantiles, so its MDE sits within 0.03% of statsmodels' at 50 units, and its power reads up to 0.006 low at small samples. Clustered and binary designs have no statsmodels routine and are compared with the same formula written separately in Python. The test also checks that an effect of 0.5 SD at 80% power needs 128 people in all: a formula that confuses people per arm with people in total gives 64.</p>
             <p class="ref">Test: <a href="https://github.com/Varnasr/Experiments/blob/main/rct-planner/tests/core.mjs">rct-planner/tests/core.mjs</a></p>
         </li>
+        <li>
+            <h3><a href="cost-benefit/">Cost-Benefit Analysis</a></h3>
+            <p>The example programme is rebuilt in Python from the same item definitions and discounted with <code>numpy-financial</code>: the yearly flows, the present values, NPV, the benefit-cost ratio, the IRR, the discounted payback year and the cost per outcome, to nine decimal places. A loan repaid as an annuity is checked against its closed form, and a cash flow with two IRRs, 10% and 20%, must be reported as having no single IRR. The triangular draws behind the Monte Carlo are checked against the distribution's mean, median and the share below the mode.</p>
+            <p class="ref">Test: <a href="https://github.com/Varnasr/Experiments/blob/main/cost-benefit/tests/core.mjs">cost-benefit/tests/core.mjs</a></p>
+        </li>
     </ul>
-    <p>To see whether a test can fail, I broke the code on purpose, one change at a time, and confirmed the test failed each time. The repository's notes record 181 such changes across these suites.</p>
+    <p>To see whether a test can fail, I broke the code on purpose, one change at a time, and confirmed the test failed each time. The repository's notes record 190 such changes across these suites.</p>
 </section>
 
 <section id="microdata">

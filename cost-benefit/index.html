@@ -120,6 +120,20 @@
 <!-- contact:end -->
 <footer>Part of <a href="../">Experiments</a> by Varna Sri Raman · Idealog Works · MIT licence · Computation in the browser.</footer>
 
+<script id="core">
+/* The arithmetic, with no reference to the page, so that
+   cost-benefit/tests/core.mjs can run it under node. */
+// ── engine ──
+function flowsFor(cfg,draw){ // draw: function(item)->amount multiplier; returns per-year arrays
+  const T=cfg.T; const cost=new Array(T).fill(0), ben=new Array(T).fill(0), out=new Array(T).fill(0);
+  cfg.items.forEach(it=>{ const a=draw?draw(it):it.amt; for(let t=Math.max(0,it.y0); t<=Math.min(T-1,it.y1); t++){ const v=a*Math.pow(1+it.g,t-it.y0); if(it.kind==='cost') cost[t]+=v; else if(it.kind==='ben') ben[t]+=v; else out[t]+=v; } }); return {cost,ben,out}; }
+function pv(arr,r){ return arr.reduce((s,v,t)=>s+v/Math.pow(1+r,t),0); }
+function metrics(f,r){ const pc=pv(f.cost,r), pb=pv(f.ben,r); const npv=pb-pc; const bcr=pc>0?pb/pc:NaN; const net=f.ben.map((b,t)=>b-f.cost[t]); let cum=0, payback=null; for(let t=0;t<net.length;t++){ cum+=net[t]/Math.pow(1+r,t); if(cum>0&&payback===null) payback=t; }
+  const signChanges=net.reduce((c,v,i)=>c+(i>0&&Math.sign(v)!==Math.sign(net[i-1])&&v!==0&&net[i-1]!==0?1:0),0); let irr=null; if(signChanges>=1){ let lo=-0.99, hi=10; const f0=v=>pv(net,v); if(f0(lo)*f0(hi)<0){ for(let i=0;i<100;i++){ const mid=(lo+hi)/2; if(f0(mid)>0) lo=mid; else hi=mid; } irr=(lo+hi)/2; } }
+  const outs=f.out.reduce((a,b)=>a+b,0), outsD=pv(f.out,r); return {pc,pb,npv,bcr,payback,irr,signChanges,outs,outsD,cpo:outs>0?pc/outs:NaN,cpoD:outsD>0?pc/outsD:NaN}; }
+function tri(rng,lo,mode,hi){ if(hi<=lo) return mode; const u=rng(); const c=(mode-lo)/(hi-lo); return u<c?lo+Math.sqrt(u*(hi-lo)*(mode-lo)):hi-Math.sqrt((1-u)*(hi-lo)*(hi-mode)); }
+if (typeof module !== 'undefined') module.exports = { flowsFor, pv, metrics, tri };
+</script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
@@ -143,16 +157,6 @@ $('#demo').onclick=()=>{ $('#costs').innerHTML=''; $('#bens').innerHTML=''; $('#
   add('ben',{name:'Household income gains',amt:0,lo:0,hi:0,y0:1,y1:9}); const last=$('#bens').lastElementChild; last.querySelector('.amt').value=95; last.querySelector('.lo').value=40; last.querySelector('.hi').value=150; last.querySelector('.g').value=3; add('ben',{name:'Health costs avoided',amt:15,lo:5,hi:30,y0:2,y1:9});
   add('out',{name:'Households reached',amt:800,lo:650,hi:900,y0:0,y1:9});
   compute(); $('#status').textContent='Illustrative numbers for a made-up livelihoods programme in rural India, not from any real programme. Replace them with yours.'; };
-
-// ── engine ──
-function flowsFor(cfg,draw){ // draw: function(item)->amount multiplier; returns per-year arrays
-  const T=cfg.T; const cost=new Array(T).fill(0), ben=new Array(T).fill(0), out=new Array(T).fill(0);
-  cfg.items.forEach(it=>{ const a=draw?draw(it):it.amt; for(let t=Math.max(0,it.y0); t<=Math.min(T-1,it.y1); t++){ const v=a*Math.pow(1+it.g,t-it.y0); if(it.kind==='cost') cost[t]+=v; else if(it.kind==='ben') ben[t]+=v; else out[t]+=v; } }); return {cost,ben,out}; }
-function pv(arr,r){ return arr.reduce((s,v,t)=>s+v/Math.pow(1+r,t),0); }
-function metrics(f,r){ const pc=pv(f.cost,r), pb=pv(f.ben,r); const npv=pb-pc; const bcr=pc>0?pb/pc:NaN; const net=f.ben.map((b,t)=>b-f.cost[t]); let cum=0, payback=null; for(let t=0;t<net.length;t++){ cum+=net[t]/Math.pow(1+r,t); if(cum>0&&payback===null) payback=t; }
-  const signChanges=net.reduce((c,v,i)=>c+(i>0&&Math.sign(v)!==Math.sign(net[i-1])&&v!==0&&net[i-1]!==0?1:0),0); let irr=null; if(signChanges>=1){ let lo=-0.99, hi=10; const f0=v=>pv(net,v); if(f0(lo)*f0(hi)<0){ for(let i=0;i<100;i++){ const mid=(lo+hi)/2; if(f0(mid)>0) lo=mid; else hi=mid; } irr=(lo+hi)/2; } }
-  const outs=f.out.reduce((a,b)=>a+b,0), outsD=pv(f.out,r); return {pc,pb,npv,bcr,payback,irr,signChanges,outs,outsD,cpo:outs>0?pc/outs:NaN,cpoD:outsD>0?pc/outsD:NaN}; }
-function tri(rng,lo,mode,hi){ if(hi<=lo) return mode; const u=rng(); const c=(mode-lo)/(hi-lo); return u<c?lo+Math.sqrt(u*(hi-lo)*(mode-lo)):hi-Math.sqrt((1-u)*(hi-lo)*(hi-mode)); }
 
 function compute(){ const cfg=read(); if(!cfg.items.length){ $('#head').innerHTML='<p class="note">Add at least one cost and one benefit or outcome.</p>'; return; } const f=flowsFor(cfg,null); const m=metrics(f,cfg.r); const cur=cfg.cur;
   const hasOut=cfg.items.some(i=>i.kind==='out'), hasBen=cfg.items.some(i=>i.kind==='ben');

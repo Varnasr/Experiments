@@ -33,6 +33,7 @@ node poverty-inequality/tests/core.mjs # Lorenz fits and measures against Pareto
 node wage-gap/tests/core.mjs          # regressions and decompositions against statsmodels, run by CI
 node regression-discontinuity/tests/core.mjs # the rdrobust port against rdrobust 2.1.1, run by CI
 node rct-planner/tests/core.mjs      # MDE and power against statsmodels, run by CI
+node cost-benefit/tests/core.mjs     # NPV, IRR and payback against numpy-financial, run by CI
 python3 -m http.server 8000        # then open http://localhost:8000
 ```
 
@@ -547,6 +548,13 @@ clustered and binary designs are compared with `tests/make_reference.py`, the
 same formula written separately with scipy. Ten faults were injected and each
 fails, among them the per-arm factor of two, n for n-2 degrees of freedom,
 attrition and take-up ignored in the sample search.
+
+`cost-benefit` followed, checked against `numpy-financial` on its example
+programme. Ten faults were injected and nine fail. The tenth, counting a
+cumulative of exactly zero as paid back, passes because which way that goes is
+a convention, and the test does not pin it. The triangular-draw fault passed at
+first because the example range is symmetric about its mode; a skewed range now
+catches it. A cash flow with two IRRs gets no IRR on the page, by design.
 
 A new tool's card gets its dates only after the tool has a commit, because
 `scripts/card-dates.py` reads them from git: commit the tool, run the script,
