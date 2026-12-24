@@ -1365,6 +1365,71 @@ taking a real Hindi gap off the list, a list entry for a chapter that has
 answers, a list entry for a chapter that does not exist, and dropping a
 subject&rsquo;s assertion and reason questions.
 
+## Every printed sheet in every subject was headed Science
+
+The worksheet and the mock paper are the two things here meant to be printed
+and written on, and both headings were literals. Every worksheet in every
+subject read **CBSE Class VIII &middot; Science &middot; Semester 1 practice**,
+every mock paper **CBSE Class VIII &middot; Science &middot; Semester 1**, and
+every paper said it covered **Chapters 2, 3, 4, 5, 6.1 and 7**, which is
+Science&rsquo;s September set, whatever `examChapterSet()` had actually drawn
+from. A Hindi paper covering eighteen chapters said it covered six of
+Science&rsquo;s.
+
+The worksheet&rsquo;s chapter line was worse, because it was derived and
+derived from the wrong list. It read the selection out of `CHAPTERS`, which is
+the Science chapter list, so with every chapter selected it printed
+&ldquo;Ch 2 &hellip; Ch 7&rdquo; in every subject: it dropped AI and Thinking
+chapter 1 entirely, and named six of Maths&rsquo;s fourteen and six of
+Hindi&rsquo;s eighteen. Selecting AI and Thinking chapter 1 on its own produced
+a sheet whose header named no chapter at all.
+
+And `buildSheet` drops a section with no items, which is right, while the
+section letters were written into the titles, which was not. A subject with no
+numerical questions therefore printed a paper running **A, B, D, E** and a
+worksheet running **A, B, C, E**, with an instruction line still explaining
+what section C carried. That was Hindi, Sanskrit, English, Social Science and
+AI and Thinking, which is five of the seven subjects.
+
+Nothing errored, every mark total added up, and the questions underneath were
+always the right subject&rsquo;s. The heading was the only thing that lied,
+which is why it survived: it is wrong only on the page a child prints.
+
+What holds it now. The eyebrow is `subj().name` with no semester claim, since
+the September paper is past and the semester was never derivable. The
+worksheet&rsquo;s line comes from the subject&rsquo;s own chapters and says
+&ldquo;All chapters&rdquo; when they are all selected, a range when the
+selection is a contiguous run of more than four, and the list otherwise. The
+paper&rsquo;s line comes from the set it drew from. `buildSheet` letters the
+sections that survive rather than the ones that were offered, so the callers
+pass `name` and not a pre-lettered `title`, and the paper&rsquo;s instruction
+line is built from the sections that are on it, grouping the ones that share a
+mark rule.
+
+**A run is never collapsed where it would hide a label.** Science&rsquo;s six
+exam chapters as &ldquo;Ch 2 to 7&rdquo; drops the 6.1 that chapter 6 is scoped
+to, so the collapse is skipped whenever any chapter in the selection prints as
+something other than its own number.
+
+Verified in a browser at 390x844 for all seven subjects, worksheet and paper:
+each names itself, each names its own chapters, the section letters run without
+a gap, and twelve AI and Thinking worksheets produced 84 written answers with 84
+ruled blocks, no page errors and no sideways scroll. Pinned in
+`exam-syllabus.mjs` and fault-injected four ways: the Science eyebrow literal
+restored (fails on both sheets in six subjects), the Science chapter line
+restored (fails in five), the worksheet list read from `CHAPTERS` again (fails
+in six, printing &ldquo;No chapters selected&rdquo;), and lettering from the
+offered index rather than the surviving one (prints ABDE and ABCE, exactly the
+state above).
+
+**Still open, and it is the owner&rsquo;s to decide.** The Science Learn tab
+still groups six chapters as the ones set in the September paper and the other
+seven as the rest of the book, and `examChapterSet()` falls back to those six
+whenever no future exam is configured. On 24 December the September paper is
+history. Re-flagging chapters for the annual paper depends on what the school
+sets, so nothing was changed; configure the annual exam in the Exams card and
+the fallback stops being used.
+
 ## The reading-font button was missing on both app domains
 
 Both family apps load `../js/dyslexia-font.js`. At `idealogworks.foo/littlek/` that is `/js/dyslexia-font.js` and it loads. At `littlek.in/` and `alab.cloud/` the same address fell under the rule that rewrites the whole domain into the app's folder, so the script and the OpenDyslexic files answered 404 and the button never appeared. Found on 21 November 2026 by fetching the live domains; every test and axe run serves the apps at `/littlek/` and `/alab/`, where it works, so nothing here could see it. `netlify.toml` now rewrites `/js/*` and `/fonts/*` on each domain to the repository root, above the catch-all. A hostname rule cannot be tried on a deploy preview: check the two live addresses after a deploy. Anything else an app loads from outside its own folder needs the same pair of rules.

@@ -235,6 +235,66 @@ const refuse = await p.textContent('#exReadOut');
 ok(/did not give up readable text|Nothing to read/.test(refuse),
    'a PDF with no text says so instead of ticking nothing quietly: ' + JSON.stringify(refuse.trim().slice(0, 60)));
 
+/* What a printed sheet claims about itself. Both headings were literals:
+   every worksheet and every mock paper in every subject was headed
+   "CBSE Class VIII &middot; Science &middot; Semester 1", the paper said it
+   covered "Chapters 2, 3, 4, 5, 6.1 and 7" whatever it had drawn from, and
+   the worksheet read its chapter list out of CHAPTERS, the Science list, so
+   it dropped AI and Thinking chapter 1 and named six of Hindi's eighteen.
+   The questions underneath were always the right subject's, the marks always
+   added up, and nothing errored, which is why this survived: it is only
+   wrong on the page a child prints and writes on. */
+for(const id of ['sci', 'math', 'hin', 'ct', 'skt', 'eng', 'sst']){
+  const r = await p.evaluate((sub) => {
+    setSubject(sub); showView('practice'); makeWorksheet(); makePaper();
+    const head = sel => {
+      const o = document.querySelector(sel);
+      return { eyebrow: o.querySelector('.eyebrow').textContent.trim(),
+               sub: o.querySelector('.sheet-head .sup').textContent.replace(/\s+/g, ' ').trim(),
+               letters: [...o.querySelectorAll('.qsec h3')]
+                          .map(h => h.firstChild.textContent.trim().charAt(0)) };
+    };
+    return { name: SUBJECTS[sub].name, ws: head('#wsOut'), pp: head('#paperOut'),
+             chapters: SUBJECTS[sub].chapters.filter(c => c.bank).map(c => c.n) };
+  }, id);
+  const named = new RegExp('\u00b7\\s*'
+    + r.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$');
+  ok(named.test(r.ws.eyebrow), `${id}: the worksheet names its own subject (${r.ws.eyebrow})`);
+  ok(named.test(r.pp.eyebrow), `${id}: the mock paper names its own subject (${r.pp.eyebrow})`);
+  /* Science is the one subject whose paper covers an exam set rather than the
+     whole book, so its line is the set, with chapter 6 named as the 6.1 it is
+     scoped to. Every other subject's line has to reach its own last chapter,
+     which is the number no other subject's list shares. */
+  if(id === 'sci'){
+    ok(/6\.1/.test(r.pp.sub) && !/\b13\b/.test(r.pp.sub),
+       `sci: the paper's line is the exam set and names 6.1 (${r.pp.sub})`);
+  } else {
+    const top = String(Math.max(...r.chapters));
+    ok(new RegExp('(\\b|to )' + top + '\\b').test(r.pp.sub),
+       `${id}: the paper's chapter line reaches its own last chapter ${top} (${r.pp.sub})`);
+  }
+  const run = r.pp.letters.join('');
+  ok(run === 'ABCDE'.slice(0, r.pp.letters.length),
+     `${id}: the paper's sections are lettered without a gap (${run})`);
+  const wrun = r.ws.letters.join('');
+  ok(wrun === 'ABCDE'.slice(0, r.ws.letters.length),
+     `${id}: the worksheet's sections are lettered without a gap (${wrun})`);
+
+  /* One chapter selected, and the sheet has to name that chapter. Reading the
+     selection out of the Science list printed nothing at all here for AI and
+     Thinking chapter 1, because CHAPTERS starts at 2. */
+  const one = await p.evaluate((sub) => {
+    setSubject(sub);
+    const first = SUBJECTS[sub].chapters.filter(c => c.bank)[0].n;
+    wSel.clear(); wSel.add(first);
+    makeWorksheet();
+    return { first, sub: document.querySelector('#wsOut .sheet-head .sup')
+                             .textContent.replace(/\s+/g, ' ').trim() };
+  }, id);
+  ok(new RegExp('Ch ' + one.first + '(\\D|$)').test(one.sub),
+     `${id}: a sheet for chapter ${one.first} alone names it (${one.sub.split('\u00b7')[0].trim()})`);
+}
+
 ok(errors.length === 0, 'no page errors throughout (' + errors.join(' | ') + ')');
 
 await b.close();

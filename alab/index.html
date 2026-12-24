@@ -3584,6 +3584,12 @@ function finish(){
    ============================================================ */
 const MARKS = q => q.t === 'short' ? (q.m || 3) : (q.t === 'num' || q.t === 'match') ? 2 : 1;
 const LINES = q => q.t === 'short' ? Math.max(3, (q.m || 3) * 2) : q.t === 'num' ? 4 : 0;
+/* Science chapter 6 holds section 6.1 only, so a printed sheet names it 6.1
+   rather than 6. Same convention as the chapter card in renderLearn. */
+const chapLabel = c => (subject === 'sci' && c.n === 6) ? '6.1' : String(c.n);
+/* "a, b and c". Used for the chapters a paper covers and for its mark rules. */
+const list = xs => xs.length < 2 ? xs.join('')
+  : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
 
 function sheetQuestion(q, n){
   const p = prepare(q);
@@ -3633,10 +3639,14 @@ function keyFor(q, p){
 function buildSheet(opts){
   let n = 0;
   const keys = [];
-  const secHtml = opts.sections.filter(s => s.items.length).map(s => {
+  const secHtml = opts.sections.filter(s => s.items.length).map((s, i) => {
+    /* Letter the sections that survive, not the ones that were offered. A
+       subject with no numerical questions drops section C, and a paper
+       running A, B, D, E reads as if a page were missing. */
+    const title = s.title || (String.fromCharCode(65 + i) + ' &middot; ' + s.name);
     const marks = s.items.reduce((t, q) => t + MARKS(q), 0);
     const qs = s.items.map(q => { n++; const r = sheetQuestion(q, n); keys.push(r.key); return r.html; }).join('');
-    return `<div class="qsec"><h3>${s.title} <span style="float:right; font-weight:400">${marks} mark${marks > 1 ? 's' : ''}</span></h3>
+    return `<div class="qsec"><h3>${title} <span style="float:right; font-weight:400">${marks} mark${marks > 1 ? 's' : ''}</span></h3>
       ${s.note ? `<p class="note">${s.note}</p>` : ''}${qs}</div>`;
   }).join('');
   const total = opts.sections.reduce((t, s) => t + s.items.reduce((u, q) => u + MARKS(q), 0), 0);
@@ -3668,19 +3678,34 @@ function makeWorksheet(){
   const numPool = pool('num');
   if(!numPool.length){ want.short += want.num; want.num = 0; }
 
-  const chapterNames = CHAPTERS.filter(c => wSel.has(c.n)).map(c => 'Ch ' + c.n).join(', ');
+  /* The chapters named on the sheet are this subject's, not Science's.
+     CHAPTERS is the Science list, so reading the selection out of it printed
+     "Ch 2 ... Ch 7" on every sheet in every subject: it dropped AI and
+     Thinking chapter 1, and named six of Maths's fourteen and of Hindi's
+     eighteen. The questions underneath were always the right subject's. */
+  const picked = subj().chapters.filter(c => c.bank && wSel.has(c.n));
+  const all = subj().chapters.filter(c => c.bank);
+  const runs = picked.length > 1
+    && all.indexOf(picked[picked.length - 1]) - all.indexOf(picked[0]) === picked.length - 1;
+  const chapterNames = picked.length === 0 ? 'No chapters selected'
+    : picked.length === all.length ? 'All chapters'
+    /* Never collapse a run that would hide a label: Science's "Ch 2 to 7"
+       drops the 6.1 that chapter 6 is scoped to. */
+    : (runs && picked.length > 4 && picked.every(c => chapLabel(c) === String(c.n)))
+      ? `Ch ${chapLabel(picked[0])} to ${chapLabel(picked[picked.length - 1])}`
+      : picked.map(c => 'Ch ' + chapLabel(c)).join(', ');
   const html = buildSheet({
-    eyebrow:'CBSE Class VIII &middot; Science &middot; Semester 1 practice',
+    eyebrow:'CBSE Class VIII &middot; ' + subj().name,
     title:'Practice Worksheet',
     sub:chapterNames,
     time:Math.round(n * 2.5) + ' minutes',
     instructions:'All questions are compulsory. Write the working for numerical questions. Marks are shown against each question.',
     sections:[
-      {title:'A &middot; Objective', note:'Choose the correct option, or state whether the statement is true or false.', items:sample(pool(['mcq','tf','ar']), want.obj)},
-      {title:'B &middot; Fill in the blanks', items:sample(pool('fill'), want.fill)},
-      {title:'C &middot; Match the columns', items:sample(pool('match'), want.match)},
-      {title:'D &middot; Numerical', note:'Write the formula, substitute the values and give the correct unit.', items:sample(numPool, want.num)},
-      {title:'E &middot; Written answers', items:sample(pool('short'), want.short)}
+      {name:'Objective', note:'Choose the correct option, or state whether the statement is true or false.', items:sample(pool(['mcq','tf','ar']), want.obj)},
+      {name:'Fill in the blanks', items:sample(pool('fill'), want.fill)},
+      {name:'Match the columns', items:sample(pool('match'), want.match)},
+      {name:'Numerical', note:'Write the formula, substitute the values and give the correct unit.', items:sample(numPool, want.num)},
+      {name:'Written answers', items:sample(pool('short'), want.short)}
     ]
   });
   $('#wsOut').innerHTML = html;
@@ -3714,19 +3739,48 @@ function makePaper(){
      questions: the longer case study would silently make the paper 41. */
   const three = shorts.filter(q => (q.m || 3) === 3);
 
+  /* The paper says which chapters it covers, and it has to say the ones it
+     actually drew from. The line was the literal "Chapters 2, 3, 4, 5, 6.1
+     and 7", Science's September set, printed on every subject's paper. */
+  const covered = subj().chapters.filter(c => c.bank && (!set || set.has(c.n)));
+  const nums = covered.map(chapLabel);
+  const sub = nums.length === 0 ? 'No chapters with questions yet'
+            : nums.length === 1 ? 'Chapter ' + nums[0]
+            : nums.length > 8 ? `Chapters ${nums[0]} to ${nums[nums.length - 1]}`
+            : 'Chapters ' + list(nums);
+
+  const sections = [
+    {name:'Objective', note:'Multiple choice, true/false and assertion&ndash;reason. 1 mark each.', items:spread(byType(['mcq','tf','ar']), 10), rule:'1 mark each'},
+    {name:'Fill in the blanks', items:spread(byType('fill'), 5), rule:'1 mark each'},
+    {name:'Numerical', note:'Show the full working. 2 marks each.', items:spread(byType('num'), 3), rule:'2 marks each'},
+    {name:'Short answer', note:'Answer in two or three sentences. 2 marks each.', items:spread(two, 5), rule:'2 marks each'},
+    {name:'Long answer', note:'Answer in detail. 3 marks each.', items:spread(three, 3), rule:'3 marks each'}
+  ];
+  /* The instruction line names the sections that are on the paper. A subject
+     with no numerical questions drops section C, and the old line went on
+     telling the reader what section C carried. */
+  const live = sections.filter(x => x.items.length);
+  const byRule = [];
+  live.forEach((x, i) => {
+    const letter = String.fromCharCode(65 + i);
+    const seen = byRule.find(g => g.rule === x.rule);
+    if(seen) seen.letters.push(letter); else byRule.push({rule:x.rule, letters:[letter]});
+  });
+  const rules = byRule.map(g => g.letters.length > 1
+    ? `Sections ${list(g.letters)} carry ${g.rule}`
+    : `Section ${g.letters[0]} carries ${g.rule}`);
+  const rulesLine = list(rules);
+
   $('#paperOut').innerHTML = buildSheet({
-    eyebrow:'CBSE Class VIII &middot; Science &middot; Semester 1',
+    eyebrow:'CBSE Class VIII &middot; ' + subj().name,
     title:'Mock Paper',
-    sub:'Chapters 2, 3, 4, 5, 6.1 and 7',
+    sub:sub,
     time:'90 minutes',
-    instructions:'All questions are compulsory. Section A carries 1 mark each, Sections C and D carry 2 marks each, and Section E carries 3 marks each. Draw diagrams wherever they help. Write the formula, the substitution and the unit for every numerical.',
-    sections:[
-      {title:'A &middot; Objective', note:'Multiple choice, true/false and assertion&ndash;reason. 1 mark each.', items:spread(byType(['mcq','tf','ar']), 10)},
-      {title:'B &middot; Fill in the blanks', items:spread(byType('fill'), 5)},
-      {title:'C &middot; Numerical', note:'Show the full working. 2 marks each.', items:spread(byType('num'), 3)},
-      {title:'D &middot; Short answer', note:'Answer in two or three sentences. 2 marks each.', items:spread(two, 5)},
-      {title:'E &middot; Long answer', note:'Answer in detail. 3 marks each.', items:spread(three, 3)}
-    ]
+    instructions:'All questions are compulsory. ' + rulesLine
+      + '. Draw diagrams wherever they help.'
+      + (live.some(x => x.name === 'Numerical')
+         ? ' Write the formula, the substitution and the unit for every numerical.' : ''),
+    sections:sections
   });
   $('#paperPrint').hidden = false;
   $('#paperOut').scrollIntoView({behavior:'smooth', block:'start'});
