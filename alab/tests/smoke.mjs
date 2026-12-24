@@ -10,18 +10,37 @@
  * the mistakes book. Adding several hundred questions is exactly the
  * kind of change that leaves the data valid and a view broken.
  */
-import { existsSync, readdirSync } from 'node:fs';
-const BASE = process.env.ALAB_URL || 'http://localhost:8199/';
-const pwDir = '/opt/pw-browsers';
-const EXE = process.env.PW_CHROMIUM || (() => {
-  const roots = existsSync(pwDir)
-    ? readdirSync(pwDir).filter(d => d.startsWith('chromium')).map(d => `${pwDir}/${d}`)
-    : [];
-  for (const r of roots)
-    for (const bin of ['/chrome-linux/chrome', '/chrome-linux/headless_shell'])
-      if (existsSync(r + bin)) return r + bin;
-  return undefined;
-})();
+import { chromiumPath } from '../../scripts/chromium-path.mjs';
+import { readFile as _readFile } from 'node:fs';
+import { createServer as _createServer } from 'node:http';
+import * as _path from 'node:path';
+import { fileURLToPath as _fileURLToPath } from 'node:url';
+/* Serves the repository itself, so the CI step is one command. A workflow step
+   that backgrounds a server with `&` can hold itself open after the test has
+   finished, because the server inherits the step's stdout. ALAB_URL still
+   points this at a server you are already running. */
+const _ROOT = _path.resolve(_path.dirname(_fileURLToPath(import.meta.url)), '..', '..');
+const _TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript',
+                 '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
+                 '.webmanifest': 'application/manifest+json' };
+let server = null;
+let BASE = process.env.ALAB_URL;
+if (!BASE) {
+  server = _createServer((req, res) => {
+    let u = decodeURIComponent(req.url.split('?')[0]);
+    if (u.endsWith('/')) u += 'index.html';
+    const file = _path.join(_ROOT, u);
+    if (!file.startsWith(_ROOT)) { res.writeHead(403); return res.end(); }
+    _readFile(file, (err, body) => {
+      if (err) { res.writeHead(404); return res.end('not found'); }
+      res.writeHead(200, { 'Content-Type': _TYPES[_path.extname(file)] || 'application/octet-stream' });
+      res.end(body);
+    });
+  });
+  await new Promise(done => server.listen(0, '127.0.0.1', done));
+  BASE = `http://127.0.0.1:${server.address().port}/alab/`;
+}
+const EXE = process.env.PW_CHROMIUM || chromiumPath();
 let chromium;
 try { ({ chromium } = await import('playwright-core')); }
 catch { console.error('playwright-core not installed. npm i playwright-core'); process.exit(2); }
@@ -87,5 +106,6 @@ say(errs.filter(real).length === 0, `no page errors across all seven subjects ($
 errs.filter(real).slice(0, 5).forEach(e => console.log('       ' + e.slice(0, 200)));
 
 await b.close();
+if (server) server.close();
 console.log(fail ? `\nFAIL — ${fail}` : '\nPASS');
 process.exit(fail ? 1 : 0);

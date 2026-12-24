@@ -36,7 +36,8 @@ python3 -m http.server 8000        # then open http://localhost:8000
 ```
 
 `scripts/axe.mjs` needs `npm ci` first, and a Chromium. In the agent sandbox one
-is already installed and the script finds it under `PLAYWRIGHT_BROWSERS_PATH`;
+is already installed and `scripts/chromium-path.mjs` finds it under
+`PLAYWRIGHT_BROWSERS_PATH` (it did not, for a long time: see below);
 in CI it comes from `node node_modules/playwright-core/cli.js install chromium`,
 so the browser matches the lockfile rather than whatever `npx` resolves.
 
@@ -783,6 +784,90 @@ functions, which throws a TypeError only when the function is strict.
 ## The reading-font button was missing on both app domains
 
 Both family apps load `../js/dyslexia-font.js`. At `idealogworks.foo/littlek/` that is `/js/dyslexia-font.js` and it loads. At `littlek.in/` and `alab.cloud/` the same address fell under the rule that rewrites the whole domain into the app's folder, so the script and the OpenDyslexic files answered 404 and the button never appeared. Found on 21 November 2026 by fetching the live domains; every test and axe run serves the apps at `/littlek/` and `/alab/`, where it works, so nothing here could see it. `netlify.toml` now rewrites `/js/*` and `/fonts/*` on each domain to the repository root, above the catch-all. A hostname rule cannot be tried on a deploy preview: check the two live addresses after a deploy. Anything else an app loads from outside its own folder needs the same pair of rules.
+
+## Closing a path on one deploy target closes it on one deploy target
+
+The maintainer notes were closed on 2 December with two forced 404s in
+`netlify.toml`, and went on answering 200 at
+`varnasr.github.io/Experiments/CLAUDE.md`, all 50 KB of them, for three weeks.
+`netlify.toml` governs Netlify. `deploy-pages.yml` uploads the checkout and
+Pages reads no redirect file, so the only way to close a path there is not to
+publish it. The workflow deletes `CLAUDE.md` and `.claude` before the upload
+now, and `scripts/check.py` pairs the two: a path closed with a forced 404 on
+Netlify must also be removed before the Pages upload.
+
+`/aicc_analysis/*` is the exception the check has to allow. It is closed on
+Netlify and its folder is deleted and purged from history, so there is nothing
+for the workflow to remove, and requiring a line for it would be a rule nobody
+could satisfy. The check therefore asks only about paths still in the
+checkout. Both targets answer 404 for it, no commit in any ref touches it, and
+that was verified rather than assumed, because the folder held named people
+with mobile numbers and caste.
+
+Both targets publish the whole checkout otherwise: `package.json`,
+`scripts/check.py`, the test suites and the `tools/` scripts all answer 200 on
+each. Nothing there is secret. Whether this repository should publish an
+allowlist, the way the siblings do with `stage_site.py`, is the owner's
+decision and has not been taken.
+
+## Eight test suites that nothing ran, and most of them could not have run
+
+`alab` holds eight suites, about a thousand lines: the question bank, the app
+driven end to end, the homepage, the CBSE tab, exams and syllabus, mind-map
+rendering, contrast and header height. Every one of them was in the repository
+and in no workflow, so nothing ran them. CLAUDE.md described `board.mjs` as the
+check that pins the two subjects where the app and the board disagree, and it
+was pinning nothing.
+
+Most of them could not have run anyway. Each carried its own copy of the search
+for the browser, four variants of it, and every variant looked only for
+`chrome-linux/chrome`. The agent sandbox unpacks to `chrome-linux64/`, so each
+returned undefined and left the launch to Playwright's own lookup, which
+worked only while the installed revision matched the one `playwright-core`
+asks for. `exam-syllabus.mjs` was worse: it hard-coded
+`/opt/pw-browsers/chromium-1194/chrome-linux/chrome`, a revision no longer
+installed. `scripts/axe.mjs` and `littlek/tests/sequence.mjs` carried the same
+broken search, which is how this was found: raising `playwright-core` from
+1.63.0 to 1.66.1 moved the asked-for revision from 1243 to 1260 and every
+local browser run died on "Executable doesn't exist". CI never saw any of it,
+because CI installs the browser the lockfile names.
+
+`scripts/chromium-path.mjs` is the one search now: the stable path beside the
+versioned directories first, then either layout. All ten files import it, all
+eight `alab` suites serve the repository themselves the way
+`littlek/tests/sequence.mjs` does, and all eight run in CI. Two checks hold it:
+every suite under a `tests/` directory must be named in a workflow, and no file
+but `chromium-path.mjs` may search for the browser. Three faults were injected
+and each fails: a suite dropped from every workflow, a second suite dropped,
+and a fourth copy of the search.
+
+**The headless shell shapes text differently from Chromium, and one suite
+measures text.** Putting those eight suites into CI turned `mind-render` red on
+the first run, in five subjects, with leaf text over its column by 1.7 to 4.3
+pixels, while the same suite passed here. Three guesses were wrong before the
+cause was found: it is not the webfont (Nunito Sans loads and is active in
+both), not a race against `document.fonts.ready` (holding the font back two
+seconds changes nothing), and not the browser revision (1243 and 1260 both
+pass). Playwright launches `chromium_headless_shell` by default, and the shell
+shapes Nunito Sans about 0.4% wider than full Chromium: 156.0px against
+155.4px for "Water is the universal solvent" at 11.5px. Across a 280px leaf
+column that is the 2 to 4 pixels.
+
+Neither reading is wrong, and nothing a child sees is broken: the column keeps
+a 10px margin, so the text is still 6 to 8 pixels inside the viewBox, and the
+assertion for text leaving the viewBox passes in both. The margin assertion is
+simply finer than SVG text metrics are consistent across builds. So
+`mind-render.mjs` asks for `channel: 'chromium'` rather than moving its
+threshold, and says why at the launch. `PW_CHROMIUM` still overrides, which is
+how the shell was identified. **Reproduce a CI-only failure before fixing it:**
+the shell is at `chromium_headless_shell-<rev>/chrome-headless-shell-linux64/`,
+and pointing `PW_CHROMIUM` at it reproduced all five failures here exactly. The
+other seven suites pass on the shell, so only the one that measures text asks
+for the other browser.
+
+**A check nobody runs is a check that cannot fail.** The repository had twelve
+arithmetic suites wired into CI one by one and eight browser suites wired into
+nothing.
 
 ## Testing
 

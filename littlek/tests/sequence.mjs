@@ -35,10 +35,11 @@
  * So the unit is now the grapheme, not the letter. See `undecodable` below.
  */
 import { chromium } from 'playwright-core';
-import { existsSync, readdirSync, readFile } from 'node:fs';
+import { readFile } from 'node:fs';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { chromiumPath } from '../../scripts/chromium-path.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript',
@@ -62,17 +63,7 @@ if (!BASE) {
   await new Promise(done => server.listen(0, '127.0.0.1', done));
   BASE = `http://127.0.0.1:${server.address().port}/littlek/`;
 }
-const EXE = process.env.PW_CHROMIUM || (() => {
-  const base = process.env.PLAYWRIGHT_BROWSERS_PATH || '/opt/pw-browsers';
-  if (!existsSync(base)) return undefined;
-  for (const n of readdirSync(base)) {
-    const c = path.join(base, n, 'chrome-linux', 'chrome');
-    if (n.startsWith('chromium-') && existsSync(c)) return c;
-  }
-  return undefined;
-})();
-
-const browser = await chromium.launch({ executablePath: EXE });
+const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || chromiumPath() });
 const page = await browser.newPage();
 const pageErrors = [];
 page.on('pageerror', e => pageErrors.push(e.message.split('\n')[0]));

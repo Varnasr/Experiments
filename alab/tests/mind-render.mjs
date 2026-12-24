@@ -28,8 +28,38 @@
  * which of the two it did. The blocked font request is the only network error
  * tolerated below.
  */
-const BASE = process.env.ALAB_URL || 'http://localhost:8199/';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { chromiumPath } from '../../scripts/chromium-path.mjs';
+import { readFile as _readFile } from 'node:fs';
+import { createServer as _createServer } from 'node:http';
+import * as _path from 'node:path';
+import { fileURLToPath as _fileURLToPath } from 'node:url';
+/* Serves the repository itself, so the CI step is one command. A workflow step
+   that backgrounds a server with `&` can hold itself open after the test has
+   finished, because the server inherits the step's stdout. ALAB_URL still
+   points this at a server you are already running. */
+const _ROOT = _path.resolve(_path.dirname(_fileURLToPath(import.meta.url)), '..', '..');
+const _TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript',
+                 '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
+                 '.webmanifest': 'application/manifest+json' };
+let server = null;
+let BASE = process.env.ALAB_URL;
+if (!BASE) {
+  server = _createServer((req, res) => {
+    let u = decodeURIComponent(req.url.split('?')[0]);
+    if (u.endsWith('/')) u += 'index.html';
+    const file = _path.join(_ROOT, u);
+    if (!file.startsWith(_ROOT)) { res.writeHead(403); return res.end(); }
+    _readFile(file, (err, body) => {
+      if (err) { res.writeHead(404); return res.end('not found'); }
+      res.writeHead(200, { 'Content-Type': _TYPES[_path.extname(file)] || 'application/octet-stream' });
+      res.end(body);
+    });
+  });
+  await new Promise(done => server.listen(0, '127.0.0.1', done));
+  BASE = `http://127.0.0.1:${server.address().port}/alab/`;
+}
+const EXE = process.env.PW_CHROMIUM || chromiumPath();
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 /* Serve the webfonts from disk when they have been fetched, so the wrapping
@@ -52,27 +82,28 @@ async function serveFonts(page){
 /* Playwright's own default path carries the version it shipped with, so a
    newer playwright-core against an older vendored Chromium looks like "not
    installed". Find whatever is actually on disk instead. */
-const pwDir = '/opt/pw-browsers';
-const EXE = process.env.PW_CHROMIUM || (() => {
-  const roots = existsSync(pwDir)
-    ? readdirSync(pwDir).filter(d => d.startsWith('chromium')).map(d => `${pwDir}/${d}`)
-    : [];
-  for (const r of roots) {
-    for (const bin of ['/chrome-linux/chrome', '/chrome-linux/headless_shell']) {
-      if (existsSync(r + bin)) return r + bin;
-    }
-  }
-  return undefined;
-})();
 
 let chromium;
 try { ({ chromium } = await import('playwright-core')); }
 catch { console.error('playwright-core not installed. npm i playwright-core'); process.exit(2); }
 
-const b = await chromium.launch(EXE ? { executablePath: EXE } : {});
+/* This suite asserts pixel widths, so it has to run in the browser those were
+   measured in. Playwright launches the headless shell by default, and the
+   shell shapes Nunito Sans about 0.4% wider than full Chromium: 156.0px
+   against 155.4px for "Water is the universal solvent" at 11.5px. Accumulated
+   across a 280px leaf column that is 2 to 4px, which is what made five
+   subjects report overflow the first time CI ran this and nothing report it
+   here. Neither reading is wrong and nothing is clipped, because the column
+   keeps a 10px margin and the check for text leaving the viewBox passes in
+   both; the margin assertion is simply finer than SVG text metrics are
+   consistent across builds. So ask for full Chromium rather than move the
+   threshold. PW_CHROMIUM still overrides, which is how the shell was
+   identified as the difference. */
+const b = await chromium.launch(EXE ? { executablePath: EXE } : { channel: 'chromium' });
 let fail = 0;
 const say = (ok, msg) => { if (!ok) fail++; console.log((ok ? 'ok   ' : 'FAIL ') + msg); };
-/* The font CDN is unreachable in the sandbox. That is the sandbox. */
+/* The font CDN was unreachable in the sandbox when this was written and is
+   reachable now, so the shipped face is what gets measured either way. */
 const realError = e => !/fonts\.(googleapis|gstatic)\.com|ERR_CERT_AUTHORITY_INVALID/.test(e);
 
 const open = async (w, h) => {
@@ -84,10 +115,19 @@ const open = async (w, h) => {
   await p.goto(BASE, { waitUntil: 'load' });
   /* The Learn view redraws once on document.fonts.ready, because a map
      wrapped before the webfont arrived is laid out for the wrong widths.
-     Wait for that, or this measures the pre-swap layout. */
+     Wait for that, or this measures the pre-swap layout.
+     Waiting once before the click leaves the rest to a fixed pause: the
+     stylesheet can still be in flight when the first wait resolves, so the
+     face and the redraw arrive afterwards. Waiting again once the view exists
+     is cheaper than guessing at a number. This was not what made CI disagree
+     with this machine the first time anything ran it; that was the browser,
+     and the launch below says so. */
   await p.evaluate(() => document.fonts.ready).catch(() => {});
   await p.click('#tab-learn');
-  await p.waitForTimeout(FONTS ? 700 : 300);
+  await p.evaluate(() => document.fonts.ready).catch(() => {});
+  await p.waitForFunction(() => document.querySelectorAll('#learnList svg.mind').length > 0,
+                          null, { timeout: 15000 }).catch(() => {});
+  await p.waitForTimeout(FONTS ? 700 : 500);
   return { p, errs };
 };
 console.log(FONTS
@@ -182,5 +222,6 @@ for (const sub of SUBJECTS.filter(s => s.maps)) {
 say(merrs.filter(realError).length === 0, 'no page errors on a phone');
 
 await b.close();
+if (server) server.close();
 console.log(fail ? `\nFAIL — ${fail}` : '\nPASS');
 process.exit(fail ? 1 : 0);
