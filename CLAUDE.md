@@ -852,11 +852,30 @@ Both family apps load `../js/dyslexia-font.js`. At `idealogworks.foo/littlek/` t
 The maintainer notes were closed on 2 December with two forced 404s in
 `netlify.toml`, and went on answering 200 at
 `varnasr.github.io/Experiments/CLAUDE.md`, all 50 KB of them, for three weeks.
-`netlify.toml` governs Netlify. `deploy-pages.yml` uploads the checkout and
-Pages reads no redirect file, so the only way to close a path there is not to
-publish it. The workflow deletes `CLAUDE.md` and `.claude` before the upload
-now, and `scripts/check.py` pairs the two: a path closed with a forced 404 on
-Netlify must also be removed before the Pages upload.
+`netlify.toml` governs Netlify, and Pages reads no redirect file, so the only
+way to close a path there is not to serve it.
+
+**The first fix for that was wrong, and looked right.** It deleted the file in
+`deploy-pages.yml` before the upload step. The step ran, the deploy succeeded,
+and `CLAUDE.md` went on answering 200, because **the artifact that workflow
+uploads is not what Pages serves.** The built-in `pages build and deployment`
+run is, on a `dynamic` event with a build job of its own, and it builds the
+branch with Jekyll. Two workflows both reported success and only one of them
+mattered. The only reason this was caught is that the live address was fetched
+again after the deploy rather than trusted.
+
+So the mechanism is Jekyll's `exclude` list in `_config.yml`, and
+`scripts/check.py` reads that: a path closed with a forced 404 on Netlify must
+be in it. The `rm` in the workflow stays, because it is correct if the Pages
+source is ever switched to the artifact, and the check does not accept it on
+its own. Jekyll already leaves out dotfiles and dot-directories, which is why
+`.claude` and `.env.example` answered 404 all along while `CLAUDE.md` answered
+200: that difference was the clue, and it was visible from the first probe.
+
+No page here has YAML front matter, so Jekyll copies every page verbatim and
+renders Liquid in none of them. That is what makes `_config.yml` safe to add.
+A page that grows front matter starts being processed, and these pages are
+full of braces.
 
 `/aicc_analysis/*` is the exception the check has to allow. It is closed on
 Netlify and its folder is deleted and purged from history, so there is nothing

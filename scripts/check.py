@@ -392,18 +392,24 @@ def main():
     # checkout at all: /aicc_analysis/* is closed and its folder is deleted and
     # purged from history, so there is nothing for the workflow to remove and
     # requiring a line for it would be a rule nobody could satisfy.
-    pages_wf = read('.github/workflows/deploy-pages.yml')
+    #
+    # The mechanism that works is Jekyll's exclude list in _config.yml. The
+    # first attempt at this deleted the file in deploy-pages.yml before its
+    # upload step; the step ran and the file went on answering 200, because
+    # the artifact that workflow uploads is not what Pages serves. So the
+    # exclude list is what this asks about. The rm in the workflow stays, and
+    # is not accepted on its own.
+    config = read('_config.yml')
+    excluded = {m.group(1).strip().strip('"\'') for m in
+                re.finditer(r'^\s*-\s*(\S+)\s*$', config.split('exclude:', 1)[-1], re.M)}
     closed = {m.group(1).lstrip('/').rstrip('*').rstrip('/') for m in re.finditer(
         r'from\s*=\s*"(/[^"]*)"[^\[]*?status\s*=\s*404[^\[]*?force\s*=\s*true', toml, re.S)}
     present = {c for c in closed if c and os.path.exists(os.path.join(ROOT, c))}
-    removed = set()
-    for m in re.finditer(r'run:\s*rm -rf ([^\n]+)', pages_wf):
-        removed |= {t.strip() for t in m.group(1).split() if t.strip()}
-    still_published = sorted(c for c in present if c not in removed)
-    check('every path netlify.toml closes is also kept out of the GitHub Pages upload',
+    still_published = sorted(c for c in present if c not in excluded)
+    check('every path netlify.toml closes is also excluded from the Pages build',
           not still_published,
-          '%s answers 404 on Netlify and is still uploaded to Pages; delete it in '
-          'deploy-pages.yml before the upload step' % still_published)
+          '%s answers 404 on Netlify and is still served by Pages; add it to the '
+          'exclude list in _config.yml, which is what Jekyll reads' % still_published)
 
     # A test file that no workflow runs.
     #
