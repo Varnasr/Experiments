@@ -2,14 +2,14 @@
   "name": "experiments-functions",
   "private": true,
   "dependencies": {
-    "@netlify/blobs": "^11.0.3",
+    "@netlify/blobs": "^11.1.15",
     "web-push": "^3.6.7"
   },
   "engines": {
     "node": ">=22"
   },
   "devDependencies": {
-    "axe-core": "^4.13.0",
-    "playwright-core": "^1.63.0"
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1"
   }
 }

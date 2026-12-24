@@ -117,3 +117,27 @@ jobs:
       # because the bank was never wrong; the lesson reached past it.
       - name: Phonics lessons stay inside the letters taught
         run: node littlek/tests/sequence.mjs
+
+      # A Lab's eight suites, about a thousand lines of them, were in the
+      # repository and in no workflow, so nothing ran them. Most could not run
+      # either: each carried its own copy of the browser lookup, all of them
+      # searching a directory layout the sandbox does not use, and
+      # exam-syllabus.mjs was pinned to chromium-1194, a revision that is no
+      # longer installed. They all serve the repository themselves now, so each
+      # is one command; scripts/check.py fails if a suite here is in no
+      # workflow. board.mjs is the one that matters most: this app has twice
+      # been confidently wrong about which book NCERT publishes for Class 8
+      # Sanskrit, in opposite directions, because a file code was inferred from
+      # the book already known about and the old code returns a real PDF
+      # either way.
+      - name: A Lab's data, views, exams and the CBSE tab
+        run: |
+          set -e
+          node alab/tests/bank-check.mjs
+          node alab/tests/smoke.mjs
+          node alab/tests/homepage.mjs
+          node alab/tests/board.mjs
+          node alab/tests/exam-syllabus.mjs
+          node alab/tests/mind-render.mjs
+          node alab/tests/contrast.mjs
+          node alab/tests/chrome-height.mjs

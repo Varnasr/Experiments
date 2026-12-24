@@ -29,8 +29,38 @@ import { writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const BASE = process.env.ALAB_URL || 'http://localhost:8199/alab/';
-const EXE = process.env.CHROME || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+import { chromiumPath } from '../../scripts/chromium-path.mjs';
+import { readFile as _readFile } from 'node:fs';
+import { createServer as _createServer } from 'node:http';
+import * as _path from 'node:path';
+import { fileURLToPath as _fileURLToPath } from 'node:url';
+/* Serves the repository itself, so the CI step is one command. A workflow step
+   that backgrounds a server with `&` can hold itself open after the test has
+   finished, because the server inherits the step's stdout. ALAB_URL still
+   points this at a server you are already running. */
+const _ROOT = _path.resolve(_path.dirname(_fileURLToPath(import.meta.url)), '..', '..');
+const _TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript',
+                 '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml',
+                 '.webmanifest': 'application/manifest+json' };
+let server = null;
+let BASE = process.env.ALAB_URL;
+if (!BASE) {
+  server = _createServer((req, res) => {
+    let u = decodeURIComponent(req.url.split('?')[0]);
+    if (u.endsWith('/')) u += 'index.html';
+    const file = _path.join(_ROOT, u);
+    if (!file.startsWith(_ROOT)) { res.writeHead(403); return res.end(); }
+    _readFile(file, (err, body) => {
+      if (err) { res.writeHead(404); return res.end('not found'); }
+      res.writeHead(200, { 'Content-Type': _TYPES[_path.extname(file)] || 'application/octet-stream' });
+      res.end(body);
+    });
+  });
+  await new Promise(done => server.listen(0, '127.0.0.1', done));
+  BASE = `http://127.0.0.1:${server.address().port}/alab/`;
+}
+const EXE = process.env.CHROME || process.env.PW_CHROMIUM || chromiumPath();
+
 
 let pass = 0, fail = 0;
 const ok = (c, m) => { if(c){ pass++; console.log('ok   ' + m); } else { fail++; console.log('FAIL ' + m); } };
@@ -224,5 +254,6 @@ ok(/did not give up readable text|Nothing to read/.test(refuse),
 ok(errors.length === 0, 'no page errors throughout (' + errors.join(' | ') + ')');
 
 await b.close();
+if (server) server.close();
 console.log('\n' + (fail ? 'FAIL — ' + fail : 'PASS'));
 process.exit(fail ? 1 : 0);
