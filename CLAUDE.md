@@ -1059,9 +1059,9 @@ the same reason `src` is mostly the computation itself
 (`Check: 100 &times; 1.2 &times; 0.8 = 96`), which a child can redo, rather
 than a book citation nobody opened.
 
-**Still open.** Check the book now covers Sanskrit 0 of 19 chapters, Science
-7 of 13, Social Science 7 of 15 and Hindi 8 of 18; AI and Thinking was closed
-the same day, in the section below.
+**Still open.** Check the book now covers Sanskrit 0 of 19 chapters, Social
+Science 7 of 15 and Hindi 8 of 18; AI and Thinking and Science were both
+closed the same day, in the two sections below.
 Sanskrit is the hard one: a correction there has to be written in Devanagari
 with the grammar right, and the same reason that keeps Hindi and Sanskrit out
 of `ar-spread.mjs` applies to it.
@@ -1126,6 +1126,72 @@ Two of the six citation URLs were dead on the first write: the ACM page answers
 the free copy Carnegie Mellon serves, and a guessed IBM docs path answered 404.
 **Fetch a citation URL before committing it**, which is the same rule
 allthegoodstuff learned from a seller's deleted blog post.
+
+## Science had notes for seven chapters out of thirteen
+
+`CHECK_DATA` covered Science at chapters 2, 3, 4, 5, 10, 11 and 13. The six
+written on 24 December 2026 close it: 1, 6, 7, 8, 9 and 12, taking Science to
+13 of 13 chapters and 15 entries, and the file to 51 keys.
+
+Three of the six are the kind of error no answer key catches, where every
+sentence in the chapter is right and the picture a reader assembles from them
+is not.
+
+- **Chapter 1, the scientific method.** The chapter sets out a recipe:
+  a testable question, a hypothesis, change one thing, observe, record, infer,
+  share. Every step is real and the arrow between them is invented. The NRC's
+  *A Framework for K-12 Science Education* (2012), the report behind a
+  generation of science syllabuses, calls the notion of "a single scientific
+  method of observation, hypothesis, deduction, and conclusion" a myth
+  "perpetuated to this day by many textbooks" and **fundamentally wrong**, and
+  puts eight practices in its place, plural on purpose. The note keeps the
+  chapter's fair-test rules, which are sound, and says why the recipe is worth
+  arguing with at thirteen: a child who believes it writes a hypothesis into
+  the report afterwards to make the write-up look right.
+- **Chapter 7, the particulate nature of matter.** Heating moves the particles
+  further apart and does not make them bigger, and the space between them holds
+  nothing rather than air. Both misconceptions are documented in Driver,
+  Squires, Rushworth and Wood-Robinson, *Making Sense of Secondary Science*
+  (Routledge, 1994).
+- **Chapter 12, How Nature Works in Harmony.** The title fights the chapter,
+  which already says a web is tough and that pulling one species out can still
+  ripple. The note rests on Frank Egerton's history of the balance of nature
+  (*Quarterly Review of Biology* 48, 1973, 322 to 350) and on the snowshoe hare
+  and Canada lynx, whose ten-year cycle is the standard illustration of balance
+  and is in fact what the system does rather than a disturbance of it.
+
+The other three are `thin`: chapter 6, where the pressure at a depth is set by
+depth, density and gravity and by nothing else (ten metres of water gives
+about 98,000 Pa whatever the vessel, which is the hydrostatic paradox and the
+reason a dam is thick at the bottom); chapter 8, where an element cannot be
+broken down *chemically* and stars do it all day, with B2FH 1957 for where the
+elements came from; and chapter 9, where a saturated solution is a dynamic
+equilibrium rather than a liquid in which nothing is happening.
+
+**Two citation decisions.** `Pickett and White (1985)` was considered for the
+chapter 12 note and **not used**, because the citation could not be confirmed;
+Egerton carries the claim instead. And the two DOIs resolve (doi.org answers
+302 to the publisher) but both publishers answer **403** to a fetch, so the
+B2FH link points at Caltech's copy, which the authors' own institution serves
+at 200, and the Egerton entry carries its DOI as text with no link, which is
+how the existing IPCC and Brahmagupta entries are written. A 403 from a
+publisher is bot protection and not a dead link, but a link a reader cannot
+open is not worth printing.
+
+**Still open.** Check the book now covers Sanskrit 0 of 19 chapters, Social
+Science 7 of 15 and Hindi 8 of 18.
+
+Verified in a browser at 390x844: all six panels render in the Science Learn
+tab with their kind label, the book's wording, the correction, the exam line
+and the source line, the index lists all thirteen chapters, there are no page
+errors, no unrendered entities and no sideways scroll. `mind-render.mjs`
+failed first at `sci: 9 check-the-book entries (got 15)`, which is the pin
+doing its job, and `CHECKS` is `sci:15` now.
+
+Note that the index reads 2 to 7, then 1, then 8 to 13. That is not a defect
+of these notes: `checkIndex` walks `CHAPTERS` (the examinable six) and then
+`BEYOND.science`, which lists chapter 1 first, so the Learn tab has always
+ordered itself as the paper's six and then the rest.
 
 ## The reading-font button was missing on both app domains
 
