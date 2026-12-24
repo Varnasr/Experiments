@@ -888,6 +888,59 @@ the comment above it says a hardcoded build number was already a bug once.
 The two `-linux64` paths are in the list now and the scan finds the
 binary.
 
+## English had no Check the book notes, and it is the subject that needs them
+
+`CHECK_DATA` carried 25 notes across Science, Maths, Hindi, Social Science
+and Computational Thinking, and nothing for English or Sanskrit. English is
+the subject where a school guide is most often confidently wrong, because
+its rules are handed down rather than looked up, and it is the one where a
+correction can be settled against a named reference grammar instead of
+argued about. Eight notes were written on 24 December 2026, one per chapter,
+which takes the file to 33 keys and English from 0 of 8 chapters to 8.
+
+What they say, and the source each rests on:
+
+| chapter | kind | the correction |
+|---|---|---|
+| 1 Tenses | wrong | English marks two tenses on the verb and has no future inflection, so `will` is a modal like `can` and `must` (Huddleston and Pullum 2002; Quirk et al. 1985). Hindi जाऊँगा is the contrast. |
+| 2 Active and passive | contested | The passive does work the active cannot, and the guides that forbid it repeatedly misidentify which sentences are passive (Pullum, *Language &amp; Communication* 37, 2014). |
+| 3 Direct and indirect | thin | Backshift is the reporter's choice rather than a rule, and the table breaks on `must`, `ought to`, `had better` and `used to`. |
+| 4 Determiners and prepositions | wrong | The no-final-preposition rule is datable: Dryden objected in 1672, Lowth's grammar of 1762 carried it into schools. Also a and an go by sound. |
+| 5 Subject-verb agreement | contested | The collective-noun rule is a choice between British and American standards, and "none is always singular" is a nineteenth-century notion (*Merriam-Webster's Dictionary of English Usage*, 1994). |
+| 6 Punctuation | wrong | A comma marks structure. Putting one wherever you would breathe is the most expensive thing taught in the chapter. |
+| 7 Vocabulary | thin | Synonyms are not substitutes, and `prepone` is in the OED, marked as most frequent in Indian English, with examples from 1913. |
+| 8 Writing | thin | The box, the capitals and the word count are the marking scheme rather than English. `Yours faithfully` against `Yours sincerely` is a real convention and is marked both ways. |
+
+**One claim was dropped for want of a source.** The draft said that three of
+the four sentences Strunk and White give as passives are not passives. That
+figure could not be confirmed from the Chronicle essay of 17 April 2009 or
+from Pullum's own pages, so the note says instead that the guides
+misidentify passives, which is the 2014 paper's own finding, and cites both
+pieces. The date and title of the Chronicle essay were confirmed; the count
+was not, so it is not on the page. **A figure that could not be read is left
+out rather than softened into prose that implies it.**
+
+Two mechanical things caught while writing it:
+
+- **A `CHECK_DATA` entry that ends `]` with no comma breaks the whole
+  script.** The Social Science block before the new one closed that way,
+  because it had been the last entry in the object, so inserting after it
+  produced `SyntaxError: Unexpected string` at the next key.
+  `check-inline-js.mjs` caught it; the page would otherwise have rendered
+  with every script below that point dead. Leave the trailing comma in when
+  adding a block at the end.
+- **`mind-render.mjs` pins the entry count per subject** in `CHECKS`, and a
+  subject absent from that table means zero. Adding the notes failed it at
+  `got 8` against the pinned `0`, which is the check doing its job. It is
+  `eng:8` now, and fault-injecting a renamed key fails it at `got 7`.
+  Sanskrit is still absent from the table and still has no notes for its 19
+  chapters, so adding any will fail the same way until the figure is raised.
+
+Verified in a browser at 390x844: all eight panels render inside the English
+Learn tab with their kind label, the book's wording, the correction, the exam
+line and the source line, the Check the book index at the head of the tab
+lists them, there are no page errors and no sideways scroll.
+
 ## The reading-font button was missing on both app domains
 
 Both family apps load `../js/dyslexia-font.js`. At `idealogworks.foo/littlek/` that is `/js/dyslexia-font.js` and it loads. At `littlek.in/` and `alab.cloud/` the same address fell under the rule that rewrites the whole domain into the app's folder, so the script and the OpenDyslexic files answered 404 and the button never appeared. Found on 21 November 2026 by fetching the live domains; every test and axe run serves the apps at `/littlek/` and `/alab/`, where it works, so nothing here could see it. `netlify.toml` now rewrites `/js/*` and `/fonts/*` on each domain to the repository root, above the catch-all. A hostname rule cannot be tried on a deploy preview: check the two live addresses after a deploy. Anything else an app loads from outside its own folder needs the same pair of rules.
