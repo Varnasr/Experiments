@@ -1309,6 +1309,62 @@ almost always bound inside a compound while the list prints it beside गृह 
 **Still open in Hindi**: chapters 2, 8, 11, 13, 16 and 17. Sanskrit is still
 0 of 19 and is still the one to leave.
 
+## AI and Thinking asked for one written answer per chapter
+
+Counted off the running page on 24 December 2026, the subject held 84 questions
+and **five written answers, one per chapter**, against 45 across thirteen
+chapters in Science, 28 across fourteen in Maths, 30 across fifteen in Social
+Science and 18 across eight in English. A child revising the AI chapters could
+tick their way through the whole subject. Ten more were written, two per
+chapter, which takes it to 94 questions and 15 written answers.
+
+What they ask. Chapter 1 takes the six skills through one worked problem, is
+2352 a perfect square and what is the smallest multiplier that makes one, and
+names which skill does which step; the computation was checked before it was
+written (2352 = 2&#8308; &times; 3 &times; 7&sup2;, the 3 is the only prime with
+an odd exponent, and 2352 &times; 3 = 7056 = 84&sup2;). Its second asks what
+troubleshooting is and why starting again is the worse choice. Chapter 2 asks
+for one school problem that needs AI and one that does not, and what decides
+which is which, and then for the four kinds of problem raw data arrives with.
+Chapter 3 asks for the four things AI does with an example of each, and what a
+no-code tool lets a student build this year. Chapter 4 asks for the three ways
+of reducing bias and why none of them works on its own, and for where the
+&lsquo;&#2357;&#2361; &#2337;&#2377;&#2325;&#2381;&#2335;&#2352;
+&#2361;&#2376;&rsquo; translation picks up a gender the Hindi does not state.
+Chapter 5 asks for the difference between privacy as control and privacy as
+having something to hide, and for who is accountable when a system marks a scan
+as normal and a doctor misses an illness.
+
+One wording was pulled back. The gender asymmetry between doctor and nurse in
+machine translation is well documented in the literature, and what a particular
+translation product does today is not, so the answer says the pull has been
+reported in the other direction for occupations whose data holds more women,
+rather than naming a service and a current behaviour.
+
+**`bank-check.mjs` now pins the written half**, because this is the third time
+the gap has been found by hand: Maths held 250 questions and no written answer
+at all, English 145 with two across eight chapters, and this. Each looked
+finished in the Practice tab, because a worksheet of ticks still generates,
+still rules its answer blocks and still marks. The floor is one written answer
+per chapter, which is low deliberately: it catches an absence and not a
+shortage, so it would have caught Maths and English and would not have caught
+AI and Thinking at one per chapter. A second assertion is that every subject
+carries at least one assertion and reason question, which three subjects failed
+that morning.
+
+Six chapters offer practice and carry no written answer: Hindi 11, 13, 15, 16
+and 18, and Sanskrit 18. They are in `NO_WRITTEN` in that suite with the
+reason, that a written answer there has to be composed and marked in Devanagari
+with the grammar right and no native reader has read what is already on the
+page, which is the same reason that keeps both subjects out of the spread rule
+in `ar-spread.mjs`. **A stale exemption fails too**, in both directions: an
+entry for a chapter that now has a written answer, and an entry for a chapter
+that offers no practice. Fault-injected six ways, and each fails: dropping all
+fifteen AI and Thinking written answers (five failures, one per chapter),
+taking a real Hindi gap off the list, a list entry for a chapter that has
+answers, a list entry for a chapter that does not exist, and dropping a
+subject&rsquo;s assertion and reason questions.
+
 ## The reading-font button was missing on both app domains
 
 Both family apps load `../js/dyslexia-font.js`. At `idealogworks.foo/littlek/` that is `/js/dyslexia-font.js` and it loads. At `littlek.in/` and `alab.cloud/` the same address fell under the rule that rewrites the whole domain into the app's folder, so the script and the OpenDyslexic files answered 404 and the button never appeared. Found on 21 November 2026 by fetching the live domains; every test and axe run serves the apps at `/littlek/` and `/alab/`, where it works, so nothing here could see it. `netlify.toml` now rewrites `/js/*` and `/fonts/*` on each domain to the repository root, above the catch-all. A hostname rule cannot be tried on a deploy preview: check the two live addresses after a deploy. Anything else an app loads from outside its own folder needs the same pair of rules.

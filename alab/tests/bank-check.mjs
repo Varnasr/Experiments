@@ -21,6 +21,21 @@
  */
 import { existsSync, readdirSync } from 'node:fs';
 const BASE = process.env.ALAB_URL || 'http://localhost:8199/';
+
+/* Chapters that offer practice and carry no written answer, with the
+   reason. A written answer in Hindi or Sanskrit has to be composed and
+   marked in Devanagari with the grammar right, and no native reader has
+   read what is already on the page; the same reason keeps both subjects
+   out of the spread rule in ar-spread.mjs. An entry here that no longer
+   needs to be fails, so the list cannot outlive the gap. */
+const NO_WRITTEN = {
+  'hin:11': 'Devanagari, unread by a native speaker',
+  'hin:13': 'Devanagari, unread by a native speaker',
+  'hin:15': 'Devanagari, unread by a native speaker',
+  'hin:16': 'Devanagari, unread by a native speaker',
+  'hin:18': 'Devanagari, unread by a native speaker',
+  'skt:18': 'Devanagari, unread by a native speaker',
+};
 const pwDir = '/opt/pw-browsers';
 const EXE = process.env.PW_CHROMIUM || (() => {
   const roots = existsSync(pwDir)
@@ -41,7 +56,7 @@ const b = await chromium.launch(EXE ? { executablePath: EXE } : {});
 const p = await b.newPage();
 await p.goto(BASE, { waitUntil: 'load' });
 
-const r = await p.evaluate(() => {
+const r = await p.evaluate((NO_WRITTEN) => {
   const problems = [];
   const chapters = {};
   Object.keys(SUBJECTS).forEach(id => {
@@ -142,15 +157,50 @@ const r = await p.evaluate(() => {
     });
   });
 
-  return { total: BANK.length, perSubject, perChapter, problems };
-});
+  /* The written half. Every board paper here is answered in writing and
+     marked for method, so a chapter a learner can only tick their way
+     through is a chapter that prepares them for the wrong exam. This was
+     found three times by hand before it was checked: Maths held 250
+     questions and no written answer at all, English 145 with two, and AI
+     and Thinking one per chapter. Each looked complete in the practice
+     tab, because a worksheet of ticks still generates and still marks.
+     The floor is one written answer per chapter, which is low on
+     purpose: it catches an absence, not a shortage. */
+  const written = {}, ar = {};
+  BANK.forEach(q => {
+    if (q.t === 'short') written[q.s + ':' + q.c] = (written[q.s + ':' + q.c] || 0) + 1;
+    if (q.t === 'ar') ar[q.s] = (ar[q.s] || 0) + 1;
+  });
+  Object.keys(SUBJECTS).forEach(id => {
+    SUBJECTS[id].chapters.forEach(c => {
+      const k = id + ':' + c.n;
+      if (!c.bank) return;
+      if (!written[k] && !NO_WRITTEN[k])
+        problems.push(`${id} ch${c.n}: offers practice and has no written answer`);
+      if (written[k] && NO_WRITTEN[k])
+        problems.push(`${id} ch${c.n}: listed in NO_WRITTEN (${NO_WRITTEN[k]}) and now has ${written[k]}; take it off the list`);
+    });
+    /* Assertion and reason is the form that asks whether two true
+       statements explain each other, and three subjects carried none. */
+    if (!ar[id]) problems.push(`${id}: no assertion and reason question in the whole subject`);
+  });
+  Object.keys(NO_WRITTEN).forEach(k => {
+    const [id, n] = k.split(':');
+    if (!SUBJECTS[id] || !SUBJECTS[id].chapters.some(c => c.bank && String(c.n) === n))
+      problems.push(`NO_WRITTEN names ${k}, which offers no practice; take it off the list`);
+  });
+
+  return { total: BANK.length, perSubject, perChapter, written, problems };
+}, NO_WRITTEN);
 
 console.log('questions:', r.total);
 Object.keys(r.perSubject).sort().forEach(k => {
   const chs = Object.keys(r.perChapter).filter(x => x.startsWith(k + ':'));
   const counts = chs.map(x => r.perChapter[x]);
+  const wr = chs.reduce((a, x) => a + (r.written[x] || 0), 0);
   console.log(`  ${k.padEnd(5)} ${String(r.perSubject[k]).padStart(4)}  across ${chs.length} chapters,`
-            + ` fewest ${Math.min(...counts)}, most ${Math.max(...counts)}`);
+            + ` fewest ${Math.min(...counts)}, most ${Math.max(...counts)},`
+            + ` ${wr} written`);
 });
 r.problems.slice(0, 40).forEach(x => console.log('  FAIL ' + x));
 if (r.problems.length > 40) console.log(`  ... and ${r.problems.length - 40} more`);
