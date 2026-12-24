@@ -25,7 +25,8 @@ const EXE = process.env.PW_CHROMIUM || (() => {
   const roots = existsSync(pwDir)
     ? readdirSync(pwDir).filter(d => d.startsWith('chromium')).map(d => `${pwDir}/${d}`) : [];
   for (const r of roots)
-    for (const bin of ['/chrome-linux/chrome', '/chrome-linux/headless_shell'])
+    for (const bin of ['/chrome-linux/chrome', '/chrome-linux/headless_shell',
+                    '/chrome-linux64/chrome', '/chrome-linux64/headless_shell'])
       if (existsSync(r + bin)) return r + bin;
   return undefined;
 })();

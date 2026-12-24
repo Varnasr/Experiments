@@ -812,6 +812,82 @@ its lede states a count. Fault-injected four ways: the dropped flag, the
 old typed Sanskrit lede, a grammar list cut short, and a chapter added to
 Science with the typed count left behind.
 
+## Maths set 250 questions and asked for no working
+
+`MATH_BANK` held 250 questions across all fourteen chapters of Ganita
+Prakash, in four types: `mcq`, `num`, `fill` and `tf`. Not one `short`,
+not one `ar`, not one `match`, while every other subject had them.
+`MARKS()` already priced a `short` at `q.m` marks and `LINES()` already
+ruled `max(3, 2m)` lines for one, so the worksheet and the mock paper
+had been ready for them for as long as the generator existed and the
+bank had never supplied any. A child revising Maths here answered 250
+questions and wrote out a method for none of them, which is most of what
+the paper asks for and all of what the method marks are.
+
+Fifty-three were written on 24 December 2026: 21 assertion and reason,
+28 written answers (two in each chapter, one at 3 marks and one at 2) and
+4 matching, which takes Maths to 303. **Every figure in them was checked
+by computation before it was written**, 39 assertions in a throwaway
+script, each printing `ok`: that 2352 is 2&#8308;&middot;3&middot;7&sup2; and
+needs a 3 to reach 84&sup2;, that the cube root of 2744 is 14 and its surface
+1176, that 1984 is MCMLXXXIV, that bells at 9, 12 and 15 minutes meet again
+at 180, that a 20% markup followed by a 20% discount leaves 96, that 9&sup2; +
+40&sup2; = 41&sup2;, that Euler holds for five named solids, that 24, 0, 56, 24,
+144, 8, 24 has mean 40 and median and mode both 24, and the rest. A written
+answer states its working, and a worked figure that is wrong teaches the
+wrong method with more conviction than a wrong option ever could.
+
+Two conventions those entries follow, both already in the file and easy
+to break. The rupee is `&#8377;` and nothing else, in all 79 places it
+appears; no `&#x20B9;`, no literal sign. And an apostrophe inside a
+single-quoted string is the
+defect `check-inline-js.mjs` exists for, so the prose here avoids the
+possessive rather than escaping it: `Euler relation`, not the other.
+
+## The assertion and reason questions all had the same answer
+
+An assertion and reason question offers four options and the board uses
+all four. Counted on the live page on 24 December 2026, before this
+change: 77 of them in the bank, of which **76 answered either (a) or (c)**.
+Option (b), both true with the reason not explaining the assertion, and
+option (d), a false assertion beside a true reason, had never been used
+in any subject at all. Hindi answered (a) eleven times out of eleven and
+Sanskrit twenty-six out of twenty-six.
+
+Every one of those questions is correct on its own terms, which is why
+nothing had reported it: the pattern exists only across them. A child who
+finds it scores well here and badly in the hall, which is the opposite of
+what the app is for. The two unused options are also the two that teach
+the most, because (b) is the whole point of the form: two true statements
+need not be an explanation of each other.
+
+Maths now answers (a) 13 times, (b) 3, (c) 3 and (d) 2, and Science, which
+had 29 at (a) and 8 at (c), gained four more: two where a definition is
+offered as a reason and explains nothing, and two where a true rule
+contradicts a plausible assertion. `alab/tests/ar-spread.mjs` holds it
+there. It fails when a subject with eight or more of these sits on one
+option, when a subject with twenty or more uses fewer than three, and
+when any one of the four options is the answer to nothing anywhere in the
+bank, which is the state the whole thing was in. Hindi and Sanskrit are
+in its `EXEMPT` table with the reason written out, that a (b) or a (d) in
+either means writing a false statement in Devanagari with the grammar
+right and nobody who reads the language has read one; **an exemption that
+is no longer needed fails too**, so the list cannot outlive the problem.
+Fault-injected three ways: dropping both new sets, so (b) and (d) vanish
+from the bank; dropping the Science set alone, so a 37-question subject
+is back to two options; and flipping one Hindi answer, so its exemption
+goes stale and the check prints the reason it is cancelling.
+
+**The suites could not find the browser they launch.** All ten look for
+`chromium*/chrome-linux/chrome` or `.../headless_shell` under
+`/opt/pw-browsers` and the binary is at `chromium-1243/chrome-linux64/chrome`,
+so the scan returned nothing and every suite ran on the `undefined`
+fallback, which works only because `PLAYWRIGHT_BROWSERS_PATH` is set in
+this sandbox. A locator that never locates is worse than none, because
+the comment above it says a hardcoded build number was already a bug once.
+The two `-linux64` paths are in the list now and the scan finds the
+binary.
+
 ## The reading-font button was missing on both app domains
 
 Both family apps load `../js/dyslexia-font.js`. At `idealogworks.foo/littlek/` that is `/js/dyslexia-font.js` and it loads. At `littlek.in/` and `alab.cloud/` the same address fell under the rule that rewrites the whole domain into the app's folder, so the script and the OpenDyslexic files answered 404 and the button never appeared. Found on 21 November 2026 by fetching the live domains; every test and axe run serves the apps at `/littlek/` and `/alab/`, where it works, so nothing here could see it. `netlify.toml` now rewrites `/js/*` and `/fonts/*` on each domain to the repository root, above the catch-all. A hostname rule cannot be tried on a deploy preview: check the two live addresses after a deploy. Anything else an app loads from outside its own folder needs the same pair of rules.
@@ -824,19 +900,20 @@ needs a browser or a network. The second installs Chromium and runs
 `scripts/axe.mjs`; it is separate so a contributor waiting on the static checks
 does not wait on a browser download.
 
-**The nine A Lab suites were in no workflow until 24 December 2026.** Each was
+**The A Lab suites were in no workflow until 24 December 2026**, nine of
+them at the time and ten now. Each was
 fault-injected against a real failure when it was written, and then nothing ran
 one of them again. They read the assembled globals out of the running page
 rather than parsing the file, so each needs a server, and that is the whole
 reason they were left out: the littlek suite serves the repository itself and
 goes in as one command, and these do not. The browser job now starts
 `python3 -m http.server 8299`, waits for the page, and runs `alab/tests/*.mjs`
-with `ALAB_URL` pointing at it. About 40 seconds for all nine. Three things in
+with `ALAB_URL` pointing at it. About 40 seconds for all of them. Three things in
 that step are deliberate: the server's output goes to `/dev/null`, because a
 backgrounded process that inherits the step's stdout holds the step open after
 the tests have finished; every suite runs even after one fails, because a run
 that stops at the first failure tells you about one suite; and the glob means a
-tenth suite joins CI by existing, the way `scripts/axe.mjs` walks the tree
+new suite joins CI by existing, as `ar-spread.mjs` did the same day, the way `scripts/axe.mjs` walks the tree
 rather than a list. Fault-injected both ways: a broken suite in the middle of
 the run fails the step and the others still report, and a page that is not
 there gives up with a message rather than hanging.
