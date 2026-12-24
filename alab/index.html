@@ -5280,6 +5280,107 @@ const ENG_BANK2 = [
 ];
 BANK.push(...ENG_BANK2);
 
+/* English had 145 questions and two of them asked him to write anything.
+   No assertion-reason at all, in the one subject whose whole paper is
+   writing, while MARKS() and LINES() had been pricing both forms since
+   the generator existed. Eight assertion-reason, spread deliberately
+   across all four options, and sixteen written answers, two a chapter. */
+const ENG_BANK3 = [
+/* Assertion and reason. Every one is decidable from the grammar in
+   the Check the book notes for the same chapter. */
+{s:'eng',c:1,t:'ar',
+ as:'&ldquo;Will go&rdquo; is not a tense form of the verb <i>go</i>.',
+ rs:'A tense in English is marked on the verb itself, and <i>go</i> has only two such forms, <i>go</i> and <i>went</i>.',
+ a:0,
+ e:'Both are true and the reason explains the assertion. <b>Will</b> is a modal in front of the plain form, which is why <i>he will go</i> works and <i>he wills go</i> does not, exactly as with <b>can</b> and <b>must</b>. The twelve-box table is still how the paper is set, so learn it; what it calls three tenses is two tenses and a modal.'},
+{s:'eng',c:2,t:'ar',
+ as:'Every passive sentence must name the doer in a <b>by</b> phrase.',
+ rs:'The passive lets a writer leave the doer unmentioned.',
+ a:3,
+ e:'The assertion is false and the reason is true. Most passives carry no <b>by</b> phrase at all: <i>my cycle was stolen</i>, <i>the mixture was heated to 80&deg;C</i>. Being able to leave the doer out is what the passive is for, so a <b>by</b> phrase is one option in the construction rather than a part of it.'},
+{s:'eng',c:3,t:'ar',
+ as:'In &ldquo;She said the earth goes round the sun&rdquo;, <i>goes</i> must be changed to <i>went</i>.',
+ rs:'In indirect speech a present-tense verb is often put into the past.',
+ a:3,
+ e:'The assertion is false and the reason is true. The shift happens most of the time, which is what the reason says, and it is the reporter&rsquo;s choice rather than a rule. Where what was said is still true when you report it, the present stays; <i>went</i> here would suggest the earth has stopped going round the sun.'},
+{s:'eng',c:4,t:'ar',
+ as:'It is written <i>an hour</i> and not <i>a hour</i>.',
+ rs:'The word <i>hour</i> begins with a vowel.',
+ a:2,
+ e:'The assertion is true and the reason is false as written. <i>Hour</i> begins with the consonant letter h and with the vowel <i>sound</i>, and it is the sound that decides. The same rule gives <i>an MLA</i> and <i>an honest man</i> against <i>a university</i> and <i>a one-rupee coin</i>, where the letter is a vowel and the sound is not.'},
+{s:'eng',c:5,t:'ar',
+ as:'In &ldquo;The box of nails is heavy&rdquo;, the verb is singular.',
+ rs:'The subject is <i>box</i>, and the phrase <i>of nails</i> sitting between the subject and the verb does not change it.',
+ a:0,
+ e:'Both are true and the reason explains the assertion. The nearest noun before the verb is <i>nails</i>, which is what tempts people into <i>are</i>. Find the subject first, then ignore everything between it and the verb.'},
+{s:'eng',c:6,t:'ar',
+ as:'Putting a pair of commas around a clause changes what the sentence says.',
+ rs:'The comma is one of the commonest punctuation marks in English.',
+ a:1,
+ e:'Both are true and the reason does not explain the assertion. <i>The man, who was carrying a stick, came in</i> says there was one man; <i>the man who was carrying a stick came in</i> says which of several men came in. That is about what commas mark, which is structure, and has nothing to do with how often they are used.'},
+{s:'eng',c:7,t:'ar',
+ as:'<i>Powerful tea</i> is not idiomatic English.',
+ rs:'<i>Strong</i> and <i>powerful</i> mean exactly the same thing.',
+ a:2,
+ e:'The assertion is true and the reason is false. Tea is <i>strong</i> and an argument is <i>powerful</i>, and the two words are not interchangeable anywhere. Which words go with which is collocation, learned from reading, and it is the reason a list of synonym pairs misleads.'},
+{s:'eng',c:8,t:'ar',
+ as:'A formal letter that opens &ldquo;Dear Sir&rdquo; ends &ldquo;Yours faithfully&rdquo;.',
+ rs:'&ldquo;Yours sincerely&rdquo; is used when the opening names the reader.',
+ a:0,
+ e:'Both are true and the reason explains the assertion. An opening with no name takes <b>Yours faithfully</b>; an opening with a name takes <b>Yours sincerely</b>. Getting the pair the wrong way round is marked both in the paper and in real correspondence.'},
+
+/* Written answers. Two a chapter, one at three marks and one at two. */
+{s:'eng',c:1,t:'short',m:3,
+ q:'Rewrite each sentence in the tense named, and say in one line why that tense fits. (i) Simple past: <i>I am finishing my homework.</i> (ii) Past perfect: <i>The train leaves before we arrive.</i> (iii) Present perfect continuous: <i>She reads since morning.</i>',
+ a:'(i) <i>I finished my homework.</i> The simple past is for an action completed at a finished time. (ii) <i>The train had left before we arrived.</i> Of two past actions, the earlier one takes the past perfect, so <i>had left</i> comes before <i>arrived</i>. (iii) <i>She has been reading since morning.</i> The present perfect continuous is <b>has/have been</b> plus the -ing form, and it answers how long something has been going on, which is what <b>since morning</b> asks for. Note that (iii) is wrong as given because the simple present cannot take <b>since</b>.'},
+{s:'eng',c:1,t:'short',m:2,
+ q:'Give two different ways of writing about an event in the future without using <b>will</b>, with an example sentence for each.',
+ a:'(i) The simple present, for something timetabled: <i>the train leaves at six tomorrow</i>. (ii) The present continuous, for an arrangement already made: <i>we are meeting her on Monday</i>. A third is <b>going to</b>, for an intention or something you can already see coming: <i>I am going to tell him</i>. English handles the future with modals and present forms rather than with a future form of the verb, which is why all three are correct.'},
+{s:'eng',c:2,t:'short',m:3,
+ q:'Change each to the passive, and say why the passive is the better choice in that sentence. (i) <i>Someone stole my cycle last night.</i> (ii) <i>We heated the mixture to 80 degrees.</i> (iii) <i>They will announce the results on Friday.</i>',
+ a:'(i) <i>My cycle was stolen last night.</i> Nobody knows who took it, and the passive lets the sentence stop there instead of inventing a <b>someone</b>. (ii) <i>The mixture was heated to 80 degrees.</i> In a record of an experiment what was done matters and who did it does not, which is why every write-up is in the passive. (iii) <i>The results will be announced on Friday.</i> The reader cares about the results, so the passive puts them first. In each case the doer is left out or moved back on purpose.'},
+{s:'eng',c:2,t:'short',m:2,
+ q:'&ldquo;The door was closed.&rdquo; Explain why this sentence can be read in two ways, and write one sentence for each reading.',
+ a:'It can describe an action or a state. As an action: somebody closed the door, which you can show with <i>the door was closed by the watchman at nine</i>. As a state: the door was not open, which you can show with <i>we arrived to find the door was closed</i>. Nothing in the words tells you which is meant, so a rule that says you can always identify a passive by its shape is not reliable; the context decides.'},
+{s:'eng',c:3,t:'short',m:3,
+ q:'Turn into indirect speech: (i) Mother said to me, &ldquo;Finish your work before you go out.&rdquo; (ii) He asked her, &ldquo;Where did you buy this book?&rdquo; (iii) She said, &ldquo;What a beautiful morning this is!&rdquo;',
+ a:'(i) <i>Mother told me to finish my work before I went out.</i> An order takes <b>told</b> plus the infinitive, and the pronouns move from <b>your</b> and <b>you</b> to <b>my</b> and <b>I</b>. (ii) <i>He asked her where she had bought that book.</i> A question word stays, the word order becomes that of a statement, the past becomes the past perfect, and <b>this</b> becomes <b>that</b>. There is no question mark. (iii) <i>She exclaimed that it was a very beautiful morning.</i> An exclamation takes <b>exclaimed that</b>, and <b>what a</b> becomes <b>very</b>.'},
+{s:'eng',c:3,t:'short',m:2,
+ q:'Name two things that change in indirect speech because the reporter is standing somewhere else, and one word that usually does not change at all.',
+ a:'Words that point change: <b>this</b> becomes <b>that</b>, <b>here</b> becomes <b>there</b>, <b>now</b> becomes <b>then</b>, <b>tomorrow</b> becomes <b>the next day</b>. Those follow from the reporter speaking at another time and place, so they are the most reliable marks in the whole conversion. <b>Must</b> usually stays <b>must</b>, and so do <b>ought to</b>, <b>had better</b> and <b>used to</b>, which have no further past form to move into.'},
+{s:'eng',c:4,t:'short',m:3,
+ q:'Fill in <b>a</b>, <b>an</b> or <b>the</b> and give the reason for each: (i) ___ hour, (ii) ___ university, (iii) ___ Himalayas.',
+ a:'(i) <i>an hour</i>. The h is silent, so the word begins with a vowel sound, and <b>an</b> goes by sound rather than by letter. (ii) <i>a university</i>. It begins with the consonant sound &ldquo;yoo&rdquo; although the letter is a vowel. (iii) <i>the Himalayas</i>. A mountain range, like a group of islands and like most rivers and oceans, takes <b>the</b>, while a single mountain such as Mount Everest takes none.'},
+{s:'eng',c:4,t:'short',m:2,
+ q:'Rewrite without moving the preposition, then say why the version with the preposition at the end is the one people use: <i>At what are you looking?</i>',
+ a:'<i>What are you looking at?</i> In a question beginning with <b>what</b>, <b>who</b> or <b>which</b>, and in any clause ending in a phrasal verb, the preposition has nowhere else to go, so moving it to the front produces a sentence nobody says. The objection to a final preposition starts with Dryden in 1672 and was carried into schools by Lowth in 1762; it has never been a rule of English.'},
+{s:'eng',c:5,t:'short',m:3,
+ q:'Correct the verb in each and give the rule: (i) <i>Neither the teacher nor the students was present.</i> (ii) <i>Each of the boys have a bag.</i> (iii) <i>The box of nails are heavy.</i>',
+ a:'(i) <i>were present.</i> With <b>neither ... nor</b> and <b>either ... or</b> the verb agrees with the nearer subject, and <b>students</b> is plural. (ii) <i>has a bag.</i> <b>Each</b>, <b>every</b>, <b>everyone</b> and <b>nobody</b> take a singular verb however many people are meant. (iii) <i>is heavy.</i> The subject is <b>box</b>; a phrase between the subject and the verb changes nothing, and <b>nails</b> is only the nearest noun.'},
+{s:'eng',c:5,t:'short',m:2,
+ q:'Write one sentence in which <b>none</b> takes a singular verb and one in which it takes a plural verb, and say what decides.',
+ a:'Singular: <i>none of the milk was left</i>, where <b>none</b> means not one thing and the noun cannot be counted. Plural: <i>none of the students were ready</i>, where it means not any of them. What decides is the sense, singular for <i>not one</i> and plural for <i>not any</i>. The paper will expect the singular, so write it there; both have been standard English since Old English.'},
+{s:'eng',c:6,t:'short',m:3,
+ q:'Punctuate and explain what each comma is doing: <i>my brother who lives in pune is a doctor my brother who lives in delhi is an engineer</i>',
+ a:'<i>My brother, who lives in Pune, is a doctor. My brother who lives in Delhi is an engineer.</i> In the first sentence the commas mark the clause as extra information, so there is one brother and the clause merely tells you about him. In the second there are no commas, so the clause tells you which brother is meant, and the writer has more than one. Reading it aloud will not tell you which to write; what the sentence means does. The full stop between them is needed because they are two complete sentences, and a comma there would be a comma splice.'},
+{s:'eng',c:6,t:'short',m:2,
+ q:'Find the error and correct it: <i>It was raining heavily, we decided to stay at home.</i>',
+ a:'The two halves are complete sentences joined by a comma, which is a comma splice. Any of these fixes it: a full stop, <i>It was raining heavily. We decided to stay at home.</i>; a joining word, <i>It was raining heavily, so we decided to stay at home.</i>; or a semicolon. This is the error to look for first in an editing question, before agreement and before prepositions.'},
+{s:'eng',c:7,t:'short',m:3,
+ q:'Use each of these in a sentence that shows what it means, and name the word it is usually confused with: (i) stationery, (ii) complement, (iii) principal.',
+ a:'(i) <i>I bought pens and paper from the stationery shop.</i> Confused with <b>stationary</b>, which means not moving; remember the e of p<b>e</b>ns. (ii) <i>The scarf was a perfect complement to her coat.</i> Confused with <b>compliment</b>, which is praise; a complement completes. (iii) <i>The principal addressed the assembly.</i> Confused with <b>principle</b>, a rule or belief; the principal is your pal, and a princip<b>le</b> is a ru<b>le</b>.'},
+{s:'eng',c:7,t:'short',m:2,
+ q:'Why is a list of synonyms a poor guide to which word to use? Give one pair of words that proves it.',
+ a:'Because words listed as synonyms do not go in the same places. <i>Strong tea</i> is English and <i>powerful tea</i> is not, although a list will put the two words side by side; a <i>powerful argument</i> is English and a <i>strong argument</i> is as well, so the overlap is partial and unpredictable. Which words go together is collocation, and it is learned from meeting them in sentences rather than from a column of pairs.'},
+{s:'eng',c:8,t:'short',m:3,
+ q:'List the elements a notice must carry, in the order they appear, and say why they are worth learning before the wording is.',
+ a:'The name of the institution at the top, the word NOTICE, the date, a heading saying what it is about, the body in about fifty words, and at the foot the writer&rsquo;s name and designation, with the whole thing in a box. Each element carries marks of its own, so they are the surest marks in the question and they can be got right without writing a single good sentence. A well-written notice missing its date scores below a plain one with every element in place.'},
+{s:'eng',c:8,t:'short',m:2,
+ q:'You are writing to the Municipal Commissioner, whose name you do not know, about a broken street light. Give the salutation and the subscription, and say why they go together.',
+ a:'<b>Dear Sir / Madam</b> at the top and <b>Yours faithfully</b> at the foot. An opening that names no person takes <b>Yours faithfully</b>; one that uses the reader&rsquo;s name takes <b>Yours sincerely</b>. Since the Commissioner is addressed by office rather than by name, the first pair is the correct one, and swapping them is marked.'}
+];
+BANK.push(...ENG_BANK3);
+
 /* The ten मल्हार पाठ and the thirteen रुचिरा पाठ had notes and a mind map and
    no questions at all, because `bank` was set from `!c.lesson`.
 

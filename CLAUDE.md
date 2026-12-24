@@ -941,6 +941,47 @@ Learn tab with their kind label, the book's wording, the correction, the exam
 line and the source line, the Check the book index at the head of the tab
 lists them, there are no page errors and no sideways scroll.
 
+## English asked him to write two things in 145 questions
+
+The same defect as Maths, in the subject where it costs most. `ENG_BANK`
+and `ENG_BANK2` held 145 questions: 88 multiple choice, 27 fill in the
+blank, 16 true or false, 12 matching and **two** written answers. No
+assertion and reason at all. A subject whose whole paper is writing was
+being revised almost entirely by picking an option.
+
+Counted across the bank on 24 December 2026, before this change, three
+subjects had no assertion-reason question: English, Social Science and AI
+and Thinking. English also had the thinnest written half of any subject,
+two answers against Science's 45 and Maths's 28.
+
+`ENG_BANK3` adds 24: eight assertion-reason, one per chapter, and sixteen
+written answers, two a chapter at three marks and two marks. English goes
+from 145 to 169, `short` from 2 to 18, `ar` from 0 to 8. Each assertion
+and reason is decidable from the Check the book note for the same chapter,
+so the two layers teach the same grammar: the modal `will` against a tense
+form, a passive with no `by` phrase, backshift as the reporter's choice,
+`an hour` by sound and not by letter, agreement across an intervening
+phrase, the comma as structure, collocation against the synonym list, and
+`Yours faithfully` against `Yours sincerely`.
+
+**The eight answers are spread across all four options by design** (a:3,
+b:1, c:2, d:2), because `ar-spread.mjs` holds a subject at eight or more to
+more than one option, and because the rule the form exists to teach is that
+two true statements need not explain each other. Chapter 6 is the (b): the
+comma pair does change the meaning, and the comma being a common mark has
+nothing to do with why.
+
+Verified in a browser at 390x844: twelve English worksheets produced
+assertion-reason in three of them and ruled answer blocks in all twelve, up
+to seven blocks in one sheet, with no page errors and no sideways scroll.
+Before this the generator could produce neither form for English, although
+`MARKS()` and `LINES()` had priced and ruled both since they were written.
+
+**Still open, in the same shape.** Social Science has 277 questions and no
+assertion-reason; AI and Thinking has 79 and none. Check the book covers
+Sanskrit 0 of 19 chapters, Maths 2 of 14, AI and Thinking 1 of 5, Science 7
+of 13, Social Science 7 of 15 and Hindi 8 of 18.
+
 ## The reading-font button was missing on both app domains
 
 Both family apps load `../js/dyslexia-font.js`. At `idealogworks.foo/littlek/` that is `/js/dyslexia-font.js` and it loads. At `littlek.in/` and `alab.cloud/` the same address fell under the rule that rewrites the whole domain into the app's folder, so the script and the OpenDyslexic files answered 404 and the button never appeared. Found on 21 November 2026 by fetching the live domains; every test and axe run serves the apps at `/littlek/` and `/alab/`, where it works, so nothing here could see it. `netlify.toml` now rewrites `/js/*` and `/fonts/*` on each domain to the repository root, above the catch-all. A hostname rule cannot be tried on a deploy preview: check the two live addresses after a deploy. Anything else an app loads from outside its own folder needs the same pair of rules.
