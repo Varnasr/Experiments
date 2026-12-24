@@ -1059,9 +1059,9 @@ the same reason `src` is mostly the computation itself
 (`Check: 100 &times; 1.2 &times; 0.8 = 96`), which a child can redo, rather
 than a book citation nobody opened.
 
-**Still open.** Check the book now covers Sanskrit 0 of 19 chapters, Social
-Science 7 of 15 and Hindi 8 of 18; AI and Thinking and Science were both
-closed the same day, in the two sections below.
+**Still open.** Check the book now covers Sanskrit 0 of 19 chapters and
+Hindi 8 of 18; AI and Thinking, Science and Social Science were all closed
+the same day, in the three sections below.
 Sanskrit is the hard one: a correction there has to be written in Devanagari
 with the grammar right, and the same reason that keeps Hindi and Sanskrit out
 of `ar-spread.mjs` applies to it.
@@ -1178,8 +1178,8 @@ how the existing IPCC and Brahmagupta entries are written. A 403 from a
 publisher is bot protection and not a dead link, but a link a reader cannot
 open is not worth printing.
 
-**Still open.** Check the book now covers Sanskrit 0 of 19 chapters, Social
-Science 7 of 15 and Hindi 8 of 18.
+**Still open.** Check the book now covers Sanskrit 0 of 19 chapters and
+Hindi 8 of 18.
 
 Verified in a browser at 390x844: all six panels render in the Science Learn
 tab with their kind label, the book's wording, the correction, the exam line
@@ -1192,6 +1192,84 @@ Note that the index reads 2 to 7, then 1, then 8 to 13. That is not a defect
 of these notes: `checkIndex` walks `CHAPTERS` (the examinable six) and then
 `BEYOND.science`, which lists chapter 1 first, so the Learn tab has always
 ordered itself as the paper's six and then the rest.
+
+## Social Science had notes for seven chapters out of fifteen
+
+`CHECK_DATA` covered Social Science at chapters 3, 5, 6, 11, 12, 13 and 15.
+The eight written on 24 December 2026 close it: 1, 2, 4, 7, 8, 9, 10 and 14,
+taking the subject to 15 of 15 chapters and 22 entries, and the file to 59
+keys. Four kinds of note came out of it.
+
+**Where the chapter states a live research question as settled.** Chapter 1
+gives the resource curse as a pattern; the note gives the measurement
+objection, which is that resource exports as a share of GDP measures how small
+the rest of the economy is rather than how much is in the ground, and lands
+where van der Ploeg's survey (*Journal of Economic Literature* 49(2), 2011) and
+Mehlum, Moene and Torvik (*Economic Journal* 116(508), 2006) land: either
+outcome is possible and institutions decide which. Chapter 4 says
+deindustrialisation was "deliberate"; the note keeps Bairoch's figures (about a
+quarter of world manufacturing output in 1750, about 2 per cent by 1900) and
+says the policy-versus-mechanisation split is still argued over, so one word
+settles a question that is not settled. Chapter 7 gives four factors of
+production; Marshall, who is where the fourth comes from, wrote in *Principles
+of Economics* (1890), Book IV ch. 1 that it "seems best sometimes to reckon
+Organization apart as a distinct agent", and a few lines later that in one
+sense there are only two agents, nature and man.
+
+**Where a definition carries an assumption.** Chapter 14 asks what a city is
+and never says how India decides. The Census counts a statutory town (a state
+has given it a municipality) and a census town (population at least 5,000, at
+least 75 per cent of the **male** main working population in non-agricultural
+work, density at least 400 per square kilometre). The male-workers criterion
+replaced a total-workers one used in 1961. There were 1,362 census towns in
+2001 and 3,894 in 2011, about 2,553 of the new ones villages that had crossed
+the thresholds, so most of that decade's urban growth was reclassification; and
+because statutory status needs a state notification, those places are urban in
+the Census and run by a panchayat. Every urban figure in the chapter is from
+2011, because there has been no census since.
+
+**Where the chapter asserts a fact that has a number behind it.** Chapter 10
+says government bodies cannot manage preservation in practice. The CAG's
+Report No. 18 of 2013 was read from the primary PDF: "a joint physical
+inspection of 1655 monuments and sites out of the 3678 centrally protected
+monuments", of which "92 monuments (6 per cent) were not traceable". The
+Ministry disputed it at the time (21, it said), a Rajya Sabha answer in 2023
+said 68 had since been traced and 24 had not, and a parliamentary committee
+made the sharper point that nobody checked the other two thousand.
+
+**Where the omission changes the shape of the period.** Chapter 2 gives five
+centuries with no dates and no war between Indian powers, so the note adds the
+spine (1206, 1526, 1565, 1707) and Talikota, where five ordinarily rival Deccan
+sultanates had to be brought together against Vijayanagara. Chapter 9 gives
+four approaches to the freedom struggle and nothing on why Britain left in
+1947: the sterling balances (about £1.3 billion at the end of 1945, about
+£1,254 million in the RBI's own history) and the naval revolt of 18 to 23
+February 1946, about 20,000 sailors beginning on HMIS *Talwar*. Chapter 8 names
+tectonics, erosion and deposition and leaves out latitude: Delhi is at about
+28.6 degrees north and Cairo at about 30, and the monsoon is the difference.
+Boos and Kuang (*Nature* 463, 2010) found the Himalaya works as a barrier
+rather than the plateau as a heater, so the familiar school mechanism is
+itself contested.
+
+**What was left out for want of a source.** Haldighati and Man Singh would have
+carried the chapter 2 note further and were not used, because the claim was not
+verified in this session. No Famine Inquiry Commission death figure is quoted
+for Bengal 1943: the published estimates run from about 1.5 million to 3
+million and higher, and the note says the range is the honest shape of the
+evidence rather than picking a number from it. The NBER working-paper number
+for Sachs and Warner is not printed, because nber.org answers 403 to a fetch
+and the number came from reference lists.
+
+Verified in a browser at 390x844: all fifteen chapters render in the Social
+Science Learn tab, 22 entries with 22 source lines, the index lists all
+fifteen, all three kind labels appear, no page errors, no unrendered entities,
+no sideways scroll. `mind-render.mjs` failed twice on the way, at `got 18` and
+then `got 22`, which is the pin working; `CHECKS` is `sst:22`.
+
+**Still open.** Check the book now covers Hindi 8 of 18 chapters and Sanskrit
+0 of 19. Sanskrit is the one to leave: a correction there has to be written in
+Devanagari with the grammar right, and no native reader has read what is
+already on the page.
 
 ## The reading-font button was missing on both app domains
 
