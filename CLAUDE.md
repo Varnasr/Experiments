@@ -824,6 +824,23 @@ needs a browser or a network. The second installs Chromium and runs
 `scripts/axe.mjs`; it is separate so a contributor waiting on the static checks
 does not wait on a browser download.
 
+**The nine A Lab suites were in no workflow until 24 December 2026.** Each was
+fault-injected against a real failure when it was written, and then nothing ran
+one of them again. They read the assembled globals out of the running page
+rather than parsing the file, so each needs a server, and that is the whole
+reason they were left out: the littlek suite serves the repository itself and
+goes in as one command, and these do not. The browser job now starts
+`python3 -m http.server 8299`, waits for the page, and runs `alab/tests/*.mjs`
+with `ALAB_URL` pointing at it. About 40 seconds for all nine. Three things in
+that step are deliberate: the server's output goes to `/dev/null`, because a
+backgrounded process that inherits the step's stdout holds the step open after
+the tests have finished; every suite runs even after one fails, because a run
+that stops at the first failure tells you about one suite; and the glob means a
+tenth suite joins CI by existing, the way `scripts/axe.mjs` walks the tree
+rather than a list. Fault-injected both ways: a broken suite in the middle of
+the run fails the step and the others still report, and a page that is not
+there gives up with a message rather than hanging.
+
 `.github/workflows/subresources.yml` runs `scripts/subresources.py` weekly and
 on demand, and on neither push nor pull request. It fetches each pinned CDN
 file and compares its hash against the page's `integrity`, then follows every

@@ -117,3 +117,35 @@ jobs:
       # because the bank was never wrong; the lesson reached past it.
       - name: Phonics lessons stay inside the letters taught
         run: node littlek/tests/sequence.mjs
+
+      # The nine A Lab suites read the assembled globals out of the running
+      # page rather than parsing the file, so they need a server. That is
+      # the whole reason none of them was in any workflow: nine suites, each
+      # fault-injected against a real failure when it was written, and
+      # nothing ran one of them after the session that added it. The glob
+      # is deliberate, so a tenth suite joins CI by existing, the way
+      # scripts/axe.mjs walks the tree rather than a list.
+      #
+      # The server's output goes to /dev/null because a backgrounded
+      # process that inherits the step's stdout holds the step open after
+      # the tests have finished. Every suite runs even after one fails:
+      # a run that stops at the first failure tells you about one suite.
+      - name: A Lab, against the running page
+        run: |
+          python3 -m http.server 8299 >/dev/null 2>&1 &
+          srv=$!
+          trap 'kill "$srv" 2>/dev/null || true' EXIT
+          up=''
+          for i in $(seq 1 40); do
+            if curl -sf -o /dev/null http://127.0.0.1:8299/alab/index.html; then up=1; break; fi
+            sleep 0.25
+          done
+          if [ -z "$up" ]; then echo 'the server never answered'; exit 1; fi
+          export ALAB_URL=http://127.0.0.1:8299/alab/
+          failed=''
+          for t in alab/tests/*.mjs; do
+            echo "::group::$t"
+            node "$t" || failed="$failed $t"
+            echo "::endgroup::"
+          done
+          if [ -n "$failed" ]; then echo "FAILED:$failed"; exit 1; fi
