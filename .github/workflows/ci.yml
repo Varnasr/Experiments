@@ -91,6 +91,10 @@ jobs:
       - name: Regression discontinuity against rdrobust
         run: node regression-discontinuity/tests/core.mjs
 
+      # Compounding against a Python version, the statutes' periods by hand, three time zones.
+      - name: Statutory interest
+        run: node statutory-interest/tests/core.mjs
+
       # Flows, NPV, IRR, payback and cost per outcome against numpy-financial.
       - name: Cost-benefit against numpy-financial
         run: node cost-benefit/tests/core.mjs

@@ -34,6 +34,7 @@ node wage-gap/tests/core.mjs          # regressions and decompositions against s
 node regression-discontinuity/tests/core.mjs # the rdrobust port against rdrobust 2.1.1, run by CI
 node rct-planner/tests/core.mjs      # MDE and power against statsmodels, run by CI
 node cost-benefit/tests/core.mjs     # NPV, IRR and payback against numpy-financial, run by CI
+node statutory-interest/tests/core.mjs # compounding against Python, three time zones, run by CI
 python3 -m http.server 8000        # then open http://localhost:8000
 ```
 
@@ -555,6 +556,18 @@ cumulative of exactly zero as paid back, passes because which way that goes is
 a convention, and the test does not pin it. The triangular-draw fault passed at
 first because the example range is symmetric about its mode; a skewed range now
 catches it. A cash flow with two IRRs gets no IRR on the page, by design.
+
+`statutory-interest` was third, and its test found a real defect on its first
+run. **`new Date('2025-10-01')` is midnight UTC**, and the page then did its
+arithmetic with local getters (`getDate`, `setDate`). East of UTC, India
+included, the two agree. West of it the date lands on the evening before, so a
+reader in the Americas saw the start of MSMED interest, every monthly rest and
+every date in the other four tabs one day early. The totals in the default
+case happened to match, which is why nothing showed. `toDay()` in the core
+block reads a 'YYYY-MM-DD' string as local midnight, and the test runs the same
+cases under TZ=UTC, Asia/Kolkata and America/New_York and requires identical
+output. Any other tool here that mixes `new Date(string)` with local getters
+has the same trap. Eleven faults were injected and each fails.
 
 A new tool's card gets its dates only after the tool has a commit, because
 `scripts/card-dates.py` reads them from git: commit the tool, run the script,

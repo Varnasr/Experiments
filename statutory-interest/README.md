@@ -36,3 +36,14 @@ All five default cases reproduce in Python to the rupee: MSMED ₹86,430 on
 award ₹8,74,473; plain simple ₹32,022.
 
 Not legal advice. No dependencies. One HTML file. MIT.
+
+## Tests
+
+The arithmetic sits in `<script id="core">`, and `tests/core.mjs` checks the
+compounding row by row against a separate Python version
+(`tests/make_reference.py`), constant-rate cases against the closed form, and
+the start of interest and the periods under the MSMED Act, section 34 CPC and
+section 31(7) of the Arbitration Act by hand. It runs the same cases in three
+time zones. Until 24 December 2026 a date typed into the page was read as
+midnight UTC and the arithmetic was done in local days, so in the Americas
+every date shown was a day early; dates are now read as local days.
