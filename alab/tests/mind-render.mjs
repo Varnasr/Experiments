@@ -87,10 +87,23 @@ let chromium;
 try { ({ chromium } = await import('playwright-core')); }
 catch { console.error('playwright-core not installed. npm i playwright-core'); process.exit(2); }
 
-const b = await chromium.launch(EXE ? { executablePath: EXE } : {});
+/* This suite asserts pixel widths, so it has to run in the browser those were
+   measured in. Playwright launches the headless shell by default, and the
+   shell shapes Nunito Sans about 0.4% wider than full Chromium: 156.0px
+   against 155.4px for "Water is the universal solvent" at 11.5px. Accumulated
+   across a 280px leaf column that is 2 to 4px, which is what made five
+   subjects report overflow the first time CI ran this and nothing report it
+   here. Neither reading is wrong and nothing is clipped, because the column
+   keeps a 10px margin and the check for text leaving the viewBox passes in
+   both; the margin assertion is simply finer than SVG text metrics are
+   consistent across builds. So ask for full Chromium rather than move the
+   threshold. PW_CHROMIUM still overrides, which is how the shell was
+   identified as the difference. */
+const b = await chromium.launch(EXE ? { executablePath: EXE } : { channel: 'chromium' });
 let fail = 0;
 const say = (ok, msg) => { if (!ok) fail++; console.log((ok ? 'ok   ' : 'FAIL ') + msg); };
-/* The font CDN is unreachable in the sandbox. That is the sandbox. */
+/* The font CDN was unreachable in the sandbox when this was written and is
+   reachable now, so the shipped face is what gets measured either way. */
 const realError = e => !/fonts\.(googleapis|gstatic)\.com|ERR_CERT_AUTHORITY_INVALID/.test(e);
 
 const open = async (w, h) => {
@@ -102,10 +115,19 @@ const open = async (w, h) => {
   await p.goto(BASE, { waitUntil: 'load' });
   /* The Learn view redraws once on document.fonts.ready, because a map
      wrapped before the webfont arrived is laid out for the wrong widths.
-     Wait for that, or this measures the pre-swap layout. */
+     Wait for that, or this measures the pre-swap layout.
+     Waiting once before the click leaves the rest to a fixed pause: the
+     stylesheet can still be in flight when the first wait resolves, so the
+     face and the redraw arrive afterwards. Waiting again once the view exists
+     is cheaper than guessing at a number. This was not what made CI disagree
+     with this machine the first time anything ran it; that was the browser,
+     and the launch below says so. */
   await p.evaluate(() => document.fonts.ready).catch(() => {});
   await p.click('#tab-learn');
-  await p.waitForTimeout(FONTS ? 700 : 300);
+  await p.evaluate(() => document.fonts.ready).catch(() => {});
+  await p.waitForFunction(() => document.querySelectorAll('#learnList svg.mind').length > 0,
+                          null, { timeout: 15000 }).catch(() => {});
+  await p.waitForTimeout(FONTS ? 700 : 500);
   return { p, errs };
 };
 console.log(FONTS

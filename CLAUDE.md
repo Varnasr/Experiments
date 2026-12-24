@@ -833,6 +833,30 @@ but `chromium-path.mjs` may search for the browser. Three faults were injected
 and each fails: a suite dropped from every workflow, a second suite dropped,
 and a fourth copy of the search.
 
+**The headless shell shapes text differently from Chromium, and one suite
+measures text.** Putting those eight suites into CI turned `mind-render` red on
+the first run, in five subjects, with leaf text over its column by 1.7 to 4.3
+pixels, while the same suite passed here. Three guesses were wrong before the
+cause was found: it is not the webfont (Nunito Sans loads and is active in
+both), not a race against `document.fonts.ready` (holding the font back two
+seconds changes nothing), and not the browser revision (1243 and 1260 both
+pass). Playwright launches `chromium_headless_shell` by default, and the shell
+shapes Nunito Sans about 0.4% wider than full Chromium: 156.0px against
+155.4px for "Water is the universal solvent" at 11.5px. Across a 280px leaf
+column that is the 2 to 4 pixels.
+
+Neither reading is wrong, and nothing a child sees is broken: the column keeps
+a 10px margin, so the text is still 6 to 8 pixels inside the viewBox, and the
+assertion for text leaving the viewBox passes in both. The margin assertion is
+simply finer than SVG text metrics are consistent across builds. So
+`mind-render.mjs` asks for `channel: 'chromium'` rather than moving its
+threshold, and says why at the launch. `PW_CHROMIUM` still overrides, which is
+how the shell was identified. **Reproduce a CI-only failure before fixing it:**
+the shell is at `chromium_headless_shell-<rev>/chrome-headless-shell-linux64/`,
+and pointing `PW_CHROMIUM` at it reproduced all five failures here exactly. The
+other seven suites pass on the shell, so only the one that measures text asks
+for the other browser.
+
 **A check nobody runs is a check that cannot fail.** The repository had twelve
 arithmetic suites wired into CI one by one and eight browser suites wired into
 nothing.
