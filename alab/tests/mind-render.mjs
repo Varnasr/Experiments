@@ -107,7 +107,7 @@ const SUBJECTS = [
   { id:'sst',  chapters:15, maps:15 },
   { id:'ct',   chapters:5,  maps:5  }
 ];
-const CHECKS = { sst:22, math:14, ct:5, sci:15, hin:13, eng:8 };  /* check-the-book entries, by subject */
+const CHECKS = { sst:22, math:14, ct:5, sci:15, hin:19, eng:8 };  /* check-the-book entries, by subject */
 
 const measure = () => {
   const svgs = [...document.querySelectorAll('#learnList svg.mind')];

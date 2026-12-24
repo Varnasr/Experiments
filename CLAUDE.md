@@ -1059,10 +1059,10 @@ the same reason `src` is mostly the computation itself
 (`Check: 100 &times; 1.2 &times; 0.8 = 96`), which a child can redo, rather
 than a book citation nobody opened.
 
-**Still open.** Check the book now covers Sanskrit 0 of 19 chapters and
-Hindi 12 of 18; AI and Thinking, Science and Social Science were all closed
-the same day, in the three sections below, and Hindi's grammar chapters in
-the fourth.
+**Still open.** Check the book now covers Sanskrit 0 of 19 chapters. AI and
+Thinking, Science and Social Science were all closed the same day, in the
+three sections below, Hindi's grammar chapters in the fourth, and the rest of
+Hindi in the last.
 Sanskrit is the hard one: a correction there has to be written in Devanagari
 with the grammar right, and the same reason that keeps Hindi and Sanskrit out
 of `ar-spread.mjs` applies to it.
@@ -1179,8 +1179,8 @@ how the existing IPCC and Brahmagupta entries are written. A 403 from a
 publisher is bot protection and not a dead link, but a link a reader cannot
 open is not worth printing.
 
-**Still open.** Check the book now covers Sanskrit 0 of 19 chapters and
-Hindi 12 of 18.
+**Still open.** Check the book now covers Sanskrit 0 of 19 chapters. Hindi
+was closed later the same day, in the last section of this file.
 
 Verified in a browser at 390x844: all six panels render in the Science Learn
 tab with their kind label, the book's wording, the correction, the exam line
@@ -1267,10 +1267,9 @@ fifteen, all three kind labels appear, no page errors, no unrendered entities,
 no sideways scroll. `mind-render.mjs` failed twice on the way, at `got 18` and
 then `got 22`, which is the pin working; `CHECKS` is `sst:22`.
 
-**Still open.** Check the book now covers Hindi 12 of 18 chapters and
-Sanskrit 0 of 19. Sanskrit is the one to leave: a correction there has to be
-written in Devanagari with the grammar right, and no native reader has read
-what is already on the page.
+**Still open.** Check the book now covers Sanskrit 0 of 19 chapters. Sanskrit
+is the one to leave: a correction there has to be written in Devanagari with
+the grammar right, and no native reader has read what is already on the page.
 
 ## The Hindi grammar chapters had no notes, and that is where the marks go
 
@@ -1459,6 +1458,44 @@ fails on the five-pair ones; and the slots numbered rather than lettered.
 
 Verified in a browser at 390x844 and under `emulateMedia({media:'print'})`: all
 69 render their slots, the print rule applies, and no page scrolls sideways.
+
+## Hindi had no Check the book note on six of its chapters
+
+Hindi stood at 12 of 18 after the grammar pass above. The six written on
+24 December 2026 close it: chapters 2, 8, 11, 13, 16 and 17, which takes Hindi
+to 18 of 18 and 19 entries, and the file to 73 keys. They are in Devanagari,
+like the thirteen before them.
+
+| chapter | the correction |
+|---|---|
+| 2 दो गौरैया | The chapter names Bhisham Sahni and moves on. He is the writer of *तमस* (1974), the Partition novel that won him the Sahitya Akademi Award in 1975 and that Govind Nihalani made into a Doordarshan serial in 1988, and of the story *अमृतसर आ गया है*. He was Balraj Sahni's younger brother. The note is for the लेखक-परिचय mark and to place the humour as one of that writer's two methods. |
+| 8 नए मेहमान | A one-act play has no narrator, and that is the inner difference from a कहानी, where one can say what a character feels. So the stage directions are part of the text: the heat and the hour cause the family's irritation and no line of dialogue says so. Ramkumar Verma is usually named as the father of the Hindi एकांकी. The chapter's own कहावत is a लोकोक्ति, so chapter 17's rule for using one governs it. |
+| 11 संधि | The rules are Sanskrit's, and in Hindi they run on तत्सम words only; every example in the chapter is one. Hindi's own words do not take संधि, so two Hindi words joining is समास, which is the next chapter. The test between them: संधि changes a वर्ण, समास leaves the पद as it is and drops a पद or a विभक्ति. विसर्ग is not a Hindi sound at all. |
+| 13 अलंकार | उपमा gets one line and the paper asks for its four अंग (उपमेय, उपमान, वाचक शब्द, साधारण धर्म). यमक against श्लेष is settled by counting: twice in two senses, or once in two senses. And the यमक example printed everywhere is printed without its gloss, which is the whole answer: in कनक कनक ते सौ गुनी the first कनक is धतूरा and the second is gold. |
+| 16 उपसर्ग और प्रत्यय | The root changes shape when a प्रत्यय joins it, so the answer cannot be found by looking at the made word: बचपन is बच्चा + पन, and बच्चा is not visible in it. A word can carry both (अपमानित = अप + मान + इत). अन is Hindi and negates; अनु is Sanskrit and means after. |
+| 17 मुहावरे और लोकोक्तियाँ | The paper gives one instruction for both, वाक्य में प्रयोग कीजिए, and the two are used differently. A मुहावरा has to be bent into the sentence (लोहे के चने चबाने पड़े); a लोकोक्ति states a general truth and is quoted whole as a remark on a situation. Length is not the test: a मुहावरा names one act or state, a लोकोक्ति states a rule. |
+
+**One line in the chapter 13 note is a correction of the book's own example.**
+*चारु चंद्र की चंचल किरणें, खेल रही हैं जल थल में* (पंचवटी, Maithilisharan Gupt)
+is printed there as the अनुप्रास example and nothing else, and the rays playing
+is मानवीकरण, which the same chapter teaches four lines further down. A line can
+carry more than one अलंकार and the one-name drill teaches otherwise.
+
+**Two attributions were deliberately softened.** The कनक couplet is widely
+given to Bihari and the note gives the gloss without the poet, because the
+attribution was not confirmed here. And "father of the Hindi एकांकी" is a
+conventional title, so the note says it is usually said rather than stating it.
+
+**These have not been read by a native speaker**, which is true of the thirteen
+Hindi notes before them as well. Sanskrit stays at 0 of 19 for the same reason,
+and the same reason keeps both subjects in the `EXEMPT` table of
+`ar-spread.mjs` and the `NO_WRITTEN` table of `bank-check.mjs`.
+
+`CHECKS` in `mind-render.mjs` is `hin:19`. Fault-injected by renaming one key,
+which failed it at `got 18`. Verified in a browser at 390x844: all six panels
+render in the Hindi Learn tab, the index at the head of the tab lists all
+eighteen chapters in order and counts 19 notes, there are no page errors, no
+unrendered entities and no sideways scroll.
 
 ## The reading-font button was missing on both app domains
 
