@@ -90,7 +90,7 @@
     <h1>How these tools are built and tested</h1>
     <p>I am a development economist and a lawyer, and I built these tools for my own work: impact evaluation, poverty and labour data, and legal calculations.</p>
     <p>For each tool I take the method from the paper, the survey manual or the statute, and I choose a source outside the tool to check its answers against. That source is usually a Python library, a table the publisher prints, or a worked example. I write much of the code with Claude, an AI coding assistant. The tests compare the code's answers with those sources, and they run every time the repository changes. The code and the tests are on <a href="https://github.com/Varnasr/Experiments">GitHub</a>.</p>
-    <p>At present <span id="nTested">15</span> tools have their arithmetic in a separate test suite, listed below. The rest were checked by hand when they were built.</p>
+    <p>At present <span id="nTested">16</span> tools have their arithmetic in a separate test suite, listed below. The rest were checked by hand when they were built.</p>
 </div></header>
 
 <main class="wrap">
@@ -170,8 +170,13 @@
             <p>Compound interest with monthly rests under section 16 of the MSMED Act, and quarterly or yearly rests, compared row by row with a separate Python version: every rest date, day count, rate and amount, on five cases including a change in the bank rate and a start on the 31st through a leap-year February. Constant-rate cases are checked against the closed form. The start of interest under sections 2(b), 15 and 16, the three periods under section 34 of the Code of Civil Procedure with its six per cent cap, and post-award interest under section 31(7) of the Arbitration Act on the sum that includes pre-award interest (<em>Hyder Consulting v Orissa</em>, 2015) are worked by hand. The same cases run in three time zones and must agree: the first run found that a reader west of UTC saw every date on the page a day early.</p>
             <p class="ref">Test: <a href="https://github.com/Varnasr/Experiments/blob/main/statutory-interest/tests/core.mjs">statutory-interest/tests/core.mjs</a></p>
         </li>
+        <li>
+            <h3><a href="compensation-calculator/">Motor Accident Compensation</a></h3>
+            <p>The steps of a fatal-accident award are checked against the two Supreme Court judgments that set them. Every age from 15 to 70 is checked against the <em>Sarla Verma</em> multiplier table (2009), as are the deductions for personal expenses by marital status and number of dependants. The page must also reproduce that judgment's own award: ₹4,004 a month, 50% for future prospects, one-fifth deducted, multiplier 15, ₹8,64,870. From <em>Pranay Sethi</em> (2017) come the future-prospects brackets on both sides of 40, 50 and 60, and the conventional heads: ₹15,000, ₹40,000 and ₹15,000, raised 10% on each third anniversary of 31 October 2017 and checked on both sides of each one. The date checks run in four time zones.</p>
+            <p class="ref">Test: <a href="https://github.com/Varnasr/Experiments/blob/main/compensation-calculator/tests/core.mjs">compensation-calculator/tests/core.mjs</a></p>
+        </li>
     </ul>
-    <p>To see whether a test can fail, I broke the code on purpose, one change at a time, and confirmed the test failed each time. The repository's notes record 201 such changes across these suites.</p>
+    <p>To see whether a test can fail, I broke the code on purpose, one change at a time, and confirmed the test failed each time. The repository's notes record 213 such changes across these suites.</p>
 </section>
 
 <section id="microdata">

@@ -91,6 +91,10 @@ jobs:
       - name: Regression discontinuity against rdrobust
         run: node regression-discontinuity/tests/core.mjs
 
+      # Sarla Verma multipliers and deductions, Pranay Sethi prospects and conventional heads
+      - name: MACT compensation tests
+        run: node compensation-calculator/tests/core.mjs
+
       # Compounding against a Python version, the statutes' periods by hand, three time zones.
       - name: Statutory interest
         run: node statutory-interest/tests/core.mjs

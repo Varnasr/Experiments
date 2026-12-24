@@ -35,6 +35,7 @@ node regression-discontinuity/tests/core.mjs # the rdrobust port against rdrobus
 node rct-planner/tests/core.mjs      # MDE and power against statsmodels, run by CI
 node cost-benefit/tests/core.mjs     # NPV, IRR and payback against numpy-financial, run by CI
 node statutory-interest/tests/core.mjs # compounding against Python, three time zones, run by CI
+node compensation-calculator/tests/core.mjs # Sarla Verma and Pranay Sethi, run by CI
 python3 -m http.server 8000        # then open http://localhost:8000
 ```
 
@@ -568,6 +569,19 @@ block reads a 'YYYY-MM-DD' string as local midnight, and the test runs the same
 cases under TZ=UTC, Asia/Kolkata and America/New_York and requires identical
 output. Any other tool here that mixes `new Date(string)` with local getters
 has the same trap. Eleven faults were injected and each fails.
+
+`compensation-calculator` (the motor accident calculator) was fourth. Its test
+holds the page to Sarla Verma (2009) 6 SCC 121 and Pranay Sethi (2017) 16 SCC
+680, both read in full on Indian Kanoon: the multiplier for every age from 15 to
+70, the deductions, the prospects brackets, and the conventional heads on both
+sides of each third anniversary of 31 October 2017. It also checks Sarla Verma's
+own award, ₹8,64,870 in the judgment and ₹8,64,864 on the page, because the
+judgment rounds the multiplicand first. That judgment's family was eight
+including the deceased, so seven dependants; the README had said eight. The
+Indian Kanoon copy of Pranay Sethi numbers its conclusions para 61, where SCC
+has 59; the page cites SCC. Twelve of thirteen injected faults fail. Reading the
+dates as UTC again passes, because the base date and the award date move
+together; that was checked in a browser and is not a defect here.
 
 A new tool's card gets its dates only after the tool has a commit, because
 `scripts/card-dates.py` reads them from git: commit the tool, run the script,
