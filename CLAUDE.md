@@ -1537,6 +1537,18 @@ first run reported 240 mismatches, every one of them `&frac12;` against the
 half sign in the same Maths question, which is the probe reading raw source
 against rendered text rather than anything wrong with the page.
 
+**Match was the only type this could happen to**, and the rest of the bank was
+probed to confirm it. Multiple choice, assertion and reason, and true or false
+all mark by position (`picked === current.correct`), so two options holding the
+same text are still two positions and only one is right. That matters because
+two English chapter 6 questions do carry options differing only in case, which
+is exactly what they test. Across all 1,864 questions nothing else turned up:
+no answer index outside its option list, no true or false answer that is not a
+boolean, no empty accepted answer on a fill or numerical question, no written
+answer under twenty characters, and no malformed assertion and reason. A probe
+that folds case reports those two English questions as duplicates and is wrong
+to.
+
 Fault-injected twice, each restored afterwards: putting `['Ram and Shyam','are']`
 back failed with `eng ch5 #1417: two right-hand values are identical, so one
 letter has two correct numbers`, and duplicating a left-hand item failed the
