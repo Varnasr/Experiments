@@ -1059,11 +1059,73 @@ the same reason `src` is mostly the computation itself
 (`Check: 100 &times; 1.2 &times; 0.8 = 96`), which a child can redo, rather
 than a book citation nobody opened.
 
-**Still open.** Check the book now covers Sanskrit 0 of 19 chapters, AI and
-Thinking 1 of 5, Science 7 of 13, Social Science 7 of 15 and Hindi 8 of 18.
+**Still open.** Check the book now covers Sanskrit 0 of 19 chapters, Science
+7 of 13, Social Science 7 of 15 and Hindi 8 of 18; AI and Thinking was closed
+the same day, in the section below.
 Sanskrit is the hard one: a correction there has to be written in Devanagari
 with the grammar right, and the same reason that keeps Hindi and Sanskrit out
 of `ar-spread.mjs` applies to it.
+
+## AI and Thinking had one correction out of five chapters
+
+The one it had was chapter 4, on the face-recognition study, which the
+handbook describes accurately and vaguely. Four more were written on
+24 December 2026, taking the subject to 5 of 5. None of them is `wrong`:
+three are `thin` and one is `contested`, because the handbook's AI chapters
+are not making false claims. They are making one-sided ones.
+
+- **Chapter 1, computational thinking.** The handbook teaches six skills. The
+  number is a choice. Jeannette Wing's three-page article in *Communications
+  of the ACM* 49(3), March 2006, which made the phrase current, gives no list
+  of six, and the ISTE and CSTA operational definition of 2011 introduces its
+  characteristics with the words "including, but not limited to", which is a
+  drafting choice that says the list does not close. The note tells the child
+  to learn the handbook's six and to expect a different list elsewhere.
+- **Chapter 2, the project lifecycle.** Six stages, each given one line, when
+  the second eats the project. The note says why (real data arrives with
+  missing values, duplicates and wrong entries, and a person has to find every
+  one), that the loop's usual direction is backwards to the data, and that
+  stage one has an exit the diagram does not draw: fixed rules, when the thing
+  does not need AI.
+- **Chapter 3, applications.** Every item is real and not one failure is
+  named, so the chapter reads as though the open question were where to apply
+  AI next. The note gives Watson for Oncology against the first item on the
+  list: STAT's reporting of 25 July 2018 on IBM's internal documents, the
+  training on hypothetical cases rather than patient records, IBM's dispute of
+  that account, and the audit at MD Anderson. Nobody was hurt, which is the
+  point: what caught it was documents and an audit rather than the sales
+  material.
+- **Chapter 5, ethics.** The chapter gives four good questions to ask before
+  sharing anything and stops before the answers. India has them. The note
+  carries section 9 of the Digital Personal Data Protection Act, 2023, read
+  off the Gazette text: verifiable parental consent before processing a
+  child's data, no processing likely to have a detrimental effect on a child's
+  well-being, and a flat prohibition on tracking, behavioural monitoring and
+  targeted advertising directed at children, which is not something a parent
+  can consent to. A child is anyone under eighteen (section 2(f)), the
+  Schedule puts the penalty at up to two hundred crore rupees, and sections 11
+  to 13 answer the chapter's own last two questions. It also says the Act
+  exempts government bodies more widely than companies, and that the duties
+  are being switched on in stages under the 2025 Rules, so an app tracking a
+  child today is not necessarily breaking a rule that has begun.
+
+**One claim was cut after it was written, and the way it failed is the lesson.**
+A search summary reported that IBM's CRISP-DM documentation says the modelling,
+evaluation and deployment phases matter less than understanding and preparing
+the data. Fetching the page showed the sentence is conditional on one example,
+a money-laundering project with no modelling goal, and says "might be less
+relevant" there. The claim in the note became what the page does say in
+general, that the sequence is not strict and most projects move back and forth
+between phases. **A search result that paraphrases a source is not the source.**
+No percentage for the time data preparation takes is quoted anywhere in these
+notes, because the figure everyone cites traces to one survey of a few dozen
+data scientists and the note is stronger without it.
+
+Two of the six citation URLs were dead on the first write: the ACM page answers
+403 to anything automated and is paywalled anyway, so Wing's paper is cited at
+the free copy Carnegie Mellon serves, and a guessed IBM docs path answered 404.
+**Fetch a citation URL before committing it**, which is the same rule
+allthegoodstuff learned from a seller's deleted blog post.
 
 ## The reading-font button was missing on both app domains
 

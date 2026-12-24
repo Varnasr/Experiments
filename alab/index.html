@@ -8467,6 +8467,57 @@ const CHECK_DATA = {
       {t:'Check: circle of circumference 24, radius 3.82, area 45.8'}]}
 ],
 
+'ct1':[
+{k:'contested',
+ h:'Nobody agrees that there are six skills',
+ book:'Computational thinking has six skills: decomposition, pattern recognition, abstraction, algorithm design, data analysis and troubleshooting.',
+ real:[
+  'The six are a sensible teaching list and they are what the paper will ask for, so learn them by those names. What the sentence hides is that the number is a choice somebody made, not a fact about the subject. Different bodies cut it differently, and none of them is wrong.',
+  'The phrase was made current by Jeannette Wing in a three-page article in <i>Communications of the ACM</i> in March 2006, and she gave no list of six. The operational definition that ISTE and CSTA wrote for schools in 2011 sets out its characteristics with the words <b>including, but not limited to</b>, which is a drafting choice that says in as many words that the list does not close. Other school materials teach four.',
+  'So the honest reading is that computational thinking names a family of habits rather than a fixed syllabus, and the handbook has chosen six of them to teach. That is worth knowing for a reason beyond pedantry: if you meet a different list in a book, an online course or an exam next year, you have not learnt the wrong thing.'],
+ exam:'Name the handbook&rsquo;s six and give an example of each. That is what the question is set on. Do not argue the count in an answer; the marks are for the examples.',
+ src:[{t:'Wing, Computational Thinking, Communications of the ACM 49(3), March 2006, pp. 33&ndash;35', u:'https://www.cs.cmu.edu/~15110-s13/Wing06-ct.pdf'},
+      {t:'ISTE and CSTA, Operational Definition of Computational Thinking for K&ndash;12 Education, 2011', u:'https://cdn.iste.org/www-root/Computational_Thinking_Operational_Definition_ISTE.pdf'}]}
+],
+
+'ct2':[
+{k:'thin',
+ h:'Six stages, and the one that eats the project is the second',
+ book:'An AI project has six stages: define the problem, collect and prepare the data, build and train the model, evaluate and refine, deploy, monitor and maintain.',
+ real:[
+  'A fair description of how the work goes, and the handbook is right that it loops. Two things are missing, and both change how a project actually feels.',
+  'The first is that the stages are not evenly sized. The second one is where the time goes, because real data arrives with missing values, duplicate rows and wrong entries, and every one of those has to be found by a person before the model ever sees it. The handbook says this in its own list and then gives the stage one line, the same as the others. A child whose only project is the Teachable Machine exercise, where the data is forty photographs they took themselves that morning, will not believe it, and it is the most useful thing to know before attempting anything larger.',
+  'The second is the direction of travel. CRISP-DM, the oldest and most used industry framework, has the same shape, and IBM&rsquo;s documentation for it says that the sequence of the phases is not strict and that most projects move back and forth between them as necessary. The handbook draws the loop and does not say what the loop is usually for: going backwards, nearly always to the data.',
+  'Third, the loop has an exit nobody draws: the project can be stopped. Stage one asks whether the thing needs AI at all, and the honest answer is often no. A set of fixed rules is cheaper, easier to explain, and cannot drift. The lifecycle diagram has no arrow for that decision, so it is easy to read the six stages as a thing you march through once the idea exists.'],
+ exam:'Give the six stages in order with one line each, and say that the cycle repeats. If a question asks which stage takes the most effort, say collecting and preparing the data, and give the reason: real data arrives incomplete, duplicated and wrongly entered.',
+ src:[{t:'IBM, CRISP-DM help overview', u:'https://www.ibm.com/docs/en/SS3RA7_18.0.0/modeler_crispdm_ddita/clementine/crisp_help/crisp_overview.html'}]}
+],
+
+'ct3':[
+{k:'thin',
+ h:'Every application in the chapter has a failure nobody lists',
+ book:'AI is already at work reading medical scans, predicting health risks, driving cars, predicting crop yields and tailoring lessons to one student.',
+ real:[
+  'Every one of those is really being done, so nothing here is false. The chapter is one-sided: it names what these systems can do and not one case where a system of that kind was sold, deployed and found to be wrong. A reader comes away thinking the open question is where to apply AI next, when the open question in each of these fields is whether the thing works.',
+  'Take the first item on the list. IBM sold Watson for Oncology to hospitals as a cancer adviser. In 2018 the health news site STAT reported on IBM&rsquo;s own internal documents, which recorded the system giving unsafe and incorrect treatment recommendations, and recorded that it had been trained largely on hypothetical cases written by doctors rather than on records of real patients. IBM disputed that account and said its recommendations agreed with expert opinion about ninety per cent of the time. The project at the hospital it was built with, MD Anderson, was audited by its own university system, which put the spend at more than sixty million dollars, and it was shelved.',
+  'Nobody was hurt, because the advice never reached a real patient. That is the useful shape of the story rather than a scandal: a system can be confident, expensively built, sold by a serious company, and wrong, and what caught it was documents and an audit. When you read a list of applications, the question to hold is how anyone would know if this one were failing.'],
+ exam:'Learn the chapter&rsquo;s applications by sector, because the question will ask you to name three with examples. Where a question asks for a limitation or a risk, this is the material: a system can be wrong in ways its makers do not see, and the check has to come from outside.',
+ src:[{t:'Ross &amp; Swetlitz, IBM&rsquo;s Watson supercomputer recommended unsafe and incorrect cancer treatments, STAT, 25 July 2018', u:'https://www.statnews.com/2018/07/25/ibm-watson-recommended-unsafe-incorrect-treatments/'},
+      {t:'Strickland, How IBM Watson Overpromised and Underdelivered on AI Health Care, IEEE Spectrum, 2 April 2019', u:'https://spectrum.ieee.org/how-ibm-watson-overpromised-and-underdelivered-on-ai-health-care'}]}
+],
+
+'ct5':[
+{k:'thin',
+ h:'India has a law about this, and it names you specifically',
+ book:'Before sharing anything, ask four questions: why is this information needed, who will see it, how long will it be stored, and can I delete it later?',
+ real:[
+  'Four good questions, and the chapter stops one step short of the answer. In India those are not only things to wonder about: the <b>Digital Personal Data Protection Act, 2023</b> (Act 22 of 2023, passed on 11 August 2023) puts some of them to the company as duties, and it has a section about children in particular.',
+  'Under <b>section 9</b> a company must get the <i>verifiable consent of a parent or guardian</i> before processing a child&rsquo;s personal data; it must not process it in a way likely to cause any detrimental effect on the well-being of a child; and it must not undertake <b>tracking or behavioural monitoring of children, or targeted advertising directed at children</b>. That last one is a flat prohibition. It is not something a parent can agree to on your behalf. A child under this Act is anyone who has not completed eighteen years, which is section 2(f), so it is you. The Act&rsquo;s own Schedule puts the penalty for breaking section 9 at up to two hundred crore rupees.',
+  'The chapter&rsquo;s last two questions also have answers: section 12 gives a right to correction and erasure of your data, section 11 a right to be told what is being done with it, and section 13 a right to a grievance route when a company will not listen. Two honest cautions. The Act gives government bodies wide exemptions that it does not give companies. And it is being switched on in stages: the Digital Personal Data Protection Rules were notified in November 2025 and most of the duties start later, so an app that tracks you today is not necessarily breaking a rule that has begun yet.'],
+ exam:'The handbook&rsquo;s four questions are the answer to the privacy question, and the never-share list (OTP, password, bank details, PIN) is the answer to the safety one. Naming the Act and section 9 is a bonus a marker will notice; do not let it crowd out the four questions.',
+ src:[{t:'The Digital Personal Data Protection Act, 2023 (Act 22 of 2023), Gazette of India, 11 August 2023, sections 2(f), 9, 11 to 13 and the Schedule', u:'https://www.indiacode.nic.in/handle/123456789/20123'}]}
+],
+
 'ct4':[
 {k:'thin',
  h:'The face-recognition study has a name, a date and numbers',
