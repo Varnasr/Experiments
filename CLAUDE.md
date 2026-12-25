@@ -611,6 +611,11 @@ Its tags come from `scripts/seo.py` through the `pages` list. It is fixed
 history: do not add to it after the year ends, and do not restate its counts
 elsewhere.
 
+The menu link "2026 in review" on the landing page and How it's built is
+temporary (the owner's request, 25 December 2026). A line of script beside each
+menu removes it from 1 February 2027; delete the links and the scripts after
+that. The footer links stay.
+
 ## Watch out for
 
 - **`hyd-sir` moved out on 2026-09-29** to the SIR analyses hub, now Off the
