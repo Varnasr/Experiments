@@ -145,14 +145,16 @@
       "name": "Little K Learn & Play",
       "tagline": "Class 1 CBSE worksheets in English, Hindi, Maths and EVS, with fresh questions every time.",
       "canonical": "https://littlek.in/",
-      "share_at": "end"
+      "share_at": "end",
+      "contact": false
     },
     {
       "dir": "alab",
       "card": "alab",
       "name": "A Lab",
       "tagline": "Year-round revision for CBSE Class 8: mind maps, notes, practice, worksheets and a mock paper.",
-      "canonical": "https://alab.cloud/"
+      "canonical": "https://alab.cloud/",
+      "contact": false
     },
     {
       "dir": "library-builder",

@@ -65,7 +65,8 @@ CSS = (
     '@media print{.xshare{display:none}}'
 )
 
-# The contact line sits under the share row on every tool page, so it carries
+# The contact line sits under the share row on every tool page except the two
+# children's apps, which set "contact": false in tools.json. It carries
 # its own fixed colours like the row does: #382280 on #f5f1fa is 11.6:1, and
 # the links are underlined so colour is not the only cue. The landing page
 # carries neither the line nor its style: it is the notebook's index, and its
@@ -106,7 +107,7 @@ def pages():
             'url': t.get('canonical') or f"{ORIGIN}/{t['dir']}/",
             'name': t['name'], 'tagline': t['tagline'],
             'image': f"{ORIGIN}/og/{t['dir']}.jpg", 'home': False,
-            'share_at': t.get('share_at', 'footer'),
+            'share_at': t.get('share_at', 'footer'), 'contact': t.get('contact', True),
         }
     # Pages at the root that are not tools, such as How it's built. They take
     # the home card for their preview and are listed in the sitemap.
@@ -168,7 +169,7 @@ def head_block(p, desc):
         f'<script type="application/ld+json">{ld(p, desc)}</script>',
     ]
     if not p['home']:
-        tags.append(f'<style>{CSS + CSS_CONTACT}</style>')
+        tags.append(f'<style>{CSS + (CSS_CONTACT if p.get("contact", True) else "")}</style>')
     return '\n<!-- seo:start -->\n' + '\n'.join(tags) + '\n<!-- seo:end -->'
 
 
@@ -254,7 +255,7 @@ def render(p):
     out = out[:m.end()] + head_block(p, desc) + out[m.end():]
     if p['home']:
         return out
-    return insert_share(p, out, share_block(p) + contact_block(p))
+    return insert_share(p, out, share_block(p) + (contact_block(p) if p.get('contact', True) else ''))
 
 
 def sitemap():
