@@ -276,6 +276,10 @@ the consulting practice are at idealog.works, which the page links, so the
 landing page carries no Pinpoint Ventures contact line: `scripts/seo.py` writes
 that line and the share row on the tool pages only.
 
+The two children's apps, `alab` and `littlek`, carry no Pinpoint Ventures line
+either, by the owner's decision of 25 December 2026. Their rows in
+`scripts/seo/tools.json` say `"contact": false`; they keep the share row.
+
 **Three sites, one job each, decided on 2026-11-12.** The owner has three
 indexes and they had come to list each other's contents. This page lists the
 working tools and nothing that has moved out. idealog.works lists the
