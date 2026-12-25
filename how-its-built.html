@@ -49,6 +49,8 @@
         .top nav a { color:var(--dim); text-decoration:none; }
         .top nav .cta { background:var(--orange); color:var(--ink); padding:.4rem .95rem; border-radius:99px; }
         @media (max-width:560px) { .top nav a.hide-sm { display:none; } }
+        .top nav { align-items:center; white-space:nowrap; }
+        @media (max-width:480px) { .top nav .year ~ .cta { display:none; } }
 
         header.intro { background:linear-gradient(135deg,var(--deep),var(--purple)); color:#fff; padding:3.2rem 0 2.8rem; }
         header.intro .sub { font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; font-weight:700; color:#ffd9a8; }
@@ -82,7 +84,7 @@
 
 <div class="top"><div class="wrap">
     <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#572e91"/><path d="M11 6h10M13 6v9l-6 10a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3l-6-10V6" stroke="#ff9911" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Experiments</a>
-    <nav data-dyslexia-slot><a class="hide-sm" href="./">All tools</a><a class="cta" href="https://github.com/Varnasr/Experiments">GitHub</a></nav>
+    <nav data-dyslexia-slot><a class="hide-sm" href="./">All tools</a><a class="year" href="year-2026.html">2026 in review</a><a class="cta" href="https://github.com/Varnasr/Experiments">GitHub</a></nav><script>if(Date.now()>=Date.UTC(2027,1,1))document.querySelector('.top nav .year').remove();</script>
 </div></div>
 
 <header class="intro"><div class="wrap">

@@ -49,7 +49,9 @@
         .top nav a { color:var(--dim); text-decoration:none; }
         .top nav a:hover { color:var(--purple2); }
         .top nav .cta { background:var(--orange); color:var(--ink); padding:.4rem .95rem; border-radius:99px; }
-        @media (max-width:700px) { .top nav a:not(.cta) { display:none; } }
+        .top nav { align-items:center; white-space:nowrap; }
+        @media (max-width:1000px) { .top nav a:not(.cta):not(.year) { display:none; } }
+        @media (max-width:480px) { .top nav .year ~ .cta { display:none; } }
 
         /* hero */
         .hero { position:relative; overflow:hidden; background:linear-gradient(135deg,var(--deep) 0%,var(--purple) 55%,var(--purple2) 100%); color:#fff; padding:5rem 0 6.5rem; }
@@ -151,7 +153,7 @@
 
 <div class="top"><div class="wrap">
     <a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#572e91"/><path d="M11 6h10M13 6v9l-6 10a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3l-6-10V6" stroke="#ff9911" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Experiments</a>
-    <nav data-dyslexia-slot><a href="#econ">Econometrics</a><a href="#women">Women &amp; climate</a><a href="#field">Field</a><a href="#law">Law</a><a href="#personal">Personal</a><a href="#stack">Method</a><a href="how-its-built.html">How it's built</a><a class="cta" href="https://github.com/Varnasr/Experiments">GitHub</a></nav>
+    <nav data-dyslexia-slot><a href="#econ">Econometrics</a><a href="#women">Women &amp; climate</a><a href="#field">Field</a><a href="#law">Law</a><a href="#personal">Personal</a><a href="#stack">Method</a><a href="how-its-built.html">How it's built</a><a class="year" href="year-2026.html">2026 in review</a><a class="cta" href="https://github.com/Varnasr/Experiments">GitHub</a></nav><script>if(Date.now()>=Date.UTC(2027,1,1))document.querySelector('.top nav .year').remove();</script>
 </div></div>
 
 <header class="hero">
