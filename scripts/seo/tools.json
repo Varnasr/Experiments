@@ -3,7 +3,7 @@
     "origin": "https://idealogworks.foo",
     "name": "Experiments",
     "author": "Varna Sri Raman",
-    "home_title": "Experiments · Varna Sri Raman",
+    "home_title": "Experiments | Tools that show their working",
     "home_tagline": "Tools that show their working: econometrics, poverty measurement, survey auditing, women and climate data, and legal calculators."
   },
   "tools": [
@@ -196,12 +196,12 @@
   "pages": [
     {
       "file": "how-its-built.html",
-      "name": "How it's built · Experiments",
+      "name": "How it's built | Experiments",
       "tagline": "What each tool is checked against, with a link to every test."
     },
     {
       "file": "year-2026.html",
-      "name": "The notebook in 2026 · Experiments",
+      "name": "The notebook in 2026 | Experiments",
       "tagline": "What was added in 2026, month by month, and how the checking changed."
     }
   ]
