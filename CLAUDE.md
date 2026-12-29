@@ -933,8 +933,9 @@ Two mechanical things caught while writing it:
   subject absent from that table means zero. Adding the notes failed it at
   `got 8` against the pinned `0`, which is the check doing its job. It is
   `eng:8` now, and fault-injecting a renamed key fails it at `got 7`.
-  Sanskrit is still absent from the table and still has no notes for its 19
-  chapters, so adding any will fail the same way until the figure is raised.
+  Sanskrit was absent from the table and had no notes for its 19 chapters;
+  it is `skt:19` now, and the section at the end of this file records that
+  pass.
 
 Verified in a browser at 390x844: all eight panels render inside the English
 Learn tab with their kind label, the book's wording, the correction, the exam
@@ -1059,13 +1060,11 @@ the same reason `src` is mostly the computation itself
 (`Check: 100 &times; 1.2 &times; 0.8 = 96`), which a child can redo, rather
 than a book citation nobody opened.
 
-**Still open.** Check the book now covers Sanskrit 0 of 19 chapters. AI and
-Thinking, Science and Social Science were all closed the same day, in the
-three sections below, Hindi's grammar chapters in the fourth, and the rest of
-Hindi in the last.
-Sanskrit is the hard one: a correction there has to be written in Devanagari
-with the grammar right, and the same reason that keeps Hindi and Sanskrit out
-of `ar-spread.mjs` applies to it.
+AI and Thinking, Science and Social Science were all closed the same day, in
+the three sections below, Hindi's grammar chapters in the fourth, and the rest
+of Hindi in the last. Sanskrit was closed on 29 December 2026, in the last
+section of this file, on the owner's instruction to go ahead without a native
+reader.
 
 ## AI and Thinking had one correction out of five chapters
 
@@ -1179,8 +1178,8 @@ how the existing IPCC and Brahmagupta entries are written. A 403 from a
 publisher is bot protection and not a dead link, but a link a reader cannot
 open is not worth printing.
 
-**Still open.** Check the book now covers Sanskrit 0 of 19 chapters. Hindi
-was closed later the same day, in the last section of this file.
+Hindi was closed later the same day and Sanskrit on 29 December 2026, both in
+sections further down this file.
 
 Verified in a browser at 390x844: all six panels render in the Science Learn
 tab with their kind label, the book's wording, the correction, the exam line
@@ -1267,9 +1266,8 @@ fifteen, all three kind labels appear, no page errors, no unrendered entities,
 no sideways scroll. `mind-render.mjs` failed twice on the way, at `got 18` and
 then `got 22`, which is the pin working; `CHECKS` is `sst:22`.
 
-**Still open.** Check the book now covers Sanskrit 0 of 19 chapters. Sanskrit
-is the one to leave: a correction there has to be written in Devanagari with
-the grammar right, and no native reader has read what is already on the page.
+Sanskrit was the last subject without notes and was closed on 29 December
+2026; the section at the end of this file says on what evidence.
 
 ## The Hindi grammar chapters had no notes, and that is where the marks go
 
@@ -1305,8 +1303,8 @@ interchangeable (nobody asks for नीर at a table), and आलय in modern 
 almost always bound inside a compound while the list prints it beside गृह and
 सदन.
 
-**Still open in Hindi**: chapters 2, 8, 11, 13, 16 and 17. Sanskrit is still
-0 of 19 and is still the one to leave.
+**Still open in Hindi** at the time of that pass: chapters 2, 8, 11, 13, 16
+and 17, all closed later the same day.
 
 ## AI and Thinking asked for one written answer per chapter
 
@@ -1487,8 +1485,8 @@ attribution was not confirmed here. And "father of the Hindi एकांकी"
 conventional title, so the note says it is usually said rather than stating it.
 
 **These have not been read by a native speaker**, which is true of the thirteen
-Hindi notes before them as well. Sanskrit stays at 0 of 19 for the same reason,
-and the same reason keeps both subjects in the `EXEMPT` table of
+Hindi notes before them as well, and of the nineteen Sanskrit notes written on
+29 December 2026. The same reason keeps both subjects in the `EXEMPT` table of
 `ar-spread.mjs` and the `NO_WRITTEN` table of `bank-check.mjs`.
 
 `CHECKS` in `mind-render.mjs` is `hin:19`. Fault-injected by renaming one key,
@@ -1553,6 +1551,98 @@ Fault-injected twice, each restored afterwards: putting `['Ram and Shyam','are']
 back failed with `eng ch5 #1417: two right-hand values are identical, so one
 letter has two correct numbers`, and duplicating a left-hand item failed the
 pre-existing Column A check.
+
+## Sanskrit went from no Check the book notes to all nineteen chapters
+
+Sanskrit was the last subject with none. Every other subject had been closed
+over the preceding days, and this one had been left each time with the same
+reason written down: a correction here has to be composed in Devanagari with
+the grammar right, and nobody who reads the language has read what is already
+on the page. On 29 December 2026 the owner instructed that the work go ahead
+anyway. **The nineteen notes have still not been read by a native speaker**,
+which is true of the twenty-three Hindi notes as well. `CHECK_DATA` now holds
+92 keys.
+
+**The `book:` field states the rule as it is taught, never as the chapter
+prints it.** The textbook has not been read here, so a note that purported to
+quote a chapter would be inventing a quotation. This follows the precedent the
+Maths notes set and is the reason several `book:` lines read like a teacher's
+summary rather than a sentence from the page.
+
+Eight of the nineteen are marked `wrong` and eleven `thin`. None is
+`contested`, because no claim in this book turned out to have two defensible
+readings; a note was not invented to fill that category.
+
+### What the grammar notes rest on
+
+Six chapters are grammar (14 to 19) and their existing notes in `SKT` are
+already substantive, so a correction there had to add something the chapter
+does not say. Ten sutra numbers were checked against ashtadhyayi.github.io
+before any of them was printed:
+
+| sutra | number | used in |
+|---|---|---|
+| सम्बोधने च | 2.3.47 | ch 14, that सम्बोधन takes प्रथमा and is not an eighth विभक्ति |
+| कारके | 1.4.23 | ch 16, that कारक and विभक्ति are defined in different places |
+| षष्ठी शेषे | 2.3.50 | ch 16, that सम्बन्ध is no कारक at all |
+| उपसर्गाः क्रियायोगे | 1.4.59 | ch 19, that a word is an उपसर्ग only beside a क्रिया |
+
+The other six (स्वतन्त्रः कर्ता 1.4.54, कर्तुरीप्सिततमं कर्म 1.4.49,
+साधकतमं करणम् 1.4.42, कर्मणा यमभिप्रैति स सम्प्रदानम् 1.4.32,
+ध्रुवमपायेऽपादानम् 1.4.24, आधारोऽधिकरणम् 1.4.45) were confirmed at the same
+time and were in the end not needed on the page. Only one site served them:
+ashtadhyayi.com answers an automated fetch with a bot interstitial, and
+Wikisource and sanskritdocuments.org both 404 on the paths tried.
+learnsanskrit.org 404s and sanskrit.inria.fr refuses access; do not retry
+either.
+
+**One claim was dropped for want of a source, and that is the lesson.** The
+chapter 15 note was drafted around the point that Sanskrit has ten लकार and
+that the syllabus teaches five of them. No page fetched states the set of ten,
+and Wikipedia's glossary of Sanskrit verb terms lists **aśīr-liṅ** where the
+draft had लेट्. So the note prints no count and no enumeration. It rests
+instead on what is safe and is the useful half anyway: लोट् and विधिलिङ् are
+not times, so a काल-परिवर्तन question and an आज्ञा sentence are different
+questions. It names लिट् and लुङ् as two further भूत forms without claiming how
+many there are in all.
+
+### The three facts that needed checking
+
+Notes 8, 9 and 11 make factual claims and each was verified before it was
+written:
+
+- **Anupam Mishra** wrote *आज भी खरे हैं तालाब* in Hindi, published 1993 by
+  Gandhi Shanti Pratishthan, New Delhi. **No count of translations is printed**,
+  because the English and Hindi Wikipedia articles disagree, giving 19 languages
+  and thirteen. The note says the book was translated into several languages and
+  leaves the number out.
+- **The seven sisters** are Arunachal Pradesh, Assam, Manipur, Meghalaya,
+  Mizoram, Nagaland and Tripura. Sikkim is described separately, the region
+  holds eight states, and Sikkim joined the North Eastern Council in 2002.
+- **Savitribai Phule** was born 3 January 1831 at Naigaon in Satara district and
+  died of bubonic plague on 10 March 1897 while treating plague patients. The
+  1848 school at Bhide Wada in Pune was founded with Jyotirao Phule **and
+  Sagunabai Kshirsagar**, whom the chapter does not name.
+
+### Verification
+
+`CHECKS` in `mind-render.mjs` is `skt:19`. Fault-injected by renaming `skt19`
+to `skt91`, which fails it at `FAIL skt: 19 check-the-book entries (got 18)`
+and at the phone-render assertion beside it. Restored and re-run clean.
+
+Driven in a browser at 390x844: all nineteen panels render in the Sanskrit
+Learn tab with their kind label, the book line, the correction, the exam line
+and a source line on every one; the index bar carries nineteen links and every
+one of them resolves to an element on the page; three notes carry an outbound
+link and the rest a plain citation; no page errors, no sideways scroll and no
+unrendered entities. All ten suites and `scripts/check.py` pass.
+
+**Still open.** The `EXEMPT` table in `ar-spread.mjs` and the `NO_WRITTEN`
+table in `bank-check.mjs` both still exempt Hindi and Sanskrit on the
+native-reader reasoning the owner has now set aside for Check the book. Six
+chapters still offer practice with no written answer behind it: Hindi 11, 13,
+15, 16 and 18, and Sanskrit 18. Whether to narrow those two tables is a
+separate decision from this one.
 
 ## The reading-font button was missing on both app domains
 
