@@ -78,8 +78,7 @@ const r = await p.evaluate(() => {
      omission: English has no chapter total in its prose because its
      eight sections are not a book's chapters. */
   const CLAIMS = {
-    sci:  S => [`all ${w(S.chapters.length)} chapters`,
-                `The ${w(examChapterSet('sci').size)} that were set in the September paper`],
+    sci:  S => [`all ${w(S.chapters.length)} chapters`],
     math: S => [`${w(S.chapters.length)} chapters across Part 1 and Part 2`],
     sst:  S => [`both parts, ${w(S.chapters.length)} chapters`],
     /* Chapter 1 is the thinking half; the rest are the AI chapters. */

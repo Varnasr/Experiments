@@ -1094,8 +1094,7 @@ const CHAPTERS = [
    tags:['Effects of force','Balanced vs unbalanced','Net force','Contact forces','Friction &middot; static, sliding, rolling','Increasing &amp; reducing friction','Magnetic force','Electrostatic force','Gravity','Mass vs weight','W = m &times; g']},
   {n:6, key:'c6', name:'Pressure', sub:'Section 6.1 only: solids and liquids',
    blurb:'Pressure as force per unit area; why sharp things cut and broad things sink less; the pressure a liquid exerts on the walls and floor of its container, and how that grows with depth.',
-   tags:['P = F / A','Pascal (Pa)','Area and pressure','Sharp edges &amp; broad straps','Liquid pressure in all directions','Pressure increases with depth','Dams &amp; the leaking-bottle experiment'],
-   warn:'Winds, storms and cyclones (6.2 onwards) are not in this exam.'},
+   tags:['P = F / A','Pascal (Pa)','Area and pressure','Sharp edges &amp; broad straps','Liquid pressure in all directions','Pressure increases with depth','Dams &amp; the leaking-bottle experiment']},
   {n:7, key:'c7', name:'Particulate Nature of Matter', sub:'Particles, states and change',
    blurb:'Matter made of moving particles with space between them; diffusion; how the three states differ; melting, boiling, evaporation, condensation and sublimation; evaporation as a cooling process.',
    tags:['Particles of matter','Interparticle space &amp; force','Diffusion','Brownian motion','Solid &middot; liquid &middot; gas','Change of state','Melting &amp; boiling point','Evaporation &amp; cooling','Sublimation','Kelvin scale']}
@@ -1157,10 +1156,9 @@ const LEARN = {
     "Evaporation happens only at the surface, at any temperature, and cools what is left behind. It speeds up with heat, wind, surface area and dry air. Kelvin: K = &deg;C + 273."]}
 };
 
-/* The seven Curiosity chapters that are NOT in the September paper. They now
-   carry the same depth of notes as the examinable six, and a question bank of
-   their own, so the whole book is covered rather than just the exam.
-   Numbering follows NCERT Curiosity: 1, then 8 to 13. */
+/* The other seven Curiosity chapters. They carry the same depth of notes as
+   the six above and a question bank of their own, so the whole book is
+   covered. Numbering follows NCERT Curiosity: 1, then 8 to 13. */
 const BEYOND = {
   science:[
 {n:1, title:"Exploring the Investigative World of Science", sub:"How an investigation actually works", hue:'var(--c7)', art:'scope',
@@ -3746,12 +3744,26 @@ function makePaper(){
 
   /* The paper says which chapters it covers, and it has to say the ones it
      actually drew from. The line was the literal "Chapters 2, 3, 4, 5, 6.1
-     and 7", Science's September set, printed on every subject's paper. */
-  const covered = subj().chapters.filter(c => c.bank && (!set || set.has(c.n)));
+     and 7", Science's September set, printed on every subject's paper.
+
+     Two further faults, reachable only once the September fallback was gone,
+     because until then Science's set was six chapters and never collapsed.
+     SUBJECTS.sci.chapters is CHAPTERS (2 to 7) followed by BEYOND.science
+     (1, then 8 to 13), so the array is not in numeric order and a first-to-last
+     range printed "Chapters 2 to 13" over a paper that does draw from chapter 1.
+     And the collapse had no label guard, so it would have hidden the 6.1 that
+     chapter 6 is scoped to, which is the trap the worksheet's own line records. */
+  const everyBank = subj().chapters.filter(c => c.bank);
+  const covered = everyBank.filter(c => !set || set.has(c.n)).slice().sort((a, b) => a.n - b.n);
   const nums = covered.map(chapLabel);
+  const contiguous = covered.length > 1
+    && covered[covered.length - 1].n - covered[0].n === covered.length - 1;
   const sub = nums.length === 0 ? 'No chapters with questions yet'
             : nums.length === 1 ? 'Chapter ' + nums[0]
-            : nums.length > 8 ? `Chapters ${nums[0]} to ${nums[nums.length - 1]}`
+            : nums.length === everyBank.length ? 'All chapters'
+            : (nums.length > 8 && contiguous
+               && covered.every(c => chapLabel(c) === String(c.n)))
+              ? `Chapters ${nums[0]} to ${nums[nums.length - 1]}`
             : 'Chapters ' + list(nums);
 
   const sections = [
@@ -5686,6 +5698,203 @@ const HIN_SKT_BANK = [
  e:'Both are true and the reason does not explain the assertion. The count says how many words are on the list; what makes one an उपसर्ग is standing beside a क्रिया (उपसर्गाः क्रियायोगे, 1.4.59). Away from a verb the same syllable is something else, which is why the meaning is asked for with the whole word rather than for प्र on its own.'},
 ];
 BANK.push(...HIN_SKT_BANK);
+
+/* Every Hindi chapter and eighteen of the nineteen Sanskrit chapters offered
+   fewer than eighteen questions, which is the floor the other five subjects
+   already meet. These seventy-two bring them to it: a third written answer in
+   the first two Hindi chapters, a match in the Hindi and Sanskrit chapters
+   that had none, and the fill, true-or-false and written answers the grammar
+   chapters were short of. No native speaker has read them. */
+const FLOOR_BANK = [
+/* Hindi literature: one each, chapters 1 to 10. */
+{s:'hin',c:1,t:'short',m:3,
+ q:'कविता के अनुसार देशप्रेम में गर्व और प्रतिरोध, दोनों किस प्रकार साथ आते हैं? उदाहरण सहित लिखिए ।',
+ a:'कविता में <b>&lsquo;अन्यायी का अपमान&rsquo;</b> और <b>&lsquo;माता का मान&rsquo;</b> साथ-साथ आते हैं। माता का मान गर्व है और अन्यायी का अपमान प्रतिरोध, और कवि दोनों को एक ही साँस में रखते हैं। उनके लिए देशप्रेम केवल अपने देश से प्रेम करना नहीं है, अन्याय के सामने खड़े होना भी है। खादी भी इसी दोहरे भाव का प्रतीक है: उसके रेशे-रेशे में अपनों का स्नेह है, और विदेशी वस्त्र के अस्वीकार का तेवर भी। उत्तर लिखते समय दोनों पक्ष अलग-अलग लिखिए, केवल प्रेम लिख देने से कविता आधी रह जाती है।'},
+{s:'hin',c:2,t:'short',m:3,
+ q:'इस कहानी में हास्य किन-किन बातों से उत्पन्न होता है? तीन उदाहरण देकर लिखिए ।',
+ a:'पहला, पिताजी का अतिशयोक्तिपूर्ण कथन कि पहाड़ियों-घाटियों से उड़ता हर पक्षी सीधे उन्हीं के घर का पता लिखवाकर आता है। दूसरा, घर के बीसियों चूहे, जिनमें एक अँगीठी के पीछे बैठता है और दूसरा बाथरूम की टंकी पर, और रात-भर धमाचौकड़ी मचती है। तीसरा, घर को <b>सराय</b> कहना, जिसमें असली मालिक पक्षी हैं और मनुष्य किरायेदार। हास्य पिताजी की झुँझलाहट से बनता है, पर ध्यान रखिए कि कहानी उनका उपहास नहीं करती; अंत में वह सह-अस्तित्व के प्रश्न पर पहुँच जाती है।'},
+{s:'hin',c:3,t:'match',q:'मिलाइए: पाठ का अंश और उसका परिचय ।',
+ pairs:[['दुष्यंत कुमार','&lsquo;जा, तेरे स्वप्न बड़े हों&rsquo; कविता के रचयिता'],['डॉ. ए.पी.जे. अब्दुल कलाम','पाठ के साथ दिए गद्यांश के लेखक'],['लंबी छलाँग','वह उपलब्धि जिसका मानवता को इंतज़ार था'],['बड़े स्वप्न','कवि का दिया हुआ आशीर्वाद']],
+ e:'The chapter is a poem and a prose passage with one theme between them. Read the two together, because the paper can ask for their shared भाव.'},
+{s:'hin',c:4,t:'match',q:'मिलाइए: पाठ से जुड़ी बात और उसका परिचय ।',
+ pairs:[['भारतेंदु हरिश्चंद्र','पत्र के लेखक, आधुनिक हिंदी के जनक'],['कविवचनसुधा संपादक','वह व्यक्ति जिन्हें पत्र संबोधित है'],['हरिद्वार','वह स्थान जहाँ का समाचार पत्र में लिखा गया है'],['अंधेर नगरी','भारतेंदु का वह नाटक जिसकी ओर खोजबीन ले जाती है']],
+ e:'For a letter the paper asks four things: who wrote it, to whom, from where, and how it opens and closes. Note all four while reading.'},
+{s:'hin',c:5,t:'match',q:'मिलाइए: पाठ की वस्तु और उसका परिचय ।',
+ pairs:[['साँच बराबर तप नहीं','कबीर का वह दोहा जो सत्य को सबसे बड़ा तप कहता है'],['सधुक्कड़ी','कबीर की मिली-जुली, सीधी-सादी भाषा'],['कदम मिलाकर चलना होगा','अटल बिहारी वाजपेयी की कविता'],['दोहा','दो पंक्तियों का वह छंद जिसका अर्थ, भाव और संदेश पूछा जाता है']],
+ e:'The chapter does not stop at Kabir. Both pieces can be asked together, so revise them as one chapter.'},
+{s:'hin',c:6,t:'match',q:'मिलाइए: कहानी की वस्तु और उसका परिचय ।',
+ pairs:[['माधवराव सप्रे','इस कहानी के लेखक'],['वृद्धा की झोंपड़ी','महल के पास बनी वह जगह जिस पर कहानी टिकी है'],['एक टोकरी भर मिट्टी','वह मार्मिक प्रसंग जहाँ पाठक की सहानुभूति पलटती है'],['हितोपदेश','वह ग्रन्थ जिसकी ओर पुस्तक आगे संकेत करती है']],
+ e:'Mark the turning point while you read. The question on the मार्मिक प्रसंग is asking for exactly that moment.'},
+{s:'hin',c:7,t:'match',q:'मिलाइए: कविता से जुड़ी बात और उसका परिचय ।',
+ pairs:[['महादेवी वर्मा','इस कविता की रचयिता'],['छायावाद','वह काव्यधारा जिसकी वे प्रमुख कवयित्री हैं'],['&lsquo;मत बाँधो&rsquo;','वह पुकार जो कविता में बार-बार लौटती है'],['गिल्लू','महादेवी की वह प्रसिद्ध रचना जिसकी ओर पुस्तक ले जाती है']],
+ e:'Her language is soft and her insistence is firm. That contrast is what the paper asks about.'},
+{s:'hin',c:8,t:'match',q:'मिलाइए: एकांकी से जुड़ी बात और उसका परिचय ।',
+ pairs:[['एकांकी','एक दृश्य, थोड़े पात्र, एक स्थिति और शीघ्र समापन वाली विधा'],['मंच-निर्देश','स्थान और समय बताने वाला वह अंश जो संवाद नहीं है'],['&lsquo;मान न मान मैं तेरा मेहमान&rsquo;','वह कहावत जो इस एकांकी की स्थिति का सार है'],['अतिथिदेवो भव','आतिथ्य की वह परंपरा जिस पर पुस्तक चर्चा कराती है']],
+ e:'In a one-act play the stage directions are part of the text. The heat and the hour cause the irritation, and no line of dialogue says so.'},
+{s:'hin',c:9,t:'match',q:'मिलाइए: कविता से जुड़ी बात और उसका परिचय ।',
+ pairs:[['गिरिजा कुमार माथुर','इस कविता के रचयिता'],['&lsquo;दो व्यक्ति कमरे में, कमरे से छोटे&rsquo;','कविता की आरंभिक पंक्ति'],['उपमा और रूपक','कविता की तुलनाओं में प्रायः मिलने वाले अलंकार'],['कल्पना चावला','वह नाम जिसकी ओर पुस्तक अंतरिक्ष के प्रसंग में संकेत करती है']],
+ e:'Naming the अलंकार in a comparison earns a separate mark, so mark the comparisons as you read.'},
+{s:'hin',c:10,t:'match',q:'मिलाइए: पाठ से जुड़ी बात और उसका परिचय ।',
+ pairs:[['सुभाषचंद्र बोस','इस उद्बोधन के लेखक'],['मांडले जेल','वह स्थान जहाँ से ये पत्र लिखे गए'],['अनिलचंद्र विश्वास','वह व्यक्ति जिन्हें ये पत्र लिखे गए'],['उद्बोधन','जगाने के लिए लिखा गया वह संबोधन जो युवाओं के लिए है']],
+ e:'The circumstance is part of the answer: this call was written from prison, and the paper asks what the writer expects of the young.'},
+/* Hindi grammar: chapters 11 to 18. */
+{s:'hin',c:11,t:'fill',q:'संधि के नियम मूलतः ______ भाषा के हैं, इसलिए हिंदी में वे तत्सम शब्दों पर ही चलते हैं ।',a:['संस्कृत','संस्कृत भाषा'],
+ e:'Every example the chapter prints is a तत्सम word. Hindi words of its own do not take संधि; two of them joining is समास.'},
+{s:'hin',c:11,t:'tf',q:'तद्भव और देशज शब्दों में भी संधि होती है ।',a:false,
+ e:'संधि runs on तत्सम words only. घर and बाहर joining gives घरबाहर, which is समास, because no वर्ण changes.'},
+{s:'hin',c:11,t:'short',m:3,
+ q:'हिंदी में विसर्ग संधि के उदाहरण कम क्यों मिलते हैं? उदाहरण सहित समझाइए ।',
+ a:'विसर्ग हिंदी की अपनी ध्वनि नहीं है। वह संस्कृत से आए तत्सम शब्दों के साथ ही आता है, इसलिए विसर्ग संधि के उदाहरण भी उन्हीं शब्दों में मिलते हैं, जैसे <b>निः + बल = निर्बल</b>, <b>दुः + जन = दुर्जन</b> और <b>मनः + रथ = मनोरथ</b>। हिंदी के अपने शब्दों में विसर्ग कहीं नहीं आता, इसलिए वहाँ विसर्ग संधि का प्रश्न ही नहीं उठता। परीक्षा में विसर्ग संधि के उदाहरण सदा तत्सम शब्दों से ही दीजिए।'},
+{s:'hin',c:12,t:'mcq',q:'समास का भेद किस आधार पर तय होता है?',
+ o:['विग्रह के आधार पर, अर्थात् समस्त पद को खोलने पर जो अर्थ निकलता है','समस्त पद में पदों की संख्या के आधार पर','पहले पद के लिंग के आधार पर','समस्त पद की लंबाई के आधार पर'],a:0,
+ e:'The भेद lives in the विग्रह, never in the compound itself. Open the word first, then name the kind.'},
+{s:'hin',c:12,t:'fill',q:'&lsquo;नीलकंठ&rsquo; का विग्रह &lsquo;नीला है जो कंठ&rsquo; करने पर वह ______ समास होगा ।',a:['कर्मधारय'],
+ e:'Here the compound names the thing it describes, a blue throat, so it is कर्मधारय.'},
+{s:'hin',c:12,t:'fill',q:'&lsquo;नीलकंठ&rsquo; का विग्रह &lsquo;नीला है कंठ जिसका, अर्थात् शिव&rsquo; करने पर वह ______ समास होगा ।',a:['बहुव्रीहि'],
+ e:'Here the compound names somebody outside itself, Shiva, so it is बहुव्रीहि. One word, two readings, two भेद.'},
+{s:'hin',c:12,t:'tf',q:'द्विगु समास कर्मधारय से पूरी तरह अलग एक स्वतंत्र भेद है ।',a:false,
+ e:'द्विगु is a कर्मधारय whose first word is a numeral. That is why the two are confused so often.'},
+{s:'hin',c:12,t:'short',m:3,
+ q:'द्विगु और कर्मधारय में भ्रम क्यों होता है? उदाहरण सहित लिखिए ।',
+ a:'भ्रम इसलिए होता है कि द्विगु कोई पूरी तरह स्वतंत्र भेद नहीं है। वह कर्मधारय ही है, जिसके पहले पद में संख्यावाचक शब्द लगा होता है, जैसे <b>नवरात्र</b>, अर्थात् नौ रात्रियों का समूह, और <b>त्रिभुज</b>, अर्थात् तीन भुजाओं वाला। कर्मधारय में पहला पद विशेषण होता है और दूसरा विशेष्य; संख्या भी एक प्रकार का विशेषण ही है। इसलिए पहचान का नियम यह रखिए: पहला पद संख्यावाचक हो तो द्विगु लिखिए, अन्य विशेषण हो तो कर्मधारय।'},
+{s:'hin',c:13,t:'mcq',q:'उपमा अलंकार के चार अंग कौन-से हैं?',
+ o:['उपमेय, उपमान, वाचक शब्द और साधारण धर्म','उपमेय, उपमान, यमक और श्लेष','उपमेय, रूपक, वाचक शब्द और अनुप्रास','उपमान, प्रतीक, बिंब और रस'],a:0,
+ e:'The paper asks for all four by name. The one most often forgotten is साधारण धर्म, the quality the two share.'},
+{s:'hin',c:13,t:'fill',q:'&lsquo;मुख चंद्रमा के समान सुंदर है&rsquo; में &lsquo;सुंदर&rsquo; उपमा का ______ अंग है ।',a:['साधारण धर्म'],
+ e:'मुख is the उपमेय, चंद्रमा the उपमान, समान the वाचक शब्द and सुंदर the quality both share.'},
+{s:'hin',c:13,t:'fill',q:'&lsquo;कनक कनक ते सौ गुनी&rsquo; में पहला &lsquo;कनक&rsquo; धतूरा है और दूसरा ______ है ।',a:['सोना','स्वर्ण'],
+ e:'The यमक example is printed everywhere without this gloss, and the gloss is the whole answer: the same word twice, in two senses.'},
+{s:'hin',c:13,t:'tf',q:'किसी एक पंक्ति में एक ही अलंकार हो सकता है ।',a:false,
+ e:'A line can carry more than one. Naming only one is a habit the one-name drill teaches.'},
+{s:'hin',c:13,t:'short',m:3,
+ q:'&lsquo;चारु चंद्र की चंचल किरणें, खेल रही हैं जल थल में&rsquo; में कौन-कौन से अलंकार हैं? कारण सहित लिखिए ।',
+ a:'इस पंक्ति में कम से कम दो अलंकार हैं। पहला <b>अनुप्रास</b>, क्योंकि &lsquo;चारु&rsquo;, &lsquo;चंद्र&rsquo; और &lsquo;चंचल&rsquo; में &lsquo;च&rsquo; वर्ण की आवृत्ति है। दूसरा <b>मानवीकरण</b>, क्योंकि किरणों का खेलना मनुष्य का काम है और वह किरणों पर आरोपित किया गया है। पुस्तक में यह पंक्ति प्रायः केवल अनुप्रास के उदाहरण के रूप में छपती है, पर दूसरा अलंकार उसी पंक्ति में उपस्थित है। उत्तर लिखते समय जितने अलंकार दिखें, सबका नाम और कारण लिखिए।'},
+{s:'hin',c:14,t:'mcq',q:'&lsquo;लड़की ने रोटियाँ खाईं&rsquo; में क्रिया किसके अनुसार चली है?',
+ o:['कर्म के अनुसार, अर्थात् रोटियाँ के अनुसार','कर्ता के अनुसार, अर्थात् लड़की के अनुसार','न कर्ता के अनुसार, न कर्म के अनुसार','वाक्य के काल के अनुसार'],a:0,
+ e:'Where ने appears, the verb agrees with the कर्म. खाईं is feminine plural because रोटियाँ is.'},
+{s:'hin',c:14,t:'fill',q:'&lsquo;ने&rsquo; केवल ______ क्रिया के साथ आता है, वह भी बीती हुई पूरी क्रिया में ।',a:['सकर्मक'],
+ e:'An intransitive verb takes no ने: वह सोया, never उसने सोया.'},
+{s:'hin',c:14,t:'fill',q:'बोलना, लाना, भूलना और ______ सकर्मक होते हुए भी &lsquo;ने&rsquo; नहीं लेते ।',a:['समझना'],
+ e:'The chapter does not list these exceptions, and the paper asks for them.'},
+{s:'hin',c:14,t:'tf',q:'नहाना, छींकना और खाँसना अकर्मक होते हुए भी &lsquo;ने&rsquo; ले सकते हैं ।',a:true,
+ e:'These four are the exceptions in the other direction. The rule is a pattern, not a law.'},
+{s:'hin',c:14,t:'short',m:3,
+ q:'&lsquo;मैंने किताब पढ़ा&rsquo; में क्या त्रुटि है? शुद्ध वाक्य लिखकर नियम समझाइए ।',
+ a:'शुद्ध वाक्य है <b>मैंने किताब पढ़ी</b>। त्रुटि क्रिया के मेल में है। जहाँ &lsquo;ने&rsquo; आता है, वहाँ क्रिया कर्ता के अनुसार नहीं, कर्म के अनुसार चलती है, और यहाँ कर्म &lsquo;किताब&rsquo; स्त्रीलिंग है, इसलिए क्रिया भी स्त्रीलिंग होगी। यदि कर्म के साथ &lsquo;को&rsquo; लगा हो, तो क्रिया न कर्ता के अनुसार चलती है न कर्म के अनुसार, और सदा पुल्लिंग एकवचन में रहती है, जैसे <b>मैंने किताब को पढ़ा</b>। इसी कारण &lsquo;ने&rsquo; का प्रयोग देखते ही पहले कर्म देखिए, फिर क्रिया लिखिए।'},
+{s:'hin',c:15,t:'mcq',q:'&lsquo;वह खाता है&rsquo;, &lsquo;वह खा रहा है&rsquo; और &lsquo;वह खा चुका है&rsquo;, ये तीनों किस काल के रूप हैं?',
+ o:['तीनों वर्तमान काल के','पहला वर्तमान, दूसरा भविष्य, तीसरा भूत','पहला वर्तमान, शेष दोनों भूत','तीनों भिन्न-भिन्न कालों के'],a:0,
+ e:'All three are present. What differs between them is aspect, not time.'},
+{s:'hin',c:15,t:'fill',q:'काल समय बताता है और ______ यह बताता है कि क्रिया आदत है, चल रही है या पूरी हो चुकी है ।',a:['पक्ष'],
+ e:'Three tenses crossed with three aspects give the many भेद the chapter lists.'},
+{s:'hin',c:15,t:'fill',q:'काल बदलते समय प्रायः ______ क्रिया बदलती है, मूल क्रिया का रूप वही रहता है ।',a:['सहायक'],
+ e:'वह खा रहा है to वह खा रहा था: खा रहा stays, है becomes था.'},
+{s:'hin',c:15,t:'tf',q:'भूतकाल के छह भेद छह अलग-अलग काल हैं ।',a:false,
+ e:'They are one tense crossed with aspect and mood. Counting them as six tenses is the common error.'},
+{s:'hin',c:15,t:'short',m:3,
+ q:'काल-परिवर्तन के प्रश्न में क्या बदलता है और क्या वही रहता है? उदाहरण सहित लिखिए ।',
+ a:'बदलती है सहायक क्रिया, और वही रहता है पक्ष का रूप। <b>वह खा रहा है</b> को भूतकाल में ले जाइए तो <b>वह खा रहा था</b> बनेगा: &lsquo;खा रहा&rsquo; ज्यों का त्यों रहा, केवल &lsquo;है&rsquo; की जगह &lsquo;था&rsquo; आया। इसी प्रकार भविष्य में <b>वह खा रहा होगा</b> बनेगा। यही कारण है कि काल और पक्ष को अलग-अलग समझना आवश्यक है; जो विद्यार्थी पक्ष को भी काल मान लेता है, वह काल बदलते समय पूरी क्रिया बदल देता है और उत्तर गलत हो जाता है।'},
+{s:'hin',c:16,t:'mcq',q:'&lsquo;लड़कपन&rsquo; शब्द किससे बना है?',
+ o:['लड़का + पन','लड़क + पन, जहाँ &lsquo;लड़क&rsquo; कोई स्वतंत्र शब्द है','लड़ + कपन','लड़का + कपन'],a:0,
+ e:'The root changes shape when the प्रत्यय joins, so लड़का is not visible in लड़कपन.'},
+{s:'hin',c:16,t:'mcq',q:'&lsquo;अनुशासन&rsquo; में &lsquo;अनु&rsquo; उपसर्ग का अर्थ क्या है?',
+ o:['पीछे, अनुसार','नहीं, निषेध','बुरा, हीन','पार, आगे'],a:0,
+ e:'अन is Hindi and negates; अनु is Sanskrit and means after. One letter apart, opposite in sense.'},
+{s:'hin',c:16,t:'fill',q:'&lsquo;अपमान&rsquo; में &lsquo;मान&rsquo; शब्द से पहले लगा उपसर्ग ______ है ।',a:['अप'],
+ e:'अप carries the sense of bad or away, so मान, respect, becomes its opposite.'},
+{s:'hin',c:16,t:'fill',q:'&lsquo;अनपढ़&rsquo; में &lsquo;अन&rsquo; उपसर्ग ______ का अर्थ देता है ।',a:['निषेध','नहीं'],
+ e:'This is the Hindi अन, not the Sanskrit अनु.'},
+{s:'hin',c:16,t:'tf',q:'एक ही शब्द में उपसर्ग और प्रत्यय, दोनों नहीं लग सकते ।',a:false,
+ e:'अपमानित carries अप in front and इत behind, on the root मान.'},
+{s:'hin',c:16,t:'short',m:3,
+ q:'एक ही शब्द में उपसर्ग और प्रत्यय, दोनों कैसे लग सकते हैं? दो उदाहरण देकर समझाइए ।',
+ a:'उपसर्ग शब्द के आगे लगता है और प्रत्यय पीछे, इसलिए दोनों एक साथ लग सकते हैं और शब्द के अर्थ को दो ओर से मोड़ते हैं। <b>अपमानित</b> में आगे &lsquo;अप&rsquo; उपसर्ग है और पीछे &lsquo;इत&rsquo; प्रत्यय, मूल शब्द &lsquo;मान&rsquo; है। इसी प्रकार <b>अनुशासित</b> में आगे &lsquo;अनु&rsquo; और पीछे &lsquo;इत&rsquo; है। ऐसे शब्दों को तोड़ते समय पहले अंत से प्रत्यय हटाइए, फिर आरम्भ से उपसर्ग, और जो बचे वही मूल शब्द है।'},
+{s:'hin',c:17,t:'mcq',q:'मुहावरे और लोकोक्ति में भेद की असली कसौटी क्या है?',
+ o:['मुहावरा एक काम या दशा का नाम देता है, लोकोक्ति कोई सामान्य सत्य कहती है','मुहावरा छोटा होता है, लोकोक्ति बड़ी','मुहावरा गद्य में आता है, लोकोक्ति केवल कविता में','मुहावरे का अर्थ सीधा होता है, लोकोक्ति का लाक्षणिक'],a:0,
+ e:'Length is not the test. A मुहावरा names one act or state; a लोकोक्ति states a general truth.'},
+{s:'hin',c:17,t:'fill',q:'&lsquo;लोहे के चने चबाना&rsquo; एक ______ है, क्योंकि वह एक ही काम का नाम देता है ।',a:['मुहावरा'],
+ e:'It names one act, doing something very hard, and bends into a sentence: उन्हें लोहे के चने चबाने पड़े.'},
+{s:'hin',c:17,t:'fill',q:'लोकोक्ति वाक्य में प्रायः ज्यों की त्यों ______ की जाती है, उसका रूप नहीं बदलता ।',a:['उद्धृत'],
+ e:'A लोकोक्ति is quoted whole as a remark on the situation. A मुहावरा has to be bent into the sentence.'},
+{s:'hin',c:17,t:'tf',q:'जो वाक्यांश लंबा हो वह लोकोक्ति है और जो छोटा हो वह मुहावरा ।',a:false,
+ e:'Length is a habit, not the rule. अंधे के हाथ बटेर लगना is long and is a मुहावरा.'},
+{s:'hin',c:17,t:'short',m:3,
+ q:'परीक्षा में मुहावरे और लोकोक्ति, दोनों के लिए एक ही निर्देश &lsquo;वाक्य में प्रयोग कीजिए&rsquo; आता है । दोनों का प्रयोग किस प्रकार भिन्न होगा?',
+ a:'मुहावरे को वाक्य में मोड़ना पड़ता है। &lsquo;लोहे के चने चबाना&rsquo; को वाक्य में लाने पर वह <b>विरोधियों को लोहे के चने चबाने पड़े</b> बनेगा: क्रिया का रूप वाक्य के अनुसार बदल गया। लोकोक्ति ज्यों की त्यों उद्धृत होती है और किसी स्थिति पर टिप्पणी की तरह आती है, जैसे <b>काम देखकर उसने कहा, &lsquo;अब पछताए होत क्या&rsquo;</b>। इसलिए एक ही निर्देश के नीचे दोनों के उत्तर एक जैसे नहीं लिखे जा सकते; पहले देखिए कि दिया हुआ वाक्यांश एक काम का नाम दे रहा है या कोई सामान्य नियम कह रहा है।'},
+{s:'hin',c:18,t:'fill',q:'पर्यायवाची शब्द अर्थ में निकट होते हैं, पर हर जगह एक दूसरे के ______ नहीं होते ।',a:['स्थानापन्न','पर्याय'],
+ e:'जल and नीर both mean water, and nobody asks for नीर at a table.'},
+{s:'hin',c:18,t:'tf',q:'आलय, गृह और सदन तीनों हर वाक्य में एक दूसरे की जगह रखे जा सकते हैं ।',a:false,
+ e:'In modern Hindi आलय is almost always bound inside a compound: विद्यालय, देवालय.'},
+{s:'hin',c:18,t:'short',m:3,
+ q:'&lsquo;आलय&rsquo; शब्द का प्रयोग गृह और सदन से किस प्रकार भिन्न है? उदाहरण सहित लिखिए ।',
+ a:'तीनों का अर्थ घर है, पर प्रयोग एक जैसा नहीं। आधुनिक हिंदी में <b>आलय</b> प्रायः समास के भीतर ही मिलता है, जैसे विद्यालय, देवालय और हिमालय; अकेला &lsquo;आलय&rsquo; किसी के घर के लिए नहीं कहा जाता। <b>गृह</b> और <b>सदन</b> स्वतंत्र रूप से भी चल जाते हैं, जैसे गृह-प्रवेश और सदन में चर्चा। इसलिए पर्यायवाची की सूची याद करते समय यह भी देखिए कि कौन-सा शब्द अकेला खड़ा हो सकता है और कौन-सा केवल समास में।'},
+/* Sanskrit: chapter 1, matches for 2 to 13, and grammar 15 to 19. */
+{s:'skt',c:1,t:'fill',q:'सुभाषित का अर्थ है ______ कहा हुआ, अर्थात् सुंदर और हितकर वचन ।',a:['सु','अच्छा','भली भाँति'],
+ e:'सु + भाषित। पाठ के श्लोक सूक्तिमञ्जरी, नीतिशतकम्, मनुस्मृति, शिशुपालवधम् और पञ्चतन्त्रम् से लिए गए हैं।'},
+{s:'skt',c:2,t:'match',q:'मेलयत: पाठ का अंश और उसका परिचय ।',
+ pairs:[['विष्णुशर्मा','पञ्चतन्त्र के रचयिता'],['काकोलूकीयम्','पञ्चतन्त्र का वह तन्त्र जिससे यह कथा ली गई है'],['बिलम्','वह गुफा या बिल जिसकी वाणी कथा का केंद्र है'],['लङ् लकारः','भूतकाल बताने वाला वह लकार जो कथा में बार-बार आता है']],
+ e:'पञ्चतन्त्र के पाँच तन्त्रों में से काकोलूकीयम् तीसरा है। कथा की क्रियाएँ प्रायः लङ् लकार में हैं।'},
+{s:'skt',c:3,t:'match',q:'मेलयत: संस्कृत शब्द और उसका अर्थ ।',
+ pairs:[['संगणकः','कम्प्यूटर'],['जालम्','इंटरनेट अथवा नेटवर्क'],['चलभाषः','मोबाइल फोन'],['विद्युत्पत्रम्','ईमेल']],
+ e:'डिजीभारतम् निबन्धात्मक पाठ है, और उसकी शब्दावली ही प्रश्न-पत्र में पूछी जाती है।'},
+{s:'skt',c:4,t:'match',q:'मेलयत: गीत से जुड़ी बात और उसका परिचय ।',
+ pairs:[['श्रीधरभास्करः वर्णेकरः','इस गीत के रचयिता'],['सदैव पुरतो निधेहि चरणम्','सदा आगे ही पैर रखो'],['जागरणम्','वह भाव जिसे गीत जगाना चाहता है'],['कर्मठता','परिश्रम में लगे रहने का वह गुण जिसका गीत आह्वान करता है']],
+ e:'गीत का शीर्षक ही उसका संदेश है। परिचय और अर्थ, दोनों पूछे जाते हैं।'},
+{s:'skt',c:5,t:'match',q:'मेलयत: कथा से जुड़ी बात और उसका परिचय ।',
+ pairs:[['डिण्डोरी','मध्यप्रदेश का वह स्थान जिससे यह लोककथा आई है'],['चञ्चलः','कथा के व्याध का नाम'],['कण्टकेनैव कण्टकम्','काँटे से ही काँटा निकाला जाता है'],['प्रत्युत्पन्नमतित्वम्','संकट में तुरंत उपाय सूझने का गुण']],
+ e:'शीर्षक का अर्थ और कथा का सार, दोनों एक ही बात कहते हैं।'},
+{s:'skt',c:6,t:'match',q:'मेलयत: पाठ से जुड़ी बात और उसका परिचय ।',
+ pairs:[['गृहं शून्यं सुतां विना','बेटी के बिना घर सूना है'],['संवादात्मकः पाठः','पाठ की वह विधा जिसमें वह लिखा गया है'],['कन्याशिक्षा','पाठ का मुख्य विषय'],['भेदभावः','वह भाव जिसका पाठ विरोध करता है']],
+ e:'यह पाठ संवाद के रूप में है, इसलिए पात्रों के कथन उद्धृत करके उत्तर लिखना चाहिए।'},
+{s:'skt',c:7,t:'match',q:'मेलयत: कविता से जुड़ी बात और उसका परिचय ।',
+ pairs:[['डॉ. रमाकान्तः शुक्लः','इस कविता के रचयिता'],['भारतजनताऽहम्','मैं भारत की जनता हूँ'],['उत्तमपुरुषः','वह पुरुष जिसमें पूरी कविता कही गई है'],['कौशलानि','वे गुण और कलाएँ जिनकी कविता में गणना है']],
+ e:'कविता उत्तम पुरुष में है, अर्थात् जनता स्वयं बोल रही है। यही उसकी विशेषता है।'},
+{s:'skt',c:8,t:'match',q:'मेलयत: पाठ से जुड़ी बात और उसका परिचय ।',
+ pairs:[['अनुपमः मिश्रः','&lsquo;आज भी खरे हैं तालाब&rsquo; के लेखक'],['गजधरः','तालाब बनाने वाला वह शिल्पी जिसका पाठ में वर्णन है'],['तडागः','तालाब के लिए प्रयुक्त संस्कृत शब्द'],['जलसंरक्षणम्','पाठ का मुख्य विषय']],
+ e:'पाठ अनुपम मिश्र की पुस्तक पर आधारित है, और प्रश्न प्रायः लेखक तथा विषय, दोनों पर आते हैं।'},
+{s:'skt',c:9,t:'match',q:'मेलयत: पाठ से जुड़ी बात और उसका परिचय ।',
+ pairs:[['सप्तभगिन्यः','उत्तर-पूर्व के सात राज्यों के लिए प्रयुक्त नाम'],['सिक्किमम्','वह राज्य जिसकी गणना इन सात में नहीं होती'],['प्राकृतिकसौन्दर्यम्','पाठ में वर्णित वह विशेषता जो इस क्षेत्र की पहचान है'],['सांस्कृतिकं वैशिष्ट्यम्','भाषा, वेश और परंपरा की वह भिन्नता जिसका पाठ उल्लेख करता है']],
+ e:'सात बहनें अरुणाचल प्रदेश, असम, मणिपुर, मेघालय, मिजोरम, नागालैण्ड और त्रिपुरा हैं। सिक्किम इनसे अलग गिना जाता है।'},
+{s:'skt',c:10,t:'match',q:'मेलयत: पाठ से जुड़ी बात और उसका परिचय ।',
+ pairs:[['नीतिनवनीतम्','नीति का नवनीत, अर्थात् मक्खन'],['मनुस्मृतिः','वह ग्रन्थ जिससे इस पाठ के श्लोक लिए गए हैं'],['अभिवादनशीलः','वह व्यक्ति जो बड़ों का अभिवादन करता है'],['सदाचारः','पाठ का मुख्य विषय']],
+ e:'नवनीत का अर्थ मक्खन है, अर्थात् नीति का सार। श्लोक मनुस्मृति से हैं।'},
+{s:'skt',c:11,t:'match',q:'मेलयत: पाठ से जुड़ी बात और उसका परिचय ।',
+ pairs:[['सावित्री बाई फुले','वह व्यक्तित्व जिसका यह जीवनचरित है'],['जीवनचरितम्','पाठ की विधा'],['स्त्रीशिक्षा','वह कार्य जिसके लिए वे जानी जाती हैं'],['विरोधः','वह कठिनाई जिसका उन्हें अपने कार्य में सामना करना पड़ा']],
+ e:'जीवनचरित में तिथि, स्थान और कार्य, तीनों पूछे जाते हैं। उत्तर में तीनों लिखिए।'},
+{s:'skt',c:12,t:'match',q:'मेलयत: पाठ से जुड़ी बात और उसका परिचय ।',
+ pairs:[['कः रक्षति कः रक्षितः','कौन रक्षा करता है और कौन रक्षित है'],['संवादात्मकः पाठः','पाठ की विधा'],['वृक्षारोपणम्','पेड़ लगाने का वह कार्य जिसकी पाठ प्रेरणा देता है'],['पर्यावरणम्','पाठ का मुख्य विषय']],
+ e:'शीर्षक स्वयं प्रश्न है, और पाठ का उत्तर यह है कि जो प्रकृति की रक्षा करता है, प्रकृति उसकी रक्षा करती है।'},
+{s:'skt',c:13,t:'match',q:'मेलयत: गीत से जुड़ी बात और उसका परिचय ।',
+ pairs:[['डॉ. कृष्णचन्द्रः त्रिपाठी','इस गीत के रचयिता'],['क्षितौ राजते भारतस्वर्णभूमिः','पृथ्वी पर भारत की स्वर्णभूमि सुशोभित होती है'],['खाद्यान्नसम्पन्नता','गीत में वर्णित वह उपलब्धि जो अन्न से जुड़ी है'],['परमाणुशक्तिः','गीत में वर्णित वह आधुनिक उपलब्धि जो विज्ञान से जुड़ी है']],
+ e:'गीत भारत की प्राचीन और आधुनिक, दोनों उपलब्धियों की गणना करता है।'},
+{s:'skt',c:15,t:'fill',q:'&lsquo;अस्&rsquo; धातु का लट् लकार, प्रथम पुरुष, बहुवचन रूप ______ होता है ।',a:['सन्ति'],
+ e:'अस्ति, स्तः, सन्ति। यह धातु अनियमित है, इसलिए रूप याद करने ही पड़ते हैं।'},
+{s:'skt',c:16,t:'fill',q:'कुशल, निपुण और विश्वास के साथ प्रायः ______ विभक्ति आती है ।',a:['सप्तमी'],
+ e:'जैसे सः गणिते कुशलः। हिंदी में &lsquo;में&rsquo; लगाकर सोचने से यह सहज हो जाता है।'},
+{s:'skt',c:16,t:'fill',q:'सह, साकम्, सार्धम् के साथ तृतीया आती है, पर ______ के साथ भी तृतीया ही आती है ।',a:['अलम्','अलम','अलं'],
+ e:'अलं विवादेन, अर्थात् विवाद से बस। अलम् का यह प्रयोग प्रश्न-पत्र में बार-बार आता है।'},
+{s:'skt',c:16,t:'short',m:3,
+ q:'द्वितीया विभक्ति केवल कर्म में नहीं आती । दो अन्य प्रयोग उदाहरण सहित लिखिए ।',
+ a:'द्वितीया का सबसे सामान्य प्रयोग कर्म में है, जैसे <b>सः ग्रन्थं पठति</b>। पर वह और भी स्थानों पर आती है। पहला, <b>उभयतः, सर्वतः, परितः, अभितः, निकषा, विना</b> आदि अव्ययों के साथ, जैसे <b>ग्रामम् अभितः वृक्षाः सन्ति</b>, अर्थात् गाँव के चारों ओर वृक्ष हैं। दूसरा, निरंतर काल और मार्ग बताने में, जैसे <b>सः मासम् अपठत्</b>, अर्थात् वह महीने भर पढ़ता रहा, और <b>क्रोशं पर्वतः</b>। इसलिए द्वितीया देखते ही केवल कर्म मत खोजिए; पहले देखिए कि वाक्य में कोई ऐसा अव्यय या काल-मार्ग का अर्थ तो नहीं है।'},
+{s:'skt',c:17,t:'tf',q:'&lsquo;एक&rsquo; और &lsquo;एकम्&rsquo; के योग में &lsquo;अ + ए&rsquo; से &lsquo;ऐ&rsquo; बनता है, और यह वृद्धि सन्धि कहलाती है ।',a:true,
+ e:'सत्यम्। अ अथवा आ के बाद ए अथवा ऐ आने पर ऐ होता है, जैसे एक + एकम् = एकैकम्। यही वृद्धि सन्धि है।'},
+{s:'skt',c:18,t:'fill',q:'अस्सी के लिए संस्कृत संख्या ______ है ।',a:['अशीतिः','अशीति'],
+ e:'सप्ततिः सत्तर, अशीतिः अस्सी, नवतिः नब्बे, शतम् सौ।'},
+{s:'skt',c:18,t:'fill',q:'चैत्रः, वैशाखः, ज्येष्ठः के क्रम में बारहवाँ मास ______ है ।',a:['फाल्गुनः','फाल्गुन'],
+ e:'चैत्र से आरम्भ होकर फाल्गुन पर वर्ष पूरा होता है। क्रम पूछा जाता है, इसलिए गिनती याद रखिए।'},
+{s:'skt',c:18,t:'tf',q:'गुरुवासरः और बृहस्पतिवासरः, दोनों एक ही दिन के नाम हैं ।',a:true,
+ e:'सत्यम्। गुरु और बृहस्पति एक ही ग्रह के नाम हैं, इसलिए दोनों वासर-नाम चलते हैं।'},
+{s:'skt',c:18,t:'short',m:3,
+ q:'संस्कृत में समय कैसे पूछा और बताया जाता है? उदाहरण सहित लिखिए ।',
+ a:'पूछने का वाक्य है <b>अधुना कति वादनम्?</b>, अर्थात् इस समय कितने बजे हैं। उत्तर में संख्या के साथ &lsquo;वादनम्&rsquo; लगता है, जैसे <b>सप्त वादनम्</b>, अर्थात् सात बजे हैं। आधे घंटे के लिए <b>सार्ध</b> और पौने तथा सवा के लिए <b>पाद</b> शब्द जुड़ते हैं, जैसे <b>सार्धसप्त वादनम्</b>, अर्थात् साढ़े सात। ध्यान रखिए कि संख्या का रूप वही रहता है और &lsquo;वादनम्&rsquo; नपुंसकलिंग एकवचन में ही आता है।'},
+{s:'skt',c:19,t:'fill',q:'&lsquo;उपरि&rsquo; का विलोम अव्यय ______ है ।',a:['अधः','अध:'],
+ e:'उपरि ऊपर, अधः नीचे। दोनों अव्यय हैं, इसलिए इनका रूप कभी नहीं बदलता।'},
+{s:'skt',c:19,t:'tf',q:'एव और खलु अव्यय हैं, इसलिए लिंग, वचन और विभक्ति के अनुसार इनका रूप नहीं बदलता ।',a:true,
+ e:'सत्यम्। अव्यय का अर्थ ही है जिसका व्यय, अर्थात् परिवर्तन, न हो।'},
+{s:'skt',c:19,t:'short',m:3,
+ q:'&lsquo;हृ&rsquo; धातु में उपसर्ग लगने पर अर्थ किस प्रकार बदल जाता है? चार उदाहरण देकर लिखिए ।',
+ a:'उपसर्ग धातु के अर्थ को मोड़ देता है, और &lsquo;हृ&rsquo; इसका अच्छा उदाहरण है। <b>आ + हृ = आहृ</b>, अर्थात् लाना अथवा भोजन करना; <b>प्र + हृ = प्रहृ</b>, अर्थात् प्रहार करना; <b>सम् + हृ = संहृ</b>, अर्थात् समेटना अथवा नष्ट करना; और <b>वि + हृ = विहृ</b>, अर्थात् विहार करना या घूमना। एक ही धातु से आहार, प्रहार, संहार और विहार, चार भिन्न शब्द बनते हैं। इसीलिए शब्द का अर्थ निकालते समय पहले उपसर्ग अलग कीजिए, फिर धातु का मूल अर्थ देखिए।'},
+];
+BANK.push(...FLOOR_BANK);
 
 /* The ten मल्हार पाठ and the thirteen रुचिरा पाठ had notes and a mind map and
    no questions at all, because `bank` was set from `!c.lesson`.
@@ -9665,50 +9874,55 @@ const hasBank = (sub, n) => BANKED.has(sub + ':' + n);
 
 const SUBJECTS = {
   sci:{
-    id:'sci', name:'Science', book:'Curiosity', hasExam:true,
+    id:'sci', name:'Science', book:'Curiosity',
     chapters:[
-      ...CHAPTERS.map(c => ({key:'sci'+c.n, n:c.n, title:c.name, sub:c.sub, hue:hue(c.n),
-                             exam:true, bank:true, map:LEARN[c.n].map, mind:SCI_MIND[c.n],
+      ...CHAPTERS.map(c => ({key:'sci'+c.n, n:c.n, title:c.name, sub:c.sub, hue:hue(c.n), bank:true, map:LEARN[c.n].map, mind:SCI_MIND[c.n],
                              notes:LEARN[c.n].notes,
                              art:{2:'microbe',3:'heart',4:'bolt',5:'arrows',6:'press',7:'particles'}[c.n]})),
       ...BEYOND.science.map(c => ({key:'sci'+c.n, n:c.n, title:c.title, sub:c.sub,
-                             hue:c.hue, exam:false, bank:true, map:c.map, mind:SCI_MIND[c.n],
+                             hue:c.hue, bank:true, map:c.map, mind:SCI_MIND[c.n],
                              notes:c.notes, art:c.art}))
-    ]},
+    /* In chapter order. CHAPTERS holds 2 to 7 and BEYOND.science holds 1 and
+       then 8 to 13, so unsorted this list put chapter 1 between 7 and 8. That
+       read as deliberate while the Learn tab grouped the six September chapters
+       under one heading and the rest under another; with the grouping gone it
+       reads as a mistake, and every other subject is in numeric order. Nothing
+       keys on position here: a chapter's key is its own number. */
+    ].sort((a, b) => a.n - b.n)},
   eng:{
-    id:'eng', name:'English', book:'Grammar, usage and writing', publisher:null, hasExam:false,
+    id:'eng', name:'English', book:'Grammar, usage and writing', publisher:null,
     chapters:ENG.map(c => ({key:'eng'+c.n, n:c.n, title:c.title, sub:c.sub,
-                       hue:c.hue, exam:false, bank:true, map:c.map, mind:ENG_MIND[c.n],
+                       hue:c.hue, bank:true, map:c.map, mind:ENG_MIND[c.n],
                        notes:c.notes, art:c.art}))
   },
   sst:{
-    id:'sst', name:'Social Science', book:'Exploring Society: India and Beyond', hasExam:false,
+    id:'sst', name:'Social Science', book:'Exploring Society: India and Beyond',
     chapters:SST.map(c => ({key:'sst'+c.n, n:c.n, title:c.title, sub:c.sub,
-                       hue:c.hue, exam:false, bank:true, map:c.map, mind:SST_MIND[c.n],
+                       hue:c.hue, bank:true, map:c.map, mind:SST_MIND[c.n],
                        notes:c.notes, art:c.art}))
   },
   ct:{
-    id:'ct', name:'AI & Thinking', book:'CT &amp; AI Student Handbook', publisher:'CBSE', hasExam:false,
+    id:'ct', name:'AI & Thinking', book:'CT &amp; AI Student Handbook', publisher:'CBSE',
     chapters:CTAI.map(c => ({key:'ct'+c.n, n:c.n, title:c.title, sub:c.sub,
-                        hue:c.hue, exam:false, bank:true, map:c.map, mind:CT_MIND[c.n],
+                        hue:c.hue, bank:true, map:c.map, mind:CT_MIND[c.n],
                         notes:c.notes, art:c.art}))
   },
   hin:{
-    id:'hin', name:'Hindi', book:'\u092e\u0932\u094d\u0939\u093e\u0930 (Malhar)', hasExam:false, script:'deva',
+    id:'hin', name:'Hindi', book:'\u092e\u0932\u094d\u0939\u093e\u0930 (Malhar)', script:'deva',
     chapters:HIN.map((c,i) => ({key:'hin'+c.n, n:c.n, title:c.title, sub:c.sub,
-                           hue:HIN_HUES[i % HIN_HUES.length], exam:false, bank:hasBank('hin', c.n), lesson:!!c.lesson,
+                           hue:HIN_HUES[i % HIN_HUES.length], bank:hasBank('hin', c.n), lesson:!!c.lesson,
                            map:c.map, mind:HIN_MIND[c.n], notes:c.notes, art:HIN_ART[i]}))
   },
   skt:{
-    id:'skt', name:'Sanskrit', book:'\u0930\u0941\u091a\u093f\u0930\u093e \u092d\u093e\u0917 \u0969 (Ruchira 3)', hasExam:false, script:'deva',
+    id:'skt', name:'Sanskrit', book:'\u0930\u0941\u091a\u093f\u0930\u093e \u092d\u093e\u0917 \u0969 (Ruchira 3)', script:'deva',
     chapters:SKT.map((c,i) => ({key:'skt'+c.n, n:c.n, title:c.title, sub:c.sub,
-                           hue:SKT_HUES[i % SKT_HUES.length], exam:false, bank:hasBank('skt', c.n), lesson:!!c.lesson,
+                           hue:SKT_HUES[i % SKT_HUES.length], bank:hasBank('skt', c.n), lesson:!!c.lesson,
                            map:c.map, mind:SKT_MIND[c.n], notes:c.notes, art:SKT_ART[i]}))
   },
   math:{
-    id:'math', name:'Mathematics', book:'Ganita Prakash', hasExam:false,
+    id:'math', name:'Mathematics', book:'Ganita Prakash',
     chapters:MATHS.map((c,i) => ({key:'math'+c.n, n:c.n, title:c.title, sub:c.sub,
-                             hue:MATH_HUES[i % MATH_HUES.length], exam:false, bank:true,
+                             hue:MATH_HUES[i % MATH_HUES.length], bank:true,
                              map:c.map, mind:MATH_MIND[c.n], notes:c.notes,
                              art:['square','power','numerals','quad','primes','distrib','ratio',
                                   'percent','pythag','ratio','solids','graph','algebra','area'][i]}))
@@ -9717,18 +9931,20 @@ const SUBJECTS = {
 let subject = 'sci', examOnly = false;
 const subj = () => SUBJECTS[subject];
 
-/* What counts as "the exam chapters" for a subject. The next exam's ticked
-   syllabus if there is one, otherwise the September science set that was
-   hardcoded before exams were a thing, otherwise nothing. Null means there
-   is no syllabus to narrow to, which is not the same as an empty one. */
+/* What counts as "the exam chapters" for a subject: the next exam's ticked
+   syllabus, and nothing else. Null means there is no syllabus to narrow to,
+   which is not the same as an empty one.
+
+   Until 29 December 2026 this fell back to six hardcoded Science chapters,
+   the set of the September 2026 paper, whenever no exam was configured. That
+   paper was three months past and the fallback still grouped the Learn tab
+   around it, so a reader with no exam entered was shown last term's scope as
+   though it were the book's own shape. The Exams card is the only thing that
+   narrows anything now. */
 function examChapterSet(sub){
   sub = sub || subject;
   const e = nextExam(sub);
-  const fromExam = e ? sylChapters(e) : null;
-  if(fromExam) return fromExam;
-  const S = SUBJECTS[sub];
-  if(S && S.hasExam) return new Set(S.chapters.filter(c => c.exam).map(c => c.n));
-  return null;
+  return e ? sylChapters(e) : null;
 }
 function visibleChapters(){
   const cs = subj().chapters;
@@ -10018,7 +10234,7 @@ function renderLearn(){
   const rest = eSet ? cs.filter(c => !eSet.has(c.n)) : cs;
 
   const LEDE = {
-    sci:'Class VIII science, from the NCERT <em>Curiosity</em> textbook: all thirteen chapters. The six that were set in the September paper are grouped first, boiled down to what actually gets asked; the rest of the book follows, and every chapter has questions behind it.',
+    sci:'Class VIII science, from the NCERT <em>Curiosity</em> textbook: all thirteen chapters, each boiled down to what actually gets asked, and every chapter has questions behind it.',
     math:'Class VIII mathematics, from the NCERT <em>Ganita Prakash</em> textbook: all fourteen chapters across Part 1 and Part 2.',
     eng:'Class VIII English: grammar, usage, vocabulary and the writing formats. Deliberately not the reader: an MCQ on a poem tests whether you recognise the answer, not whether you can read or write about it. This is the half of the paper that drills, and it is the same whichever reader your school sets.',
     sst:'Class VIII Social Science, from the NCERT <em>Exploring Society: India and Beyond</em> textbook: both parts, fifteen chapters, spanning geography, history, civics, economics and heritage. Every chapter opens with a mind map. The notes follow the book, because the paper is set from the book. Where the book is wrong, thin, or handing you one side of an argument without saying so, a <b>Check the book</b> panel says what is actually the case, gives the source, and then says what to write in the exam anyway.',
@@ -10070,7 +10286,7 @@ function renderLearn(){
 
   const card = c => `<div class="syl" style="--hue:${c.hue}">
       ${doodle(c.art, c.hue)}
-      <p class="chapno">${c.n ? 'Chapter ' + c.n : 'Beyond the exam'}${c.exam && c.n === 6 ? ' &middot; 6.1 only' : ''}</p>
+      <p class="chapno">${c.n ? 'Chapter ' + c.n : 'Beyond the exam'}</p>
       <h3>${c.title}<span style="font-weight:600; color:var(--ink-3)">: ${c.sub}</span></h3>
       ${mindBlock(c, S.script === 'deva')}
       <ul style="margin:12px 0 0; padding-left:19px; display:flex; flex-direction:column; gap:9px">
@@ -10085,7 +10301,7 @@ function renderLearn(){
     : '';
 
   $('#learnList').innerHTML = (exam.length && rest.length)
-    ? section(eNext ? 'In the ' + examKindLabel(eNext.kind).toLowerCase() : 'Set in the September paper', exam)
+    ? section('In the ' + examKindLabel(eNext.kind).toLowerCase(), exam)
       + section('The rest of the book', rest)
     : cs.map(card).join('');
 

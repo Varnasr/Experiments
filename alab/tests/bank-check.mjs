@@ -216,6 +216,18 @@ const r = await p.evaluate((NO_WRITTEN) => {
          and that question only has enough questions behind it at the
          level of a subject. */
       if (!ar[k]) problems.push(`${id} ch${c.n}: offers practice and has no assertion and reason question`);
+      /* And a floor on how much practice a chapter offers at all.
+         Eighteen is not invented: on 29 December 2026 it was already the
+         lowest count in Science, Social Science and AI and Thinking, and
+         English and Maths sat at twenty, so five of the seven subjects
+         met it without being asked to. Hindi was under it in all
+         eighteen chapters and Sanskrit in eighteen of nineteen, so a
+         child revising a grammar chapter in either had two thirds of the
+         practice a Science chapter gave. Raising the floor means writing
+         questions in a language no native speaker here reads, which is
+         why it is a floor and not a target. */
+      if (perChapter[k] && perChapter[k] < 18)
+        problems.push(`${id} ch${c.n}: ${perChapter[k]} questions, under the floor of 18`);
     });
     /* And one for a subject with no chapter offering practice at all,
        which the per-chapter floor above cannot reach. */

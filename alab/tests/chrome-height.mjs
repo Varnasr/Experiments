@@ -98,11 +98,19 @@ ok(!m.segScrolls, 'the subject row wraps rather than scrolling sideways');
 ok(!m.sideways, 'the page itself does not scroll sideways');
 ok(!m.filterOnToday, 'the exam filter is not shown on Today, where it does nothing');
 
-/* It has to come back where it does something. */
+/* And not on Learn either, with no exam entered. Until 29 December 2026 this
+   asserted the opposite, and passed, because examChapterSet fell back to the
+   six Science chapters of the September 2026 paper whenever no exam was
+   configured: there was always a set to filter by, three months after the
+   paper. With the fallback gone the button has nothing to narrow and
+   refreshExamFilter hides it, which is the honest state. That it appears once
+   an exam IS configured is asserted in exam-syllabus.mjs, which seeds one;
+   seeding an exam here would change the countdown strip and so the header
+   height this suite exists to measure. */
 await p.click('#tab-learn');
 await p.waitForTimeout(200);
-ok(await p.evaluate(() => !document.querySelector('#examFilter').hidden),
-   'the exam filter returns on Learn');
+ok(await p.evaluate(() => document.querySelector('#examFilter').hidden),
+   'with no exam entered, the exam filter stays hidden on Learn too');
 
 /* Switching subject from the last pill still works and repaints the app. */
 await p.click('[data-subj="ct"]');

@@ -1803,13 +1803,107 @@ the assertion, the reason and four lettered options, in each one the answer key
 letter matches the option the answer index points at, and there are no page
 errors, no unrendered entities and no sideways scroll.
 
-**Measured in the same pass and deliberately left alone.** Hindi chapters 11 to
-18 hold 12 to 15 questions each and Sanskrit 16 to 19 hold 14 to 16, against a
-floor of 18 in every other subject. That is a difference in how much practice a
-chapter offers. It is a smaller thing than a form a child cannot meet, and
-closing it means 42 more Hindi questions and 14 more Sanskrit, none of which a
-native speaker has read. Whether to write them is the owner's decision.
+**Measured in the same pass, and the figure in the first count was wrong.** The
+note here said Hindi chapters 11 to 18 and Sanskrit 16 to 19 were thin, and put
+the cost of closing it at 42 Hindi questions and 14 Sanskrit. Both numbers were
+short. That count covered the grammar runs alone and was taken before the eight
+questions above were written, and the literature chapters were thin too: Hindi 1
+to 10 and Sanskrit 1 to 13, 15 and 17 all sat at exactly 17. Counted properly it
+is 47 and 25. The section below records what was written.
 
+
+## Hindi and Sanskrit offered two thirds of the practice every other subject did
+
+Counted off the running page on 29 December 2026, before this change: every one
+of Hindi's eighteen chapters held fewer than eighteen questions (ten at 17, the
+grammar chapters at 12 to 15), and eighteen of Sanskrit's nineteen did (thirteen
+at 17, the rest at 14 to 17). Eighteen is not invented. It was already the lowest
+count in Science, Social Science and AI and Thinking, and English and Maths sat
+at twenty, so five of the seven subjects met it without being asked to. A child
+revising a Hindi grammar chapter had about two thirds of the practice a Science
+chapter gave, and nothing said so.
+
+`FLOOR_BANK` closes it with **seventy-two** questions, 47 Hindi and 25 Sanskrit,
+which takes `BANK` from 1,886 to 1,958 and every chapter of every subject to 18
+or more. A third written answer in the first two Hindi chapters, a match in the
+Hindi and Sanskrit chapters that had none, and the fill, true-or-false and
+written answers the grammar chapters were short of. Explanations follow each
+subject's existing convention: English for Hindi, Devanagari for Sanskrit.
+**No native speaker has read them**, which is true of everything else written in
+either language here.
+
+**Fourteen of the planned questions restated a question already in the bank**,
+and were caught before any of them was written by reading every existing `fill`,
+`tf` and `short` stem for the chapters being added to. Among them: a hin11 fill
+on वर्ण परिवर्तन, a hin12 fill on द्विगु, a hin13 short on counting यमक against
+श्लेष, a hin18 short on पर्यायवाची not being substitutes, and a skt15 fill on
+गम् in लट्. Each was replaced with a question on a different point of the same
+chapter. **Read the existing stems first.** A duplicate passes every check in
+this repository, because it is a correct question.
+
+`bank-check.mjs` holds the floor per chapter, beside the written-answer and
+assertion-reason floors it already held, and there is no exemption table.
+Fault-injected twice: commenting out the push fails on 36 chapters, which is
+exactly the set that was under the floor, and deleting the single Sanskrit
+chapter 1 fill fails on that chapter alone.
+
+Verified in a browser with no page errors: every chapter of every subject at 18
+or more, Hindi all eighteen at exactly 18 and Sanskrit all nineteen at exactly
+18.
+
+## The app grouped every reader's Science around a paper three months past
+
+`examChapterSet()` fell back to six hardcoded Science chapters, the set of the
+September 2026 paper, whenever no exam was configured in the Exams card. So a
+reader who had entered nothing was shown last term's scope as though it were the
+book's own shape: the Learn tab grouped those six under one heading and the other
+seven under "Beyond the exam", the chapter cards carried a scope chip, and the
+exam filter sat in the header with a set to filter by in December. The owner
+asked for it removed on 29 December 2026.
+
+The Exams card is the only thing that narrows anything now. `examChapterSet`
+returns the next exam's ticked syllabus or null, `hasExam` and the per-chapter
+`exam` flag are gone from all seven subjects (both read nowhere), chapter 6's
+dead `warn` string is gone, and the Science lede says all thirteen chapters.
+
+**What was deliberately left in place.** Chapter 6 still says "Section 6.1 only:
+solids and liquids", because the notes genuinely cover only 6.1 and that
+subtitle tells a reader what is there. The Scope block still records that only
+6.1 was examinable in the September paper and that winds, storms and cyclones
+were not in it, which is honest past-tense history. The per-note `exam:` advice
+line inside `CHECK_DATA` is a note's own exam advice and is content.
+
+**Three defects the removal exposed, all of them live only because the fallback
+had been hiding them.** The Learn list put chapter 1 between 7 and 8, because
+`SUBJECTS.sci.chapters` is `CHAPTERS` (2 to 7) followed by `BEYOND.science` (1,
+then 8 to 13); the grouping had made that jump read as deliberate. The array is
+sorted by chapter number now, and nothing keys on position, because a chapter's
+key is its own number. The mock paper's chapter line took its range from the
+first and last of that unsorted array and printed "Chapters 2 to 13" over a paper
+that does draw from chapter 1. And that collapse had no label guard, so it would
+have hidden the 6.1 that chapter 6 is scoped to, which is the trap the
+worksheet's own line already records. The paper line now says "All chapters"
+when it covers the whole book, sorts before it ranges, and collapses only a
+contiguous run whose labels are all plain numbers. Fault-injected: restoring the
+unsorted unguarded range prints "Chapters 2 to 12" for a twelve-chapter syllabus
+that includes chapter 1, and making the whole-book line claim a range fails
+`exam-syllabus` on all seven subjects.
+
+**Two suites were pinning the old behaviour and now pin the new.**
+`chrome-height.mjs` asserted the exam filter "returns on Learn", which passed
+only because Science always had a set; with nothing entered there is nothing to
+narrow and `refreshExamFilter` hides the button, so the suite asserts that, and
+the other half, that it appears once an exam IS configured, moved to
+`exam-syllabus.mjs`, which already seeds one. Seeding an exam inside
+`chrome-height` would change the countdown strip and so the header height that
+suite exists to measure. `exam-syllabus.mjs` asserted that Science's paper line
+was the exam set and named 6.1; it now derives the expectation from
+`examChapterSet` itself, so a paper covering the whole book must say so and a
+paper covering a syllabus must reach that syllabus's last chapter.
+
+**Not changed, and worth knowing.** The Learn tab's chapno still falls back to
+"Beyond the exam" for a chapter with no number. It never renders, because every
+chapter in all seven subjects has one.
 
 ## The reading-font button was missing on both app domains
 

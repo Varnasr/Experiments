@@ -169,6 +169,16 @@ const vis = await p.evaluate(() => {
 });
 ok(JSON.stringify(vis) === '[2,3]', 'the chapter filter narrows to the syllabus (got ' + JSON.stringify(vis) + ')');
 
+/* And the button that does the narrowing is on screen, which is the half
+   chrome-height.mjs can no longer assert: it enters no exam, so there the
+   button is correctly hidden. Here there is a syllabus to filter by. */
+const filterShown = await p.evaluate(async () => {
+  setSubject('sci'); showView('learn');
+  await new Promise(r => setTimeout(r, 150));
+  return !document.querySelector('#examFilter').hidden;
+});
+ok(filterShown, 'with an exam entered, the exam filter is shown on Learn');
+
 const poolInside = await p.evaluate(() => {
   const set = examChapterSet('sci');
   return {inside:BANK.filter(q => q.s === 'sci' && set.has(q.c)).length,
@@ -269,24 +279,34 @@ for(const id of ['sci', 'math', 'hin', 'ct', 'skt', 'eng', 'sst']){
                letters: [...o.querySelectorAll('.qsec h3')]
                           .map(h => h.firstChild.textContent.trim().charAt(0)) };
     };
+    const set = examChapterSet(sub);
     return { name: SUBJECTS[sub].name, ws: head('#wsOut'), pp: head('#paperOut'),
+             set: set ? [...set] : null,
              chapters: SUBJECTS[sub].chapters.filter(c => c.bank).map(c => c.n) };
   }, id);
   const named = new RegExp('\u00b7\\s*'
     + r.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$');
   ok(named.test(r.ws.eyebrow), `${id}: the worksheet names its own subject (${r.ws.eyebrow})`);
   ok(named.test(r.pp.eyebrow), `${id}: the mock paper names its own subject (${r.pp.eyebrow})`);
-  /* Science is the one subject whose paper covers an exam set rather than the
-     whole book, so its line is the set, with chapter 6 named as the 6.1 it is
-     scoped to. Every other subject's line has to reach its own last chapter,
-     which is the number no other subject's list shares. */
-  if(id === 'sci'){
-    ok(/6\.1/.test(r.pp.sub) && !/\b13\b/.test(r.pp.sub),
-       `sci: the paper's line is the exam set and names 6.1 (${r.pp.sub})`);
+  /* The paper's line has to match what it drew from. With no exam entered it
+     draws from the whole book, so it says "All chapters" and nothing narrower.
+     Science used to be the exception here, and this asserted its line was the
+     exam set and named 6.1, because examChapterSet fell back to the six
+     chapters of the September 2026 paper. That fallback is gone.
+
+     Science is still the case that catches an unsorted or unguarded range:
+     SUBJECTS.sci.chapters runs 2 to 7 and then 1, 8 to 13, so a first-to-last
+     range over it printed "Chapters 2 to 13" over a paper that does draw from
+     chapter 1, and a range at all would hide the 6.1 that chapter 6 is scoped
+     to. Both were live for as long as the whole book was in scope, which was
+     about an hour. */
+  if(r.set === null){
+    ok(/^All chapters\b/.test(r.pp.sub),
+       `${id}: the paper covers the whole book and says so (${r.pp.sub})`);
   } else {
-    const top = String(Math.max(...r.chapters));
+    const top = String(Math.max(...r.set));
     ok(new RegExp('(\\b|to )' + top + '\\b').test(r.pp.sub),
-       `${id}: the paper's chapter line reaches its own last chapter ${top} (${r.pp.sub})`);
+       `${id}: the paper's chapter line reaches the last chapter of its exam set ${top} (${r.pp.sub})`);
   }
   const run = r.pp.letters.join('');
   ok(run === 'ABCDE'.slice(0, r.pp.letters.length),
