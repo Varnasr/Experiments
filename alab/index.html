@@ -5635,6 +5635,55 @@ const HIN_SKT_BANK = [
  rs:'संस्कृत में तीन लिङ्ग होते हैं ।',
  a:1,
  e:'Both are true and the reason does not explain the assertion. That the language has three genders would, if anything, suggest the opposite. The first four numbers do change by gender and the rest do not, which is a fact about those words rather than about the gender system.'},
+
+/* Five Hindi chapters (12, 14, 16, 17, 18) and three Sanskrit ones (16, 17,
+   19) offered practice and carried no assertion-reason question at all, so a
+   child revising one of those chapters alone could never meet the form the
+   board uses. The other five subjects carry one in every chapter.
+   `ar-spread.mjs` could not see it, because its rule is per subject: Hindi
+   had fifteen of them spread over four options and passed. `bank-check.mjs`
+   now holds a floor per chapter. Each false statement below is a
+   misconception the Check the book note for that same chapter corrects. */
+{s:'hin',c:12,t:'ar',
+ as:'नीलकंठ शब्द का समास-भेद उसके विग्रह से तय होता है ।',
+ rs:'एक ही शब्द का विग्रह दो प्रकार से किया जा सकता है, और हर विग्रह अलग भेद देता है ।',
+ a:0,
+ e:'Both are true and the reason explains the assertion. Read as नीला है जो कंठ the compound is कर्मधारय; read as नीला है कंठ जिसका, अर्थात् शिव it is बहुव्रीहि. The compound on the page is the same either way, so the भेद can come only from the विग्रह. That is why the two are written together and why a बहुव्रीहि विग्रह has to end in the word the compound points at.'},
+{s:'hin',c:14,t:'ar',
+ as:'जहाँ कर्ता के साथ &lsquo;ने&rsquo; लगा हो, वहाँ क्रिया कर्ता के लिंग और वचन के अनुसार चलती है ।',
+ rs:'&lsquo;ने&rsquo; सकर्मक क्रिया के भूतकालिक रूप के साथ ही आता है ।',
+ a:3,
+ e:'The assertion is false and the reason is true. Where ने appears the verb agrees with the कर्म: लड़की ने आम खाया, लड़की ने रोटियाँ खाईं. ने itself comes only with a transitive verb in the perfective, which is the reason, and मैंने किताब पढ़ा goes wrong on exactly the agreement the assertion has backwards.'},
+{s:'hin',c:16,t:'ar',
+ as:'&lsquo;बचपन&rsquo; में मूल शब्द &lsquo;बच्चा&rsquo; है ।',
+ rs:'प्रत्यय शब्द के पीछे जुड़ते हैं ।',
+ a:1,
+ e:'Both are true and the reason does not explain the assertion. Knowing that a प्रत्यय attaches at the end does not tell you what the root was, because the root changes shape when it attaches: बच्चा + पन leaves no बच्चा visible in बचपन, and मीठा + आस leaves none in मिठास.'},
+{s:'hin',c:17,t:'ar',
+ as:'लोकोक्ति को वाक्य में ज्यों का त्यों उद्धृत किया जाता है ।',
+ rs:'लोकोक्ति मुहावरे से लंबी होती है, इसलिए वह वाक्य में ढलती नहीं ।',
+ a:2,
+ e:'The assertion is true and the reason is false. Length settles nothing. A मुहावरा names one act or state and is bent into the sentence (लोहे के चने चबाने पड़े); a लोकोक्ति states a general truth and is quoted whole as a remark on the situation. Short लोकोक्ति and long मुहावरे both exist.'},
+{s:'hin',c:18,t:'ar',
+ as:'&lsquo;आलय&rsquo; शब्द आधुनिक हिंदी में प्रायः अकेला प्रयुक्त नहीं होता ।',
+ rs:'&lsquo;आलय&rsquo; और &lsquo;गृह&rsquo; दोनों &lsquo;घर&rsquo; के पर्यायवाची हैं ।',
+ a:1,
+ e:'Both are true and the reason does not explain the assertion. Being a synonym of घर says nothing about where the word can stand, and आलय today appears almost only inside a compound, as in विद्यालय and देवालय. A पर्यायवाची list is therefore not a list of substitutes.'},
+{s:'skt',c:16,t:'ar',
+ as:'कर्म कारक में सदा द्वितीया विभक्ति ही आती है ।',
+ rs:'कर्मवाच्य में क्रिया कर्म के अनुसार चलती है ।',
+ a:3,
+ e:'The assertion is false and the reason is true. In कर्मवाच्य the कर्म takes प्रथमा and the verb agrees with it: बालकेन ग्रन्थः पठ्यते, where ग्रन्थः is the कर्म in प्रथमा. A कारक is settled by the relation to the क्रिया (कारके, 1.4.23), so the विभक्ति can move while the कारक stays where it was.'},
+{s:'skt',c:17,t:'ar',
+ as:'सन्धि का नाम केवल सन्धि-रूप देखकर निश्चित नहीं किया जा सकता ।',
+ rs:'प्रत्येक सन्धि-रूप का विच्छेद एक ही प्रकार से होता है ।',
+ a:2,
+ e:'The assertion is true and the reason is false, and the reason in fact asserts the opposite of it. One joined form can come apart in more than one way, so the विच्छेद is settled by what the word means in that sentence, and the name of the सन्धि follows from the विच्छेद rather than from the form on the page.'},
+{s:'skt',c:19,t:'ar',
+ as:'&lsquo;प्र&rsquo; को उपसर्ग तभी कहा जाता है जब वह धातु के साथ जुड़ा हो ।',
+ rs:'संस्कृत में बाईस उपसर्ग गिने जाते हैं ।',
+ a:1,
+ e:'Both are true and the reason does not explain the assertion. The count says how many words are on the list; what makes one an उपसर्ग is standing beside a क्रिया (उपसर्गाः क्रियायोगे, 1.4.59). Away from a verb the same syllable is something else, which is why the meaning is asked for with the whole word rather than for प्र on its own.'},
 ];
 BANK.push(...HIN_SKT_BANK);
 

@@ -188,10 +188,13 @@ const r = await p.evaluate((NO_WRITTEN) => {
      tab, because a worksheet of ticks still generates and still marks.
      The floor is one written answer per chapter, which is low on
      purpose: it catches an absence, not a shortage. */
-  const written = {}, ar = {};
+  const written = {}, ar = {}, arSub = {};
   BANK.forEach(q => {
     if (q.t === 'short') written[q.s + ':' + q.c] = (written[q.s + ':' + q.c] || 0) + 1;
-    if (q.t === 'ar') ar[q.s] = (ar[q.s] || 0) + 1;
+    if (q.t === 'ar') {
+      ar[q.s + ':' + q.c] = (ar[q.s + ':' + q.c] || 0) + 1;
+      arSub[q.s] = (arSub[q.s] || 0) + 1;
+    }
   });
   Object.keys(SUBJECTS).forEach(id => {
     SUBJECTS[id].chapters.forEach(c => {
@@ -201,10 +204,22 @@ const r = await p.evaluate((NO_WRITTEN) => {
         problems.push(`${id} ch${c.n}: offers practice and has no written answer`);
       if (written[k] && NO_WRITTEN[k])
         problems.push(`${id} ch${c.n}: listed in NO_WRITTEN (${NO_WRITTEN[k]}) and now has ${written[k]}; take it off the list`);
+      /* The same floor for assertion and reason, and it has to be per
+         chapter. Counting per subject is what let this hide: on 29
+         December 2026 five Hindi chapters (12, 14, 16, 17, 18) and three
+         Sanskrit ones (16, 17, 19) offered practice and carried none,
+         while Hindi held fifteen spread over four options and passed
+         every check there was. A child revising one of those eight
+         chapters alone could never be shown the form, because practice
+         draws from the chapter. ar-spread.mjs still reads per subject,
+         because what it measures is whether all four options get used,
+         and that question only has enough questions behind it at the
+         level of a subject. */
+      if (!ar[k]) problems.push(`${id} ch${c.n}: offers practice and has no assertion and reason question`);
     });
-    /* Assertion and reason is the form that asks whether two true
-       statements explain each other, and three subjects carried none. */
-    if (!ar[id]) problems.push(`${id}: no assertion and reason question in the whole subject`);
+    /* And one for a subject with no chapter offering practice at all,
+       which the per-chapter floor above cannot reach. */
+    if (!arSub[id]) problems.push(`${id}: no assertion and reason question in the whole subject`);
   });
   Object.keys(NO_WRITTEN).forEach(k => {
     const [id, n] = k.split(':');

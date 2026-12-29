@@ -1767,6 +1767,50 @@ an assertion-reason in 37 of the Hindi draws and 67 of the Sanskrit ones, with
 91 ruled answer blocks each, no page errors, no unrendered entities and no
 sideways scroll. All ten suites and `scripts/check.py` pass.
 
+## Eight chapters could never show a child an assertion and reason
+
+Five of the seven subjects carry an assertion-reason question in every chapter.
+Hindi carried none in chapters 12, 14, 16, 17 and 18, and Sanskrit none in 16,
+17 and 19. Practice draws from the chapter, so a child revising one of those
+eight alone could never meet the form the board uses, however many questions
+they drew.
+
+`ar-spread.mjs` could not see it, and its rule is right as it stands. What that
+check measures is whether all four options get used, and there are only enough
+questions behind that question at the level of a subject. Hindi held fifteen of
+them spread 11/2/1/1 and passed everything. The shape is the one recorded above
+for the five later reading books, where a check by letter passed a book that
+reached past its stage.
+
+Eight questions were written, one per chapter, each resting on the Check the
+book note already written for that same chapter, so every false statement in
+them is a misconception the page already corrects: that the verb agrees with
+the कर्ता wherever ने appears (hin 14), that a लोकोक्ति is quoted whole because
+it is longer than a मुहावरा (hin 17), that the कर्म always takes द्वितीया (skt
+16), that one सन्धि form comes apart one way only (skt 17). The answers are (a)
+once, (b) three times, (c) twice and (d) twice, which takes Hindi to 12/4/2/2
+and Sanskrit to 26/3/2/2. The bank is 1,886 questions.
+
+`bank-check.mjs` holds the floor per chapter now, beside the written-answer
+floor it already held, and there is no exemption table because every chapter
+that offers practice carries one. Fault-injected twice, each restored: removing
+all eight fails on exactly those eight chapters, and removing the Sanskrit
+chapter 19 question alone fails on that chapter while the subject keeps
+thirty-two others, which is the case the old per-subject count passed.
+
+Driven in a browser at 390x844: all eight render through `sheetQuestion` with
+the assertion, the reason and four lettered options, in each one the answer key
+letter matches the option the answer index points at, and there are no page
+errors, no unrendered entities and no sideways scroll.
+
+**Measured in the same pass and deliberately left alone.** Hindi chapters 11 to
+18 hold 12 to 15 questions each and Sanskrit 16 to 19 hold 14 to 16, against a
+floor of 18 in every other subject. That is a difference in how much practice a
+chapter offers. It is a smaller thing than a form a child cannot meet, and
+closing it means 42 more Hindi questions and 14 more Sanskrit, none of which a
+native speaker has read. Whether to write them is the owner's decision.
+
+
 ## The reading-font button was missing on both app domains
 
 Both family apps load `../js/dyslexia-font.js`. At `idealogworks.foo/littlek/` that is `/js/dyslexia-font.js` and it loads. At `littlek.in/` and `alab.cloud/` the same address fell under the rule that rewrites the whole domain into the app's folder, so the script and the OpenDyslexic files answered 404 and the button never appeared. Found on 21 November 2026 by fetching the live domains; every test and axe run serves the apps at `/littlek/` and `/alab/`, where it works, so nothing here could see it. `netlify.toml` now rewrites `/js/*` and `/fonts/*` on each domain to the repository root, above the catch-all. A hostname rule cannot be tried on a deploy preview: check the two live addresses after a deploy. Anything else an app loads from outside its own folder needs the same pair of rules.
