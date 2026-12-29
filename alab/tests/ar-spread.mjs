@@ -41,16 +41,15 @@ const EXE = process.env.CHROME || process.env.PW_CHROMIUM || (() => {
 
 /* A subject whose questions all answer the same option, with the reason it
    has not been fixed and the date it was recorded. Taking a subject off
-   this list is the fix; leaving it on once it has a spread fails below. */
-const EXEMPT = {
-  hin: 'All 11 answer (a). Recorded 24 December 2026. Writing a (b) or a (d) '
-     + 'in Hindi means writing the assertion and the reason in Devanagari and '
-     + 'getting the grammar of a false statement right, which has not been '
-     + 'read by anyone who reads the language.',
-  skt: 'All 26 answer (a). Recorded 24 December 2026. Same reason as Hindi, '
-     + 'and these are the largest set in the bank, so a careless (d) here '
-     + 'would teach a wrong form of the language rather than a wrong answer.'
-};
+   this list is the fix; leaving it on once it has a spread fails below.
+
+   Hindi and Sanskrit were exempted on 24 December 2026 because a (b) or a
+   (d) in either means writing a false statement in Devanagari with the
+   grammar right, and nobody who reads the language had read what was on
+   the page. The owner set that reason aside on 29 December 2026, so both
+   were given a spread and both exemptions are gone. The table is empty and
+   that is the state to keep it in. */
+const EXEMPT = {};
 
 /* Below this many questions a single option is chance rather than a habit.
    Eight is two papers' worth of this question type. */

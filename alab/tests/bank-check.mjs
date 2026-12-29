@@ -23,19 +23,16 @@ import { existsSync, readdirSync } from 'node:fs';
 const BASE = process.env.ALAB_URL || 'http://localhost:8199/';
 
 /* Chapters that offer practice and carry no written answer, with the
-   reason. A written answer in Hindi or Sanskrit has to be composed and
-   marked in Devanagari with the grammar right, and no native reader has
-   read what is already on the page; the same reason keeps both subjects
-   out of the spread rule in ar-spread.mjs. An entry here that no longer
-   needs to be fails, so the list cannot outlive the gap. */
-const NO_WRITTEN = {
-  'hin:11': 'Devanagari, unread by a native speaker',
-  'hin:13': 'Devanagari, unread by a native speaker',
-  'hin:15': 'Devanagari, unread by a native speaker',
-  'hin:16': 'Devanagari, unread by a native speaker',
-  'hin:18': 'Devanagari, unread by a native speaker',
-  'skt:18': 'Devanagari, unread by a native speaker',
-};
+   reason. An entry here that no longer needs to be fails, so the list
+   cannot outlive the gap.
+
+   Six chapters were on it from 24 December 2026, five in Hindi and one in
+   Sanskrit, because a written answer in either has to be composed and
+   marked in Devanagari with the grammar right and no native reader had
+   read what was on the page. The owner set that reason aside on 29
+   December 2026 and the six answers were written, so the table is empty.
+   Every chapter that offers practice now carries one. */
+const NO_WRITTEN = {};
 const pwDir = '/opt/pw-browsers';
 const EXE = process.env.PW_CHROMIUM || (() => {
   const roots = existsSync(pwDir)

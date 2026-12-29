@@ -1637,12 +1637,52 @@ one of them resolves to an element on the page; three notes carry an outbound
 link and the rest a plain citation; no page errors, no sideways scroll and no
 unrendered entities. All ten suites and `scripts/check.py` pass.
 
-**Still open.** The `EXEMPT` table in `ar-spread.mjs` and the `NO_WRITTEN`
-table in `bank-check.mjs` both still exempt Hindi and Sanskrit on the
-native-reader reasoning the owner has now set aside for Check the book. Six
-chapters still offer practice with no written answer behind it: Hindi 11, 13,
-15, 16 and 18, and Sanskrit 18. Whether to narrow those two tables is a
-separate decision from this one.
+The two exemption tables that rested on the same native-reader reasoning
+were cleared the same day, in the section below.
+
+## Both Devanagari exemptions are gone, and the tables are empty
+
+`ar-spread.mjs` and `bank-check.mjs` each carried a table exempting Hindi and
+Sanskrit, and both gave the same reason: a written answer or a false assertion
+in Devanagari has to be composed with the grammar right, and nobody who reads
+the language had read what was already on the page. That reason is the one the
+owner set aside on 29 December 2026 for Check the book, so on the same day it
+was set aside for these as well and both tables are now `{}`.
+
+**Six chapters offered practice and no written answer**, five in Hindi (11
+संधि, 13 अलंकार, 15 काल और वाच्य, 16 उपसर्ग और प्रत्यय, 18 शब्द-भण्डार) and one in
+Sanskrit (18 संख्या, वासराः, मासाः). Each now carries one at 3 marks, and
+every chapter of both subjects that offers practice has one. Each answer
+argues the same point as that chapter&rsquo;s Check the book note, so the two
+layers agree rather than teaching against each other: संधि changes a
+वर्ण and समास does not, यमक and श्लेष are told apart by counting how
+many times the word appears, the three present forms differ by aspect and not
+by time, a प्रत्यय changes the shape of its root so बचपन does not show
+बच्चा in it, पर्यायवाची are not interchangeable, and the first four
+Sanskrit numerals take the gender of the noun while पञ्च does not.
+
+**Hindi answered (a) eleven times out of eleven and Sanskrit twenty-six out
+of twenty-six.** Eight assertion-reason questions were added, four to each,
+spread across (b), (c) and (d): Hindi now answers (a) 11, (b) 2, (c) 1 and
+(d) 1, and Sanskrit (a) 26, (b) 2, (c) 1 and (d) 1. Every false statement in
+them is a misconception the matching Check the book note already corrects, so
+none of them invents a wrong form of the language to argue with: that संधि
+runs on Hindi&rsquo;s own words, that रूपक carries a वाचक word, that सम्बोधन
+is an eighth विभक्ति, and that लोट् marks future time. The two that
+answer (b) are the useful shape: three numbers and three genders are both
+true statements that explain nothing about the form they sit beside.
+
+Fault-injected four ways, each restored after: a stale `hin` entry put back
+into `EXEMPT` fails with the spread printed beside it, a stale `hin:11` put
+back into `NO_WRITTEN` fails as stale, and removing the whole new bank fails
+`bank-check` on all six chapters and `ar-spread` on both subjects at one
+option each, Sanskrit twice because thirty of them on one option also breaks
+the twenty-or-more rule.
+
+Driven in a browser at 390x844: fourteen worksheets in each subject produced
+an assertion-reason in 37 of the Hindi draws and 67 of the Sanskrit ones, with
+91 ruled answer blocks each, no page errors, no unrendered entities and no
+sideways scroll. All ten suites and `scripts/check.py` pass.
 
 ## The reading-font button was missing on both app domains
 
