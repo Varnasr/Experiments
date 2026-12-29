@@ -29,6 +29,16 @@ jobs:
         with:
           enablement: true
 
+      # netlify.toml closes the maintainer notes with a forced 404, and it
+      # governs Netlify alone. This workflow uploads the checkout, so the same
+      # file went on answering 200 at varnasr.github.io/Experiments/CLAUDE.md
+      # after it was closed on the other target. Pages reads no redirect file,
+      # so the only way to close a path here is not to publish it. The paths
+      # below are paired against netlify.toml by scripts/check.py. The
+      # checkout is a throwaway, so deleting from it changes no file in git.
+      - name: Keep the maintainer notes out of the upload
+        run: rm -rf CLAUDE.md .claude
+
       - name: Upload site
         uses: actions/upload-pages-artifact@v5
         with:

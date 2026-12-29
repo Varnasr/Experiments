@@ -91,6 +91,26 @@ jobs:
       - name: Regression discontinuity against rdrobust
         run: node regression-discontinuity/tests/core.mjs
 
+      # The 2013 Act's First and Second Schedules against a Python version
+      - name: Land acquisition tests
+        run: node land-acquisition/tests/core.mjs
+
+      # Sarla Verma multipliers and deductions, Pranay Sethi prospects and conventional heads
+      - name: MACT compensation tests
+        run: node compensation-calculator/tests/core.mjs
+
+      # Compounding against a Python version, the statutes' periods by hand, three time zones.
+      - name: Statutory interest
+        run: node statutory-interest/tests/core.mjs
+
+      # Flows, NPV, IRR, payback and cost per outcome against numpy-financial.
+      - name: Cost-benefit against numpy-financial
+        run: node cost-benefit/tests/core.mjs
+
+      # The MDE and power against statsmodels, and clustered designs against scipy.
+      - name: RCT Planner power against statsmodels
+        run: node rct-planner/tests/core.mjs
+
   # axe over every page, in a desktop and a phone viewport, plus a horizontal
   # overflow measurement at 390px. Separate from the job above because it
   # installs a browser and is the slow half; a contributor waiting on the
@@ -118,34 +138,28 @@ jobs:
       - name: Phonics lessons stay inside the letters taught
         run: node littlek/tests/sequence.mjs
 
-      # The nine A Lab suites read the assembled globals out of the running
-      # page rather than parsing the file, so they need a server. That is
-      # the whole reason none of them was in any workflow: nine suites, each
-      # fault-injected against a real failure when it was written, and
-      # nothing ran one of them after the session that added it. The glob
-      # is deliberate, so a tenth suite joins CI by existing, the way
-      # scripts/axe.mjs walks the tree rather than a list.
-      #
-      # The server's output goes to /dev/null because a backgrounded
-      # process that inherits the step's stdout holds the step open after
-      # the tests have finished. Every suite runs even after one fails:
-      # a run that stops at the first failure tells you about one suite.
-      - name: A Lab, against the running page
+      # A Lab's ten suites, about a thousand lines of them, were in the
+      # repository and in no workflow, so nothing ran them. Most could not run
+      # either: each carried its own copy of the browser lookup, all of them
+      # searching a directory layout the sandbox does not use, and
+      # exam-syllabus.mjs was pinned to chromium-1194, a revision that is no
+      # longer installed. They all serve the repository themselves now, so each
+      # is one command; scripts/check.py fails if a suite here is in no
+      # workflow. board.mjs is the one that matters most: this app has twice
+      # been confidently wrong about which book NCERT publishes for Class 8
+      # Sanskrit, in opposite directions, because a file code was inferred from
+      # the book already known about and the old code returns a real PDF
+      # either way.
+      - name: A Lab's data, views, exams and the CBSE tab
         run: |
-          python3 -m http.server 8299 >/dev/null 2>&1 &
-          srv=$!
-          trap 'kill "$srv" 2>/dev/null || true' EXIT
-          up=''
-          for i in $(seq 1 40); do
-            if curl -sf -o /dev/null http://127.0.0.1:8299/alab/index.html; then up=1; break; fi
-            sleep 0.25
-          done
-          if [ -z "$up" ]; then echo 'the server never answered'; exit 1; fi
-          export ALAB_URL=http://127.0.0.1:8299/alab/
-          failed=''
-          for t in alab/tests/*.mjs; do
-            echo "::group::$t"
-            node "$t" || failed="$failed $t"
-            echo "::endgroup::"
-          done
-          if [ -n "$failed" ]; then echo "FAILED:$failed"; exit 1; fi
+          set -e
+          node alab/tests/bank-check.mjs
+          node alab/tests/smoke.mjs
+          node alab/tests/homepage.mjs
+          node alab/tests/board.mjs
+          node alab/tests/exam-syllabus.mjs
+          node alab/tests/mind-render.mjs
+          node alab/tests/contrast.mjs
+          node alab/tests/chrome-height.mjs
+          node alab/tests/ar-spread.mjs
+          node alab/tests/lede-counts.mjs

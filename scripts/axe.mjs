@@ -46,6 +46,7 @@ import { createServer } from 'node:http';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { chromiumPath } from './chromium-path.mjs';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
@@ -114,20 +115,6 @@ function serve() {
     }
   });
   return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server)));
-}
-
-/* In CI `npx playwright install chromium` puts the browser where
-   playwright-core expects it and no path is needed. In the agent sandbox a
-   Chromium is pre-installed under a versioned directory that does not match
-   the version playwright-core asks for, so it has to be found. */
-function chromiumPath() {
-  const base = process.env.PLAYWRIGHT_BROWSERS_PATH;
-  if (!base || !existsSync(base)) { return undefined; }
-  for (const name of require('node:fs').readdirSync(base)) {
-    const candidate = path.join(base, name, 'chrome-linux', 'chrome');
-    if (name.startsWith('chromium-') && existsSync(candidate)) { return candidate; }
-  }
-  return undefined;
 }
 
 async function main() {

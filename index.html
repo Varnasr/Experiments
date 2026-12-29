@@ -3,23 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Experiments · Varna Sri Raman</title>
+    <title>Experiments | Tools that show their working</title>
     <meta name="description" content="Tools that show their working, by Varna Sri Raman: in-browser econometrics, poverty measurement, survey auditing, women and climate data, legal calculators, and a few apps made for family.">
 <!-- seo:start -->
 <link rel="canonical" href="https://idealogworks.foo/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Experiments">
 <meta property="og:locale" content="en_IN">
-<meta property="og:title" content="Experiments · Varna Sri Raman">
+<meta property="og:title" content="Experiments | Tools that show their working">
 <meta property="og:description" content="Tools that show their working: econometrics, poverty measurement, survey auditing, women and climate data, and legal calculators.">
 <meta property="og:url" content="https://idealogworks.foo/">
 <meta property="og:image" content="https://idealogworks.foo/og/home.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Experiments · Varna Sri Raman: Tools that show their working: econometrics, poverty measurement, survey auditing, women and climate data, and legal calculators.">
+<meta property="og:image:alt" content="Experiments | Tools that show their working: Tools that show their working: econometrics, poverty measurement, survey auditing, women and climate data, and legal calculators.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Experiments · Varna Sri Raman">
+<meta name="twitter:title" content="Experiments | Tools that show their working">
 <meta name="twitter:description" content="Tools that show their working: econometrics, poverty measurement, survey auditing, women and climate data, and legal calculators.">
 <meta name="twitter:image" content="https://idealogworks.foo/og/home.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Experiments","url":"https://idealogworks.foo/","description":"Tools that show their working, by Varna Sri Raman: in-browser econometrics, poverty measurement, survey auditing, women and climate data, legal calculators, and a few apps made for family.","author":{"@type":"Person","name":"Varna Sri Raman"},"image":"https://idealogworks.foo/og/home.jpg","hasPart":[{"@type":"WebApplication","name":"Causal Inference Workbench","url":"https://idealogworks.foo/causal-workbench/"},{"@type":"WebApplication","name":"Poverty & Inequality Explorer","url":"https://idealogworks.foo/poverty-inequality/"},{"@type":"WebApplication","name":"Multidimensional Poverty","url":"https://idealogworks.foo/mpi-calculator/"},{"@type":"WebApplication","name":"Wage Gap Decomposition","url":"https://idealogworks.foo/wage-gap/"},{"@type":"WebApplication","name":"Fiscal Incidence","url":"https://idealogworks.foo/fiscal-incidence/"},{"@type":"WebApplication","name":"Women in the NFHS","url":"https://idealogworks.foo/women-indicators/"},{"@type":"WebApplication","name":"Heat and Outdoor Work","url":"https://idealogworks.foo/heat-exposure/"},{"@type":"WebApplication","name":"RCT Planner","url":"https://idealogworks.foo/rct-planner/"},{"@type":"WebApplication","name":"Sampling Design","url":"https://idealogworks.foo/sampling-design/"},{"@type":"WebApplication","name":"Multiple Outcomes & Attrition Bounds","url":"https://idealogworks.foo/trial-checks/"},{"@type":"WebApplication","name":"Survey Data Auditor","url":"https://idealogworks.foo/survey-audit/"},{"@type":"WebApplication","name":"Cost–Benefit Calculator","url":"https://idealogworks.foo/cost-benefit/"},{"@type":"WebApplication","name":"Motor Accident Compensation Calculator","url":"https://idealogworks.foo/compensation-calculator/"},{"@type":"WebApplication","name":"Land Acquisition Compensation Calculator","url":"https://idealogworks.foo/land-acquisition/"},{"@type":"WebApplication","name":"Court Petition Translator","url":"https://idealogworks.foo/court-translator/"},{"@type":"WebApplication","name":"Election Expenditure Ledger","url":"https://idealogworks.foo/expense-ledger/"},{"@type":"WebApplication","name":"Manifesto Promise Costing","url":"https://idealogworks.foo/promise-costing/"},{"@type":"WebApplication","name":"Statutory Interest Calculator","url":"https://idealogworks.foo/statutory-interest/"},{"@type":"WebApplication","name":"A Year of Air","url":"https://idealogworks.foo/air-quality/"},{"@type":"WebApplication","name":"Petition Builder","url":"https://idealogworks.foo/petition-builder/"},{"@type":"WebApplication","name":"Court Filing Formatter","url":"https://idealogworks.foo/court-format/"},{"@type":"WebApplication","name":"Flipbook Maker","url":"https://idealogworks.foo/flipbook/"},{"@type":"WebApplication","name":"Little K Learn & Play","url":"https://littlek.in/"},{"@type":"WebApplication","name":"A Lab","url":"https://alab.cloud/"},{"@type":"WebApplication","name":"Household Library Builder","url":"https://idealogworks.foo/library-builder/"},{"@type":"WebApplication","name":"Robustness Value","url":"https://idealogworks.foo/robustness-value/"},{"@type":"WebApplication","name":"Regression Discontinuity","url":"https://idealogworks.foo/regression-discontinuity/"},{"@type":"WebApplication","name":"Unpaid Care Valuation","url":"https://idealogworks.foo/care-valuation/"},{"@type":"WebApplication","name":"Child Growth z-scores","url":"https://idealogworks.foo/anthro-zscores/"},{"@type":"WebApplication","name":"Rupee Converter","url":"https://idealogworks.foo/rupee-converter/"}]}</script>
@@ -49,7 +49,9 @@
         .top nav a { color:var(--dim); text-decoration:none; }
         .top nav a:hover { color:var(--purple2); }
         .top nav .cta { background:var(--orange); color:var(--ink); padding:.4rem .95rem; border-radius:99px; }
-        @media (max-width:700px) { .top nav a:not(.cta) { display:none; } }
+        .top nav { align-items:center; white-space:nowrap; }
+        @media (max-width:1000px) { .top nav a:not(.cta):not(.year) { display:none; } }
+        @media (max-width:480px) { .top nav .year ~ .cta { display:none; } }
 
         /* hero */
         .hero { position:relative; overflow:hidden; background:linear-gradient(135deg,var(--deep) 0%,var(--purple) 55%,var(--purple2) 100%); color:#fff; padding:5rem 0 6.5rem; }
@@ -151,7 +153,7 @@
 
 <div class="top"><div class="wrap">
     <a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#572e91"/><path d="M11 6h10M13 6v9l-6 10a2 2 0 0 0 2 3h14a2 2 0 0 0 2-3l-6-10V6" stroke="#ff9911" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Experiments</a>
-    <nav data-dyslexia-slot><a href="#econ">Econometrics</a><a href="#women">Women &amp; climate</a><a href="#field">Field</a><a href="#law">Law</a><a href="#personal">Personal</a><a href="#stack">Method</a><a href="how-its-built.html">How it's built</a><a class="cta" href="https://github.com/Varnasr/Experiments">GitHub</a></nav>
+    <nav data-dyslexia-slot><a href="#econ">Econometrics</a><a href="#women">Women &amp; climate</a><a href="#field">Field</a><a href="#law">Law</a><a href="#personal">Personal</a><a href="#stack">Method</a><a href="how-its-built.html">How it's built</a><a class="year" href="year-2026.html">2026 in review</a><a class="cta" href="https://github.com/Varnasr/Experiments">GitHub</a></nav><script>if(Date.now()>=Date.UTC(2027,1,1))document.querySelector('.top nav .year').remove();</script>
 </div></div>
 
 <header class="hero">
@@ -371,7 +373,7 @@
             <h3><a href="rct-planner/">RCT Planner</a><span class="badge b-tool">Tool</span><span class="badge b-research">Research</span></h3>
             <p class="summary">Power and minimum detectable effect for individual and cluster designs, with intra-cluster correlation, covariate adjustment, attrition, take-up and multiple outcomes; then a seeded, stratified randomiser for a baseline CSV with a balance table and a randomisation record.</p>
             <p class="tech">Bloom / Duflo–Glennerster–Kremer formulas · permuted blocks · Welch and joint F balance tests</p>
-            <p class="dates">First committed September 2026, last changed November 2026.</p>
+            <p class="dates">First committed September 2026, last changed December 2026.</p>
             <span class="open">Open the tool →</span>
             <div class="more"><button type="button" class="q" aria-expanded="false">? What it does</button><button type="button" class="n" aria-expanded="false">How it's built</button><button type="button" class="l" aria-expanded="false">Known limits</button></div>
             <div class="pop"><b>In plain words.</b> Before a trial starts, two questions: how small an effect this sample could detect once villages cluster, some people drop out and not everyone takes the programme up; and who gets treatment. The page answers the first with curves you can move, and does the second with a draw that is stratified, reproducible from a seed, and documented for the pre-analysis plan.</div>
@@ -440,7 +442,7 @@
             <h3><a href="cost-benefit/">Cost–Benefit Calculator</a><span class="badge b-tool">Tool</span><span class="badge b-research">Research</span></h3>
             <p class="summary">Net present value, benefit–cost ratio, IRR, payback and cost per outcome for a programme's cost, benefit and outcome streams, with Monte Carlo on every input and a tornado chart of which assumptions drive the answer.</p>
             <p class="tech">Triangular draws · bisection IRR · one-at-a-time tornado</p>
-            <p class="dates">First committed September 2026, last changed November 2026.</p>
+            <p class="dates">First committed September 2026, last changed December 2026.</p>
             <span class="open">Open the tool →</span>
             <div class="more"><button type="button" class="q" aria-expanded="false">? What it does</button><button type="button" class="n" aria-expanded="false">How it's built</button><button type="button" class="l" aria-expanded="false">Known limits</button></div>
             <div class="pop"><b>In plain words.</b> Every donor asks whether a programme was worth it; almost nobody shows how sure they are. Enter what it costs, what it returns and how confident you are of each, and the page gives the usual numbers plus the probability the programme pays off and the two or three assumptions on which that hangs.</div>
@@ -499,7 +501,7 @@
             <h3><a href="compensation-calculator/">Motor Accident Compensation Calculator</a><span class="badge b-law">Law</span></h3>
             <p class="summary">Fatal-accident awards under the Motor Vehicles Act, step by step with the authority for each line: the <em>Sarla Verma</em> multiplier, <em>Pranay Sethi</em> future prospects and conventional heads with their 10% triennial enhancement, consortium per dependant, and interest.</p>
             <p class="tech">Sarla Verma (2009) · Pranay Sethi (2017) · Magma, Somwati, Sameem Begum · section 171</p>
-            <p class="dates">First committed September 2026, last changed October 2026.</p>
+            <p class="dates">First committed September 2026, last changed December 2026.</p>
             <span class="open">Open the tool →</span>
             <div class="more"><button type="button" class="q" aria-expanded="false">? What it does</button><button type="button" class="n" aria-expanded="false">How it's built</button><button type="button" class="l" aria-expanded="false">Known limits</button></div>
             <div class="pop"><b>In plain words.</b> When someone dies in a road accident, tribunals value the income the family has lost using rules the Supreme Court has fixed. Enter the age, income and family, and the page produces the award the way a tribunal would write it, with the case and paragraph next to every figure.</div>
@@ -515,7 +517,7 @@
             <h3><a href="land-acquisition/">Land Acquisition Compensation Calculator</a><span class="badge b-law">Law</span></h3>
             <p class="summary">The RFCTLARR Act 2013 formula line by line: section 26 market value, the First Schedule multiplication factor, section 29 assets, 100% solatium, the 12% additional amount, and every Second Schedule rehabilitation entitlement, with a comparison to the 1894 Act.</p>
             <p class="tech">sections 26, 29, 30 · First and Second Schedules · annuity present value</p>
-            <p class="dates">First committed September 2026.</p>
+            <p class="dates">First committed September 2026, last changed December 2026.</p>
             <span class="open">Open the tool →</span>
             <div class="more"><button type="button" class="q" aria-expanded="false">? What it does</button><button type="button" class="n" aria-expanded="false">How it's built</button><button type="button" class="l" aria-expanded="false">Known limits</button></div>
             <div class="pop"><b>In plain words.</b> When the state takes land, the 2013 Act says exactly how the price is built: the best of three market benchmarks, doubled or less depending on how rural the land is, plus what stands on it, plus the same again as solatium, plus 12% a year for the wait, and then a separate list of what each displaced family is owed. Enter the land and the family; the page does the sum and names the section beside every line.</div>
@@ -582,7 +584,7 @@
             <h3><a href="statutory-interest/">Statutory Interest Calculator</a><span class="badge b-law">Law</span></h3>
             <p class="summary">Interest the way Indian statutes prescribe it, with the section quoted: MSMED Act s.16 (three times the bank rate, monthly rests), CPC s.34 on decrees, Arbitration Act s.31(7) on awards, the Negotiable Instruments Act limits on a bounced cheque, and plain simple or compound with the schedule.</p>
             <p class="tech">MSMED ss.15–16 · CPC s.34 · A&amp;C Act s.31(7) · NI Act ss.138, 143A, 148 · actual/365</p>
-            <p class="dates">First committed September 2026, last changed October 2026.</p>
+            <p class="dates">First committed September 2026, last changed December 2026.</p>
             <span class="open">Open the tool →</span>
             <div class="more"><button type="button" class="q" aria-expanded="false">? What it does</button><button type="button" class="n" aria-expanded="false">How it's built</button><button type="button" class="l" aria-expanded="false">Known limits</button></div>
             <div class="pop"><b>In plain words.</b> When a buyer pays a small supplier late, or a court decrees a sum, or an arbitrator awards one, the law fixes the interest, and the rules differ. Pick the situation, enter the amount and the dates, and the page computes the interest month by month with the section it is applying printed beside the working.</div>
@@ -720,7 +722,7 @@
 </section>
 
 <footer><div class="wrap">
-    <div><a href="how-its-built.html">How it's built</a><a href="https://github.com/Varnasr/Experiments">GitHub</a><a href="https://github.com/Varnasr/Experiments/blob/main/LICENSE">MIT License</a><a href="https://github.com/Varnasr/OpenStacks-for-Change">OpenStacks for Change</a><a href="https://idealog.works">Idealog Works</a></div>
+    <div><a href="how-its-built.html">How it's built</a><a href="year-2026.html">The year in 2026</a><a href="https://github.com/Varnasr/Experiments">GitHub</a><a href="https://github.com/Varnasr/Experiments/blob/main/LICENSE">MIT License</a><a href="https://github.com/Varnasr/OpenStacks-for-Change">OpenStacks for Change</a><a href="https://idealog.works">Idealog Works</a></div>
     <span>&copy; <span id="year">2026</span> Varna Sri Raman</span>
 </div></footer>
 <script>

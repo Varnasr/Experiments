@@ -380,6 +380,63 @@ def main():
     check('the landing page does not say that nothing leaves the browser',
           not re.search(r'[Nn]othing you type (in )?leaves', index), 'the old sentence is back')
 
+    # Two deploy targets, and netlify.toml governs only one of them.
+    #
+    # The maintainer notes were closed on Netlify with a forced 404 and went on
+    # answering 200 at varnasr.github.io/Experiments/CLAUDE.md, 50 KB of it,
+    # because .github/workflows/deploy-pages.yml uploads the checkout and Pages
+    # reads no redirect file. Closing a path there means not publishing it.
+    #
+    # So the two are paired here. A path netlify.toml closes with a forced 404
+    # must also be deleted before the Pages upload, unless it is not in the
+    # checkout at all: /aicc_analysis/* is closed and its folder is deleted and
+    # purged from history, so there is nothing for the workflow to remove and
+    # requiring a line for it would be a rule nobody could satisfy.
+    #
+    # The mechanism that works is Jekyll's exclude list in _config.yml. The
+    # first attempt at this deleted the file in deploy-pages.yml before its
+    # upload step; the step ran and the file went on answering 200, because
+    # the artifact that workflow uploads is not what Pages serves. So the
+    # exclude list is what this asks about. The rm in the workflow stays, and
+    # is not accepted on its own.
+    config = read('_config.yml')
+    excluded = {m.group(1).strip().strip('"\'') for m in
+                re.finditer(r'^\s*-\s*(\S+)\s*$', config.split('exclude:', 1)[-1], re.M)}
+    closed = {m.group(1).lstrip('/').rstrip('*').rstrip('/') for m in re.finditer(
+        r'from\s*=\s*"(/[^"]*)"[^\[]*?status\s*=\s*404[^\[]*?force\s*=\s*true', toml, re.S)}
+    present = {c for c in closed if c and os.path.exists(os.path.join(ROOT, c))}
+    still_published = sorted(c for c in present if c not in excluded)
+    check('every path netlify.toml closes is also excluded from the Pages build',
+          not still_published,
+          '%s answers 404 on Netlify and is still served by Pages; add it to the '
+          'exclude list in _config.yml, which is what Jekyll reads' % still_published)
+
+    # A test file that no workflow runs.
+    #
+    # alab/tests/board.mjs sat here for two months and was in no workflow, so
+    # nothing ran it. It is the check that pins the two subjects where the app
+    # and the board disagree, and CLAUDE.md describes it as doing that job. A
+    # check nobody runs is the same as a check that cannot fail.
+    workflows = '\n'.join(read('.github/workflows/' + f) for f in
+                          sorted(os.listdir(os.path.join(ROOT, '.github', 'workflows'))))
+    suites = sorted(f for f in walk({'.mjs'}) if '/tests/' in f)
+    unrun = [f for f in suites if f not in workflows]
+    check('every test suite in the repository is run by a workflow', not unrun,
+          '%s is in the repository and in no workflow, so nothing runs it' % unrun)
+
+    # One place that finds the browser.
+    #
+    # The same search was written three times and all three looked only for
+    # chrome-linux/chrome. The sandbox uses chrome-linux64/, so all three found
+    # nothing, returned undefined and left the launch to Playwright's own
+    # lookup, which worked only while the installed revision matched the one
+    # playwright-core asks for. Raising playwright-core broke every local run.
+    SEARCHER = 'scripts/chromium-path.mjs'
+    copies = sorted(f for f in walk({'.mjs'})
+                    if f != SEARCHER and 'chrome-linux' in read(f))
+    check('only %s searches for the browser' % SEARCHER, not copies,
+          '%s searches for it too; import chromiumPath from %s instead' % (copies, SEARCHER))
+
     return report()
 
 

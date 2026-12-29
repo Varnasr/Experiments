@@ -1,0 +1,24 @@
+# GitHub Pages builds this repository with Jekyll, from the branch.
+#
+# That is the thing to know before trying to close a path here. On 2 December
+# netlify.toml closed /CLAUDE.md with a forced 404, and it went on answering
+# 200 at varnasr.github.io/Experiments/CLAUDE.md, because netlify.toml governs
+# Netlify alone. The first attempt at the other half deleted the file in
+# .github/workflows/deploy-pages.yml before its upload step, which ran, and
+# changed nothing: the artifact that workflow uploads is not what gets served.
+# The built-in "pages build and deployment" run, on a dynamic event with its
+# own build job, is, and it builds the branch with Jekyll.
+#
+# Jekyll's own exclude list is therefore what keeps a path out of this site.
+# Dotfiles and dot-directories it already leaves out, which is why .claude and
+# .env.example answered 404 all along while CLAUDE.md answered 200.
+#
+# Nothing here has YAML front matter, so Jekyll copies every page verbatim and
+# never renders Liquid in one. Keep it that way: a page that grows front
+# matter starts being processed, and these pages are full of braces.
+#
+# scripts/check.py pairs this list against netlify.toml, so a path closed on
+# one target cannot stay open on the other.
+exclude:
+  - CLAUDE.md
+  - .claude

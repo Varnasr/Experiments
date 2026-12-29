@@ -32,11 +32,17 @@ node rupee-converter/tests/core.mjs  # CPI and PPP conversions, and the data fil
 node poverty-inequality/tests/core.mjs # Lorenz fits and measures against Pareto closed forms and PIP, run by CI
 node wage-gap/tests/core.mjs          # regressions and decompositions against statsmodels, run by CI
 node regression-discontinuity/tests/core.mjs # the rdrobust port against rdrobust 2.1.1, run by CI
+node rct-planner/tests/core.mjs      # MDE and power against statsmodels, run by CI
+node cost-benefit/tests/core.mjs     # NPV, IRR and payback against numpy-financial, run by CI
+node statutory-interest/tests/core.mjs # compounding against Python, three time zones, run by CI
+node compensation-calculator/tests/core.mjs # Sarla Verma and Pranay Sethi, run by CI
+node land-acquisition/tests/core.mjs  # the 2013 Act's schedules against Python, run by CI
 python3 -m http.server 8000        # then open http://localhost:8000
 ```
 
 `scripts/axe.mjs` needs `npm ci` first, and a Chromium. In the agent sandbox one
-is already installed and the script finds it under `PLAYWRIGHT_BROWSERS_PATH`;
+is already installed and `scripts/chromium-path.mjs` finds it under
+`PLAYWRIGHT_BROWSERS_PATH` (it did not, for a long time: see below);
 in CI it comes from `node node_modules/playwright-core/cli.js install chromium`,
 so the browser matches the lockfile rather than whatever `npx` resolves.
 
@@ -269,6 +275,10 @@ The landing page is the index of a working notebook. The portfolio, the bio and
 the consulting practice are at idealog.works, which the page links, so the
 landing page carries no Pinpoint Ventures contact line: `scripts/seo.py` writes
 that line and the share row on the tool pages only.
+
+The two children's apps, `alab` and `littlek`, carry no Pinpoint Ventures line
+either, by the owner's decision of 25 December 2026. Their rows in
+`scripts/seo/tools.json` say `"contact": false`; they keep the share row.
 
 **Three sites, one job each, decided on 2026-11-12.** The owner has three
 indexes and they had come to list each other's contents. This page lists the
@@ -532,9 +542,79 @@ would have been true of the invented numbers. The Cost-Benefit label had never
 shown: `compute()` set the status to "Done." after the example set its
 warning, so the example now sets the warning after computing.
 
+## The calculators whose answers go into documents
+
+From 24 December 2026 the tools whose results someone may put in a proposal or
+a filing carry test suites too, in the same split. `rct-planner` came first,
+because the power formula in the sibling deveconomics-toolkit repository had
+dropped a factor of two for as long as it existed and reading the code did not
+show it. Here the formula was right: an effect of 0.5 SD at 80% power needs 128
+people in all, and the test pins that number. `tests/core.mjs` compares the MDE
+with statsmodels' `TTestIndPower` to 3e-4 and the power to 0.006, the gap
+between the page's central-t closed form and statsmodels' noncentral t;
+clustered and binary designs are compared with `tests/make_reference.py`, the
+same formula written separately with scipy. Ten faults were injected and each
+fails, among them the per-arm factor of two, n for n-2 degrees of freedom,
+attrition and take-up ignored in the sample search.
+
+`cost-benefit` followed, checked against `numpy-financial` on its example
+programme. Ten faults were injected and nine fail. The tenth, counting a
+cumulative of exactly zero as paid back, passes because which way that goes is
+a convention, and the test does not pin it. The triangular-draw fault passed at
+first because the example range is symmetric about its mode; a skewed range now
+catches it. A cash flow with two IRRs gets no IRR on the page, by design.
+
+`statutory-interest` was third, and its test found a real defect on its first
+run. **`new Date('2025-10-01')` is midnight UTC**, and the page then did its
+arithmetic with local getters (`getDate`, `setDate`). East of UTC, India
+included, the two agree. West of it the date lands on the evening before, so a
+reader in the Americas saw the start of MSMED interest, every monthly rest and
+every date in the other four tabs one day early. The totals in the default
+case happened to match, which is why nothing showed. `toDay()` in the core
+block reads a 'YYYY-MM-DD' string as local midnight, and the test runs the same
+cases under TZ=UTC, Asia/Kolkata and America/New_York and requires identical
+output. Any other tool here that mixes `new Date(string)` with local getters
+has the same trap. Eleven faults were injected and each fails.
+
+`compensation-calculator` (the motor accident calculator) was fourth. Its test
+holds the page to Sarla Verma (2009) 6 SCC 121 and Pranay Sethi (2017) 16 SCC
+680, both read in full on Indian Kanoon: the multiplier for every age from 15 to
+70, the deductions, the prospects brackets, and the conventional heads on both
+sides of each third anniversary of 31 October 2017. It also checks Sarla Verma's
+own award, ₹8,64,870 in the judgment and ₹8,64,864 on the page, because the
+judgment rounds the multiplicand first. That judgment's family was eight
+including the deceased, so seven dependants; the README had said eight. The
+Indian Kanoon copy of Pranay Sethi numbers its conclusions para 61, where SCC
+has 59; the page cites SCC. Twelve of thirteen injected faults fail. Reading the
+dates as UTC again passes, because the base date and the award date move
+together; that was checked in a browser and is not a defect here.
+
+`land-acquisition` was fifth. Its test compares the First Schedule award and
+the section 30(3) additional amount with a separate Python version on four cases,
+values the item 4(c) annuity in closed form, and checks each Second Schedule
+amount and the conditions on it. The Act was read in full on Indian Kanoon. The
+page had cited the Second Schedule one item short from item 3 on, because it
+skips item 3 (developed land for urbanisation); the numbers now follow the Act.
+Fourteen of fifteen faults fail. Reading dates as UTC passes for the reason it
+did in the motor accident calculator, and a daylight-saving case holds the day
+count to whole days.
+
 A new tool's card gets its dates only after the tool has a commit, because
 `scripts/card-dates.py` reads them from git: commit the tool, run the script,
 commit `index.html`.
+
+## The year page
+
+`year-2026.html` is a dated record of what was added in 2026, written from the
+commit history, linked from the footers of the landing page and How it's built.
+Its tags come from `scripts/seo.py` through the `pages` list. It is fixed
+history: do not add to it after the year ends, and do not restate its counts
+elsewhere.
+
+The menu link "2026 in review" on the landing page and How it's built is
+temporary (the owner's request, 25 December 2026). A line of script beside each
+menu removes it from 1 February 2027; delete the links and the scripts after
+that. The footer links stay.
 
 ## Watch out for
 
@@ -868,25 +948,28 @@ contradicts a plausible assertion. `alab/tests/ar-spread.mjs` holds it
 there. It fails when a subject with eight or more of these sits on one
 option, when a subject with twenty or more uses fewer than three, and
 when any one of the four options is the answer to nothing anywhere in the
-bank, which is the state the whole thing was in. Hindi and Sanskrit are
-in its `EXEMPT` table with the reason written out, that a (b) or a (d) in
-either means writing a false statement in Devanagari with the grammar
-right and nobody who reads the language has read one; **an exemption that
-is no longer needed fails too**, so the list cannot outlive the problem.
+bank, which is the state the whole thing was in. Hindi and Sanskrit sat in
+its `EXEMPT` table until 29 December 2026, with the reason written out;
+both were given a spread that day and the table is empty, as the section
+further down records. **An exemption that is no longer needed fails too**,
+so the list cannot outlive the problem.
 Fault-injected three ways: dropping both new sets, so (b) and (d) vanish
 from the bank; dropping the Science set alone, so a 37-question subject
-is back to two options; and flipping one Hindi answer, so its exemption
-goes stale and the check prints the reason it is cancelling.
+is back to two options; and putting a subject back into `EXEMPT` once it
+has a spread, so the check prints the reason it is cancelling.
 
-**The suites could not find the browser they launch.** All ten look for
-`chromium*/chrome-linux/chrome` or `.../headless_shell` under
-`/opt/pw-browsers` and the binary is at `chromium-1243/chrome-linux64/chrome`,
-so the scan returned nothing and every suite ran on the `undefined`
-fallback, which works only because `PLAYWRIGHT_BROWSERS_PATH` is set in
-this sandbox. A locator that never locates is worse than none, because
-the comment above it says a hardcoded build number was already a bug once.
-The two `-linux64` paths are in the list now and the scan finds the
-binary.
+**The suites could not find the browser they launch.** Each carried its own
+copy of a scan for `chromium*/chrome-linux/chrome` under `/opt/pw-browsers`,
+and the binary is at `chromium-1243/chrome-linux64/chrome`, so every copy
+returned nothing and every suite ran on the `undefined` fallback, which
+works only because `PLAYWRIGHT_BROWSERS_PATH` is set in this sandbox. A
+locator that never locates is worse than none, because the comment above it
+said a hardcoded build number had already been a bug once.
+
+**There is one locator now**, `scripts/chromium-path.mjs`, and `check.py`
+fails on any other file under `*/tests/` that mentions `chrome-linux`. Import
+`chromiumPath` from it rather than writing the scan again; the ten copies
+were the defect, not the paths in them.
 
 ## English had no Check the book notes, and it is the subject that needs them
 
@@ -1688,6 +1771,109 @@ sideways scroll. All ten suites and `scripts/check.py` pass.
 
 Both family apps load `../js/dyslexia-font.js`. At `idealogworks.foo/littlek/` that is `/js/dyslexia-font.js` and it loads. At `littlek.in/` and `alab.cloud/` the same address fell under the rule that rewrites the whole domain into the app's folder, so the script and the OpenDyslexic files answered 404 and the button never appeared. Found on 21 November 2026 by fetching the live domains; every test and axe run serves the apps at `/littlek/` and `/alab/`, where it works, so nothing here could see it. `netlify.toml` now rewrites `/js/*` and `/fonts/*` on each domain to the repository root, above the catch-all. A hostname rule cannot be tried on a deploy preview: check the two live addresses after a deploy. Anything else an app loads from outside its own folder needs the same pair of rules.
 
+## Closing a path on one deploy target closes it on one deploy target
+
+The maintainer notes were closed on 2 December with two forced 404s in
+`netlify.toml`, and went on answering 200 at
+`varnasr.github.io/Experiments/CLAUDE.md`, all 50 KB of them, for three weeks.
+`netlify.toml` governs Netlify, and Pages reads no redirect file, so the only
+way to close a path there is not to serve it.
+
+**The first fix for that was wrong, and looked right.** It deleted the file in
+`deploy-pages.yml` before the upload step. The step ran, the deploy succeeded,
+and `CLAUDE.md` went on answering 200, because **the artifact that workflow
+uploads is not what Pages serves.** The built-in `pages build and deployment`
+run is, on a `dynamic` event with a build job of its own, and it builds the
+branch with Jekyll. Two workflows both reported success and only one of them
+mattered. The only reason this was caught is that the live address was fetched
+again after the deploy rather than trusted.
+
+So the mechanism is Jekyll's `exclude` list in `_config.yml`, and
+`scripts/check.py` reads that: a path closed with a forced 404 on Netlify must
+be in it. The `rm` in the workflow stays, because it is correct if the Pages
+source is ever switched to the artifact, and the check does not accept it on
+its own. Jekyll already leaves out dotfiles and dot-directories, which is why
+`.claude` and `.env.example` answered 404 all along while `CLAUDE.md` answered
+200: that difference was the clue, and it was visible from the first probe.
+
+No page here has YAML front matter, so Jekyll copies every page verbatim and
+renders Liquid in none of them. That is what makes `_config.yml` safe to add.
+A page that grows front matter starts being processed, and these pages are
+full of braces.
+
+`/aicc_analysis/*` is the exception the check has to allow. It is closed on
+Netlify and its folder is deleted and purged from history, so there is nothing
+for the workflow to remove, and requiring a line for it would be a rule nobody
+could satisfy. The check therefore asks only about paths still in the
+checkout. Both targets answer 404 for it, no commit in any ref touches it, and
+that was verified rather than assumed, because the folder held named people
+with mobile numbers and caste.
+
+Both targets publish the whole checkout otherwise: `package.json`,
+`scripts/check.py`, the test suites and the `tools/` scripts all answer 200 on
+each. Nothing there is secret. Whether this repository should publish an
+allowlist, the way the siblings do with `stage_site.py`, is the owner's
+decision and has not been taken.
+
+## Eight test suites that nothing ran, and most of them could not have run
+
+`alab` holds eight suites, about a thousand lines: the question bank, the app
+driven end to end, the homepage, the CBSE tab, exams and syllabus, mind-map
+rendering, contrast and header height. Every one of them was in the repository
+and in no workflow, so nothing ran them. CLAUDE.md described `board.mjs` as the
+check that pins the two subjects where the app and the board disagree, and it
+was pinning nothing.
+
+Most of them could not have run anyway. Each carried its own copy of the search
+for the browser, four variants of it, and every variant looked only for
+`chrome-linux/chrome`. The agent sandbox unpacks to `chrome-linux64/`, so each
+returned undefined and left the launch to Playwright's own lookup, which
+worked only while the installed revision matched the one `playwright-core`
+asks for. `exam-syllabus.mjs` was worse: it hard-coded
+`/opt/pw-browsers/chromium-1194/chrome-linux/chrome`, a revision no longer
+installed. `scripts/axe.mjs` and `littlek/tests/sequence.mjs` carried the same
+broken search, which is how this was found: raising `playwright-core` from
+1.63.0 to 1.66.1 moved the asked-for revision from 1243 to 1260 and every
+local browser run died on "Executable doesn't exist". CI never saw any of it,
+because CI installs the browser the lockfile names.
+
+`scripts/chromium-path.mjs` is the one search now: the stable path beside the
+versioned directories first, then either layout. All ten files import it, all
+eight `alab` suites serve the repository themselves the way
+`littlek/tests/sequence.mjs` does, and all eight run in CI. Two checks hold it:
+every suite under a `tests/` directory must be named in a workflow, and no file
+but `chromium-path.mjs` may search for the browser. Three faults were injected
+and each fails: a suite dropped from every workflow, a second suite dropped,
+and a fourth copy of the search.
+
+**The headless shell shapes text differently from Chromium, and one suite
+measures text.** Putting those eight suites into CI turned `mind-render` red on
+the first run, in five subjects, with leaf text over its column by 1.7 to 4.3
+pixels, while the same suite passed here. Three guesses were wrong before the
+cause was found: it is not the webfont (Nunito Sans loads and is active in
+both), not a race against `document.fonts.ready` (holding the font back two
+seconds changes nothing), and not the browser revision (1243 and 1260 both
+pass). Playwright launches `chromium_headless_shell` by default, and the shell
+shapes Nunito Sans about 0.4% wider than full Chromium: 156.0px against
+155.4px for "Water is the universal solvent" at 11.5px. Across a 280px leaf
+column that is the 2 to 4 pixels.
+
+Neither reading is wrong, and nothing a child sees is broken: the column keeps
+a 10px margin, so the text is still 6 to 8 pixels inside the viewBox, and the
+assertion for text leaving the viewBox passes in both. The margin assertion is
+simply finer than SVG text metrics are consistent across builds. So
+`mind-render.mjs` asks for `channel: 'chromium'` rather than moving its
+threshold, and says why at the launch. `PW_CHROMIUM` still overrides, which is
+how the shell was identified. **Reproduce a CI-only failure before fixing it:**
+the shell is at `chromium_headless_shell-<rev>/chrome-headless-shell-linux64/`,
+and pointing `PW_CHROMIUM` at it reproduced all five failures here exactly. The
+other seven suites pass on the shell, so only the one that measures text asks
+for the other browser.
+
+**A check nobody runs is a check that cannot fail.** The repository had twelve
+arithmetic suites wired into CI one by one and eight browser suites wired into
+nothing.
+
 ## Testing
 
 `.github/workflows/ci.yml` runs two jobs on every push and pull request. The
@@ -1702,17 +1888,18 @@ fault-injected against a real failure when it was written, and then nothing ran
 one of them again. They read the assembled globals out of the running page
 rather than parsing the file, so each needs a server, and that is the whole
 reason they were left out: the littlek suite serves the repository itself and
-goes in as one command, and these do not. The browser job now starts
-`python3 -m http.server 8299`, waits for the page, and runs `alab/tests/*.mjs`
-with `ALAB_URL` pointing at it. About 40 seconds for all of them. Three things in
-that step are deliberate: the server's output goes to `/dev/null`, because a
-backgrounded process that inherits the step's stdout holds the step open after
-the tests have finished; every suite runs even after one fails, because a run
-that stops at the first failure tells you about one suite; and the glob means a
-new suite joins CI by existing, as `ar-spread.mjs` did the same day, the way `scripts/axe.mjs` walks the tree
-rather than a list. Fault-injected both ways: a broken suite in the middle of
-the run fails the step and the others still report, and a page that is not
-there gives up with a message rather than hanging.
+goes in as one command, and these did not.
+
+**Each suite serves the repository itself now**, on a port the operating
+system picks, so the CI step is ten `node` commands and starts nothing.
+`ALAB_URL` still points a suite at a server already running, which is how to
+drive one by hand. That replaced an earlier version of this step, which
+backgrounded `python3 -m http.server 8299` and ran `alab/tests/*.mjs` against
+it; the glob was the part worth keeping and it is gone, because **the step
+names every suite and `scripts/check.py` fails on a suite that no workflow
+names**. That check is the stronger guarantee: a glob runs a new suite and
+says nothing when somebody writes one into a directory no workflow reads.
+A new suite therefore needs a line in `ci.yml`, and CI tells you so.
 
 `.github/workflows/subresources.yml` runs `scripts/subresources.py` weekly and
 on demand, and on neither push nor pull request. It fetches each pinned CDN

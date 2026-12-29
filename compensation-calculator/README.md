@@ -33,11 +33,32 @@ schedule, and a schedule can be coded.
 
 ## Verification
 
-A published worked example (deceased aged 38, ₹4,004 a month, permanent job, eight
-dependants) gives ₹6,006 with 50% future prospects, one-fifth deducted, ₹57,658 a
-year, multiplier 15, loss of dependency ₹8,64,864; the page reproduces it. The
+Sarla Verma's own award (para 25: deceased aged 38, ₹4,004 a month, permanent job,
+a family of eight including him, so seven dependants) gives ₹6,006 a month with 50%
+future prospects, one-fifth deducted, ₹57,658 a year, multiplier 15. The judgment
+rounds ₹57,657.60 to ₹57,658 before multiplying and gets ₹8,64,870; the page does
+not round and gets ₹8,64,864. The
 enhanced conventional heads for an award in August 2026 (₹18,150 and ₹48,400)
 match the figures the Supreme Court applied in Sameem Begum.
+
+## Tests
+
+`node compensation-calculator/tests/core.mjs` runs the arithmetic in the page's
+`<script id="core">` block under node, with no browser, and runs in CI. It checks
+every age from 15 to 70 against the Sarla Verma table (para 42), the deductions
+(paras 30 and 31), the Pranay Sethi future-prospects brackets on both sides of 40,
+50 and 60, and the conventional heads on both sides of each third anniversary of
+31 October 2017 (₹16,500, ₹18,150, ₹19,965; ₹44,000, ₹48,400, ₹53,240). It also
+checks Sarla Verma's own award and a default case worked by hand, including
+interest. The date checks run in four time zones.
+
+Thirteen faults were injected one at a time and twelve fail the test. The
+thirteenth reads the dates as midnight UTC again. It passes because the 2017 base
+date and the award date then move by the same day, so the count of three-year
+steps does not change. A browser check in UTC, New York and Kolkata found the old
+and new pages give identical output. The default award date was read in UTC,
+which showed the previous day in India before 05:30; it is now the reader's local
+date.
 
 Not legal advice. Injury claims, contributory negligence, the section 164 no-fault
 scheme and a child's death are outside its scope. One HTML file, no dependencies. MIT.

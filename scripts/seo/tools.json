@@ -3,7 +3,7 @@
     "origin": "https://idealogworks.foo",
     "name": "Experiments",
     "author": "Varna Sri Raman",
-    "home_title": "Experiments · Varna Sri Raman",
+    "home_title": "Experiments | Tools that show their working",
     "home_tagline": "Tools that show their working: econometrics, poverty measurement, survey auditing, women and climate data, and legal calculators."
   },
   "tools": [
@@ -145,14 +145,16 @@
       "name": "Little K Learn & Play",
       "tagline": "Class 1 CBSE worksheets in English, Hindi, Maths and EVS, with fresh questions every time.",
       "canonical": "https://littlek.in/",
-      "share_at": "end"
+      "share_at": "end",
+      "contact": false
     },
     {
       "dir": "alab",
       "card": "alab",
       "name": "A Lab",
       "tagline": "Year-round revision for CBSE Class 8: mind maps, notes, practice, worksheets and a mock paper.",
-      "canonical": "https://alab.cloud/"
+      "canonical": "https://alab.cloud/",
+      "contact": false
     },
     {
       "dir": "library-builder",
@@ -194,8 +196,13 @@
   "pages": [
     {
       "file": "how-its-built.html",
-      "name": "How it's built · Experiments",
+      "name": "How it's built | Experiments",
       "tagline": "What each tool is checked against, with a link to every test."
+    },
+    {
+      "file": "year-2026.html",
+      "name": "The notebook in 2026 | Experiments",
+      "tagline": "What was added in 2026, month by month, and how the checking changed."
     }
   ]
 }
