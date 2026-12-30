@@ -1643,8 +1643,9 @@ reason written down: a correction here has to be composed in Devanagari with
 the grammar right, and nobody who reads the language has read what is already
 on the page. On 29 December 2026 the owner instructed that the work go ahead
 anyway. **The nineteen notes have still not been read by a native speaker**,
-which is true of the twenty-three Hindi notes as well. `CHECK_DATA` now holds
-92 keys.
+which is true of the nineteen Hindi notes as well. `CHECK_DATA` now holds
+92 keys and 102 entries, because a chapter may carry more than one note;
+`CHECKS` in `mind-render.mjs` is the count the suite holds the page to.
 
 **The `book:` field states the rule as it is taught, never as the chapter
 prints it.** The textbook has not been read here, so a note that purported to
