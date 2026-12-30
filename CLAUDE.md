@@ -2,7 +2,7 @@
 
 Shared engineering standard: @.claude/engineering-standards.md. It applies to all work in this repository. This file adds what is specific to the project, and wins where the two disagree.
 
-Thirty browser tools for development economics, law and data work, each a
+Thirty-one browser tools for development economics, law and data work, each a
 self-contained page: causal workbench, regression discontinuity, RCT planner, sampling design, trial checks, poverty and inequality,
 wage gap, fiscal incidence, multidimensional poverty, women's indicators, heat exposure, air quality, court translator,
 court filing formatter, petition builder, statutory interest, land acquisition,
@@ -20,6 +20,7 @@ node scripts/axe.mjs --page wage-gap/index.html
 python3 scripts/bind-labels.py     # report labels bound to nothing; --write to fix
 python3 scripts/seo.py             # head tags, share row, contact line; --check in CI
 python3 scripts/card-dates.py      # months on the landing cards, from git; --check in CI
+node district-explorer/tests/core.mjs  # the district data against its CSVs and the gap rules, run by CI
 node sampling-design/tests/core.mjs  # the sampling arithmetic against outside values, run by CI
 node fiscal-incidence/tests/core.mjs # the incidence arithmetic against outside values, run by CI
 node trial-checks/tests/core.mjs     # multiple-testing and bounds arithmetic, run by CI
@@ -541,6 +542,34 @@ districts). No published figure was attached to any of them, because none
 would have been true of the invented numbers. The Cost-Benefit label had never
 shown: `compute()` set the status to "Done." after the example set its
 warning, so the example now sets the warning after computing.
+
+## The district explorer carries data for two states
+
+`district-explorer` is labelled for the Indian Youth Congress, with its logo
+and colours, at the owner's request (30 December 2026), and so it does not load
+`css/tool.css` and carries no Pinpoint Ventures line (`"contact": false`). Its
+link preview, `og/district-explorer.jpg`, was drawn without Chromium and shows
+the logo; `og-cards.mjs` would replace it with the usual card.
+
+`data/*.csv` are the record and `tools/build.py` writes `data.js` from them.
+`tools/assemble.py` writes the CSVs from fact sheet text read by
+`tools/parse_factsheet.py` and from three public compilations. What each
+figure rests on:
+
+- **Uttar Pradesh, both surveys.** The official IIPS compendiums, read from a
+  public copy (github.com/Harshmalik017/NFHS); its India fact sheet is byte for
+  byte the official file. The NFHS-6 values agree with a second, separate
+  parser on all 13,950.
+- **Punjab, NFHS-6.** github.com/nabinpatra007/nfhs6-district-data-india only.
+  nfhsiips.in gives the district compendiums to a guest who leaves a name and
+  phone number, which was not done. Checked against a second compilation on
+  three indicators for all 22 districts and a third on 21 values for Barnala.
+  **Compare it with the official Punjab compendium when somebody has it.** The
+  compilation drops the brackets that mark a small sample and keeps one flag
+  for both rounds, hence the dagger on the page.
+- **Measures only in NFHS-5.** A compiled all-district table; its Uttar Pradesh
+  values match the official compendium on 26 measures, and its women's literacy
+  column does not, so literacy is left out.
 
 ## The calculators whose answers go into documents
 

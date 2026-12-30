@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IYC District Explorer | Experiments</title>
+<meta name="description" content="District figures on health, education, women and children for Uttar Pradesh and Punjab, set against the state and India, from the National Family Health Survey.">
+<!-- seo:start -->
+<link rel="canonical" href="https://idealogworks.foo/district-explorer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Experiments">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="IYC District Explorer">
+<meta property="og:description" content="Health, education, women and children in every district of Uttar Pradesh and Punjab.">
+<meta property="og:url" content="https://idealogworks.foo/district-explorer/">
+<meta property="og:image" content="https://idealogworks.foo/og/district-explorer.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IYC District Explorer: Health, education, women and children in every district of Uttar Pradesh and Punjab.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IYC District Explorer">
+<meta name="twitter:description" content="Health, education, women and children in every district of Uttar Pradesh and Punjab.">
+<meta name="twitter:image" content="https://idealogworks.foo/og/district-explorer.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IYC District Explorer","url":"https://idealogworks.foo/district-explorer/","description":"District figures on health, education, women and children for Uttar Pradesh and Punjab, set against the state and India, from the National Family Health Survey.","image":"https://idealogworks.foo/og/district-explorer.jpg","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"Varna Sri Raman"},"isPartOf":{"@type":"WebSite","name":"Experiments","url":"https://idealogworks.foo/"}}</script>
+<style>.xshare{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem .6rem;box-sizing:border-box;width:calc(100% - 2rem);max-width:960px;margin:2.5rem auto 1.5rem;padding:.85rem 1rem;background:#f5f1fa;border:1px solid #e6e3ec;border-radius:12px;font:600 15px/1.4 "Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#382280;text-align:center}.xshare .xshare-t{margin-right:.25rem;color:#382280}.xshare .xshare-l{display:inline-flex;align-items:center;min-height:36px;margin:0;padding:.3rem .95rem;border:1px solid #572e91;border-radius:99px;background:#fff;color:#382280;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;box-shadow:none}.xshare .xshare-l:hover{background:#ece4f5}.xshare .xshare-l:focus-visible{outline:3px solid #ff9911;outline-offset:2px}.xshare [hidden]{display:none!important}@media print{.xshare{display:none}}</style>
+<!-- seo:end -->
+<link rel="icon" type="image/png" href="iyc-logo.png">
+<style>
+  :root { --saffron:#f47621; --green:#0f6b2e; --green-soft:#eaf5ee; --ink:#1c2430; --dim:#475161; --line:#dfe3e8; --bg:#fbfbf9; --red:#a61b1b; --red-soft:#fdeeee; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size:17px; line-height:1.55; color:var(--ink); background:var(--bg); }
+  a { color:var(--green); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 1.1rem; }
+  .flag { height:6px; background:var(--saffron); }
+  header { background:#fff; border-bottom:4px solid var(--green); }
+  header nav { display:flex; align-items:center; gap:.9rem; padding:.55rem 0; font-size:.95rem; }
+  header nav a { min-height:40px; display:inline-flex; align-items:center; font-weight:600; text-decoration:none; }
+  header nav a:hover { text-decoration:underline; }
+  header nav a:nth-child(2) { margin-left:auto; }
+  .brand { display:flex; align-items:center; gap:1rem; padding:.3rem 0 1.1rem; }
+  .brand img { width:72px; height:72px; flex:0 0 auto; }
+  .brand p { font-weight:700; color:var(--dim); font-size:.95rem; }
+  .brand h1 { font-size:1.9rem; line-height:1.2; color:var(--ink); }
+  main { padding:1.2rem 0 2.5rem; }
+  .intro { max-width:72ch; color:var(--dim); margin-bottom:1rem; }
+  .controls { display:flex; flex-wrap:wrap; gap:1rem; align-items:flex-end; margin-bottom:1rem; }
+  fieldset { border:0; }
+  legend, label { display:block; font-weight:700; font-size:.9rem; color:var(--dim); margin-bottom:.25rem; }
+  .seg { display:inline-flex; flex-wrap:wrap; border:1.5px solid var(--green); border-radius:10px; overflow:hidden; }
+  .seg button { font:inherit; font-weight:700; min-height:46px; padding:.4rem 1rem; border:0; background:#fff; color:var(--green); cursor:pointer; }
+  .seg button[aria-pressed="true"] { background:var(--green); color:#fff; }
+  select, input[type=search] { font:inherit; font-size:16px; min-height:46px; padding:.45rem .7rem; border:1.5px solid #9aa3ae; border-radius:10px; background:#fff; color:var(--ink); width:100%; }
+  .field { flex:1 1 230px; min-width:0; }
+  .field.wide { flex:3 1 340px; }
+  button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible, .tscroll:focus-visible, summary:focus-visible { outline:3px solid var(--saffron); outline-offset:2px; }
+  h2 { font-size:1.45rem; margin:.6rem 0 .2rem; }
+  h3 { font-size:1.1rem; margin:1.6rem 0 .4rem; border-left:6px solid var(--saffron); padding-left:.6rem; }
+  .sub { color:var(--dim); font-size:.95rem; }
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1rem 0; }
+  .cards > section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:.9rem 1rem; min-width:0; }
+  .cards h3 { margin:0 0 .5rem; border:0; padding:0; font-size:1rem; }
+  .cards .behind { border-top:5px solid var(--red); }
+  .cards .ahead { border-top:5px solid var(--green); }
+  .cards li { margin:0 0 .5rem 1.1rem; font-size:.95rem; }
+  .cards li b { font-variant-numeric:tabular-nums; }
+  .tscroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); font-size:.95rem; }
+  th, td { text-align:right; padding:.5rem .6rem; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; vertical-align:top; }
+  th { font-size:.85rem; color:var(--dim); background:#f4f5f2; }
+  th:first-child, td:first-child { text-align:left; }
+  td.name { width:46%; }
+  .tag { display:inline-block; font-size:.75rem; font-weight:700; border:1px solid #8b94a0; color:var(--dim); border-radius:99px; padding:0 .45rem; margin-left:.35rem; white-space:nowrap; }
+  .better { color:var(--green); font-weight:700; }
+  .worse { color:var(--red); font-weight:700; }
+  .word { display:block; font-size:.75rem; font-weight:700; }
+  .barcell { width:28%; }
+  .bar { height:10px; border-radius:99px; background:var(--green); min-width:2px; }
+  .ref { display:flex; flex-wrap:wrap; gap:1.4rem; margin:.6rem 0 .8rem; }
+  .ref b { display:block; font-size:1.5rem; font-variant-numeric:tabular-nums; }
+  .ref span { font-size:.9rem; color:var(--dim); }
+  .actions { display:flex; flex-wrap:wrap; gap:.7rem; margin:.8rem 0; }
+  .btn { font:inherit; font-weight:700; min-height:46px; display:inline-flex; align-items:center; padding:.4rem 1.1rem; border-radius:99px; border:1.5px solid var(--green); background:#fff; color:var(--green); cursor:pointer; text-decoration:none; }
+  .notes { margin-top:2rem; border-top:1px solid var(--line); padding-top:1rem; font-size:.95rem; color:var(--dim); }
+  .notes h2 { font-size:1.15rem; color:var(--ink); }
+  .notes ul { margin:.4rem 0 .8rem 1.2rem; }
+  .notes li { margin-bottom:.35rem; }
+  details { margin:.6rem 0; } summary { cursor:pointer; font-weight:700; color:var(--green); min-height:40px; }
+  footer { border-top:5px solid var(--saffron); background:#fff; text-align:center; padding:1.2rem 1rem; font-size:.95rem; color:var(--dim); }
+  header nav #dys-font-btn { min-height:40px; border-radius:99px; }
+  [hidden] { display:none !important; }
+  @media (max-width:700px) {
+    .brand img { width:56px; height:56px; }
+    .brand h1 { font-size:1.45rem; }
+    .cards { grid-template-columns:1fr; }
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display:block; width:auto; }
+    table.stack thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    table.stack tr { display:flex; flex-wrap:wrap; border-bottom:1px solid var(--line); padding:.4rem 0; }
+    table.stack td { border:0; padding:.15rem .7rem; text-align:left; }
+    table.stack td.name { width:100%; }
+    table.stack td.barcell { width:100%; }
+    table.stack td[data-label]::before { content:attr(data-label); display:block; font-size:.72rem; font-weight:700; color:var(--dim); }
+  }
+  @media print { header nav, .controls, .actions { display:none !important; } body { font-size:12px; } .flag { display:none; } }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="flag"></div>
+<header><div class="wrap">
+  <nav data-dyslexia-slot><a href="../">Experiments</a><a href="https://github.com/Varnasr/Experiments/tree/main/district-explorer">Source</a></nav>
+  <div class="brand">
+    <img src="iyc-logo.png" alt="Indian Youth Congress logo" width="72" height="72">
+    <div>
+      <p>Indian Youth Congress</p>
+      <h1>District explorer: Uttar Pradesh and Punjab</h1>
+    </div>
+  </div>
+</div></header>
+
+<main><div class="wrap">
+  <p class="intro">Pick a district to see how its health, education, women's and children's figures compare with its state and with India. Most figures come from the National Family Health Survey of 2023-24. Those marked 2019-21 are from the earlier survey, because the newer district sheets no longer print them.</p>
+  <noscript><p>This page needs JavaScript. The figures are also in the CSV files linked in the source folder.</p></noscript>
+
+  <div class="controls">
+    <fieldset><legend>State</legend>
+      <div class="seg" id="stateSeg">
+        <button type="button" data-v="uttar-pradesh" aria-pressed="true">Uttar Pradesh</button>
+        <button type="button" data-v="punjab" aria-pressed="false">Punjab</button>
+      </div>
+    </fieldset>
+    <fieldset><legend>View</legend>
+      <div class="seg" id="viewSeg">
+        <button type="button" data-v="district" aria-pressed="true">One district</button>
+        <button type="button" data-v="compare" aria-pressed="false">All districts</button>
+        <button type="button" data-v="state" aria-pressed="false">State only</button>
+      </div>
+    </fieldset>
+  </div>
+
+  <section id="vDistrict">
+    <div class="controls">
+      <div class="field"><label for="district">District</label><select id="district"></select></div>
+      <div class="field"><label for="theme">Theme</label><select id="theme"></select></div>
+      <div class="field"><label for="search">Search indicators</label><input type="search" id="search" placeholder="anaemia, internet, marriage"></div>
+    </div>
+    <h2 id="dName"></h2>
+    <p class="sub" id="dSample"></p>
+    <div class="cards" id="gaps">
+      <section class="behind"><h3>Largest gaps where the district is behind the state</h3><ul id="behind"></ul></section>
+      <section class="ahead"><h3>Largest gaps where the district is ahead of the state</h3><ul id="ahead"></ul></section>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" id="dlDistrict">Download this district (CSV)</button>
+      <button type="button" class="btn" id="print">Print or save as PDF</button>
+    </div>
+    <div id="dTables"></div>
+  </section>
+
+  <section id="vCompare" hidden>
+    <div class="controls">
+      <div class="field wide"><label for="indicator">Indicator</label><select id="indicator"></select></div>
+      <fieldset><legend>Order</legend>
+        <div class="seg" id="sortSeg">
+          <button type="button" data-v="name" aria-pressed="true">A to Z</button>
+          <button type="button" data-v="value" aria-pressed="false">By value</button>
+        </div>
+      </fieldset>
+    </div>
+    <h2 id="cName"></h2>
+    <div class="ref" id="cRef"></div>
+    <p class="sub">Sorting by value shows the spread. It is not a ranking: districts a few points apart may not differ, because each figure comes from a sample.</p>
+    <div id="cTable"></div>
+  </section>
+
+  <section id="vState" hidden>
+    <h2 id="sName"></h2>
+    <p class="sub">The survey prints these for states and for India, and not for districts.</p>
+    <div id="sTable"></div>
+  </section>
+
+  <div class="notes">
+    <h2>How to read the figures</h2>
+    <ul>
+      <li>Figures are percentages unless the row says otherwise. NFHS-6 results are provisional.</li>
+      <li>A value in brackets rests on 25 to 49 cases. "Too few" means fewer than 25 cases, so no figure is published.</li>
+      <li>For Punjab's 2023-24 figures, a dagger (†) means the 2023-24 figure, the 2019-21 figure or both rest on a small sample.</li>
+      <li>A gap is marked "behind" or "ahead" only when it is at least 5 percentage points and the district figure is not from a small sample. The district fact sheets give no confidence intervals, so even a marked gap is a reason to look closer and not proof of a difference. Men's figures rest on much smaller samples than women's.</li>
+      <li>Indicators where higher is neither good nor bad, such as age structure or caesarean births, are never marked.</li>
+    </ul>
+    <details><summary>What some terms mean</summary>
+      <ul>
+        <li>Stunted, wasted and underweight: more than two standard deviations below the WHO standard for height for age, weight for height and weight for age, in children under 5.</li>
+        <li>Anaemia: haemoglobin below 11 g/dl for children and pregnant women, and below 12 g/dl for other women.</li>
+        <li>Unmet need: women who are not using contraception but want to delay or stop childbearing.</li>
+        <li>Adequate diet: enough food groups and enough meals a day for a child aged 6 to 23 months.</li>
+      </ul>
+    </details>
+    <h2>Sources</h2>
+    <ul>
+      <li>International Institute for Population Sciences, National Family Health Survey 2023-24 (NFHS-6), <a href="https://www.nfhsiips.in/nfhsuser/release-details.php">India, state and district fact sheets</a>, and NFHS-5 (2019-21) district fact sheets.</li>
+      <li>Punjab district figures for 2023-24 are taken from N. K. Patra's <a href="https://github.com/nabinpatra007/nfhs6-district-data-india">compilation of the district fact sheets</a>. These have not been compared with the official Punjab district compendium, so check a figure against the district fact sheet before quoting it.</li>
+      <li>District figures for 2019-21 that are shown on their own are from <a href="https://github.com/sthejas87/nfhs5DistrictAmenityAnalysis">a compiled table of the NFHS-5 district fact sheets</a>; state and India figures for them are from <a href="https://github.com/pratapvardhan/NFHS-5">P. Vardhan's NFHS-5 tables</a>.</li>
+      <li>Data files: <a href="data/uttar-pradesh.csv" download>Uttar Pradesh</a>, <a href="data/punjab.csv" download>Punjab</a>, <a href="data/indicators.csv" download>indicator list</a>, <a href="data/benchmarks.csv" download>state and India figures</a>.</li>
+    </ul>
+  </div>
+</div></main>
+<!-- share:start -->
+<aside class="xshare" aria-label="Share this tool"><span class="xshare-t">Share this tool</span><a class="xshare-l" href="https://wa.me/?text=IYC%20District%20Explorer%3A%20Health%2C%20education%2C%20women%20and%20children%20in%20every%20district%20of%20Uttar%20Pradesh%20and%20Punjab.%0Ahttps%3A%2F%2Fidealogworks.foo%2Fdistrict-explorer%2F" target="_blank" rel="noopener">WhatsApp</a><a class="xshare-l" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fidealogworks.foo%2Fdistrict-explorer%2F" target="_blank" rel="noopener">LinkedIn</a><a class="xshare-l" href="https://twitter.com/intent/tweet?text=IYC%20District%20Explorer%3A%20Health%2C%20education%2C%20women%20and%20children%20in%20every%20district%20of%20Uttar%20Pradesh%20and%20Punjab.&amp;url=https%3A%2F%2Fidealogworks.foo%2Fdistrict-explorer%2F" target="_blank" rel="noopener">X</a><button type="button" class="xshare-l" data-xshare-copy data-url="https://idealogworks.foo/district-explorer/" hidden>Copy link</button><script>(function(){var b=document.currentScript.parentNode.querySelector('[data-xshare-copy]');if(!b||!navigator.clipboard)return;b.hidden=false;var u=b.getAttribute('data-url');b.addEventListener('click',function(){navigator.clipboard.writeText(u).then(function(){b.textContent='Link copied';setTimeout(function(){b.textContent='Copy link';},2000);});});})();</script></aside>
+<!-- share:end -->
+<footer>Indian Youth Congress district explorer. The figures are from the National Family Health Survey.</footer>
+
+<script src="data.js"></script>
+<script id="core">
+/* Reading and comparing fact sheet values. No DOM here: tests/core.mjs runs it. */
+var CORE = (function () {
+  var THRESHOLD = 5;
+  function read(s) {
+    if (s === undefined || s === null || s === '' || s === 'na' || s === 'n/a') return { n: null, small: false, few: false };
+    if (s === '*') return { n: null, small: false, few: true };
+    var small = s.charAt(0) === '(';
+    var n = Number(s.replace(/[(),]/g, ''));
+    return { n: isFinite(n) ? n : null, small: small, few: false };
+  }
+  function diff(a, b) {
+    var x = read(a).n, y = read(b).n;
+    if (x === null || y === null) return null;
+    return Math.round((x - y) * 10) / 10;
+  }
+  /* A Punjab 2023-24 cell flagged in the compilation has lost its brackets,
+     so the flag itself marks the value as resting on a small sample. */
+  function isSmall(stateKey, ind, cell) {
+    if (read(cell[0]).small) return true;
+    return stateKey === 'punjab' && ind.survey === 'NFHS-6' && cell[2] === 1 && read(cell[0]).n !== null;
+  }
+  function verdict(stateKey, ind, cell, stateValue) {
+    if (!cell || ind.dir === 0 || ind.unit !== 'pct' || isSmall(stateKey, ind, cell)) return '';
+    var g = diff(cell[0], stateValue);
+    if (g === null || Math.abs(g) < THRESHOLD) return '';
+    return g * ind.dir > 0 ? 'ahead' : 'behind';
+  }
+  function show(s, unit) {
+    var r = read(s);
+    if (r.few) return 'Too few';
+    if (r.n === null) return 'n/a';
+    var t = unit === 'pct' || unit === 'number' ? r.n.toFixed(1) : r.n.toLocaleString('en-IN');
+    if (unit === 'rupees') t = '₹' + t;
+    return r.small ? '(' + t + ')' : t;
+  }
+  function csvCell(v) {
+    var s = String(v === null || v === undefined ? '' : v);
+    return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  return { THRESHOLD: THRESHOLD, read: read, diff: diff, isSmall: isSmall, verdict: verdict, show: show, csvCell: csvCell };
+})();
+</script>
+<script>
+(function () {
+  var D = window.DISTRICT_DATA;
+  var THEMES = [
+    ['youth', 'Young people and women'], ['house', 'Households and registration'], ['education', 'Education and internet'],
+    ['family', 'Marriage and family planning'], ['birth', 'Pregnancy, birth and after'], ['illness', 'Vaccines and child illness'],
+    ['child', 'Child feeding and nutrition'], ['anaemia', 'Anaemia'], ['adult', 'Adult weight'],
+    ['sugar', 'Blood sugar and blood pressure'], ['women', 'Women\'s assets and health'], ['tobacco', 'Tobacco and alcohol'],
+    ['screening', 'Cancer screening']
+  ];
+  var st = { s: 'uttar-pradesh', view: 'district', d: 'Agra', i: 'n6-12', sort: 'name', theme: 'youth', q: '' };
+  var $ = function (id) { return document.getElementById(id); };
+  var byCode = {};
+  D.indicators.forEach(function (x) { byCode[x.code] = x; });
+
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function state() { return D.states[st.s]; }
+  function names() { return Object.keys(state().districts).sort(); }
+  function bench(code, area) { return (D.bench[code] || {})[area] || ['', '']; }
+  function themeName(k) { return THEMES.filter(function (t) { return t[0] === k; })[0][1]; }
+  function signed(g, unit) {
+    if (g === null) return 'n/a';
+    var a = unit === 'pct' ? Math.abs(g).toFixed(1) : Math.abs(g).toLocaleString('en-IN');
+    return (g > 0 ? '+' : g < 0 ? '−' : '') + a;
+  }
+  function shown(ind, cell) {
+    var t = CORE.show(cell[0], ind.unit);
+    if (CORE.isSmall(st.s, ind, cell) && !CORE.read(cell[0]).small) t += ' †';
+    return t;
+  }
+  function changeText(ind, cell) {
+    if (ind.survey === 'NFHS-5') return '';
+    var g = CORE.diff(cell[0], cell[1]);
+    if (g === null) return 'n/a';
+    var small = CORE.isSmall(st.s, ind, cell) || CORE.read(cell[1]).small;
+    return small ? '(' + signed(g, ind.unit) + ')' : signed(g, ind.unit);
+  }
+  function td(label, text, cls) {
+    var c = el('td', label ? { 'data-label': label } : {}, text);
+    if (cls) c.className = cls;
+    return c;
+  }
+  function table(caption, heads) {
+    var wrap = el('div', { 'class': 'tscroll', tabindex: '0', role: 'region', 'aria-label': caption });
+    var t = el('table', { 'class': 'stack' });
+    var tr = el('tr');
+    heads.forEach(function (h) { tr.appendChild(el('th', { scope: 'col' }, h)); });
+    var thead = el('thead'); thead.appendChild(tr); t.appendChild(thead);
+    var body = el('tbody'); t.appendChild(body); wrap.appendChild(t);
+    return { wrap: wrap, body: body };
+  }
+  function nameCell(ind) {
+    var c = td('', ind.label, 'name');
+    if (ind.survey === 'NFHS-5') c.appendChild(el('span', { 'class': 'tag' }, '2019-21'));
+    return c;
+  }
+  function gapCell(ind, cell, ref) {
+    var g = CORE.diff(cell[0], ref);
+    var v = CORE.verdict(st.s, ind, cell, ref);
+    var c = td('Gap to state', signed(g, ind.unit), v === 'behind' ? 'worse' : v === 'ahead' ? 'better' : '');
+    if (v) c.appendChild(el('span', { 'class': 'word' }, v));
+    return c;
+  }
+
+  function renderDistrict() {
+    var cells = state().districts[st.d], sname = state().name;
+    $('dName').textContent = st.d + ', ' + sname;
+    var sm = state().samples[st.d];
+    $('dSample').textContent = sm ? 'NFHS-6 sample: ' + sm[0].toLocaleString('en-IN') + ' households, ' + sm[1].toLocaleString('en-IN') + ' women and ' + sm[2].toLocaleString('en-IN') + ' men.' : '';
+
+    var marked = D.indicators.map(function (ind) {
+      var cell = cells[ind.code];
+      var ref = bench(ind.code, sname)[0];
+      return { ind: ind, cell: cell, ref: ref, v: CORE.verdict(st.s, ind, cell, ref), g: CORE.diff(cell[0], ref) };
+    });
+    ['behind', 'ahead'].forEach(function (k) {
+      var list = $(k); list.textContent = '';
+      var top = marked.filter(function (m) { return m.v === k; })
+        .sort(function (a, b) { return Math.abs(b.g) - Math.abs(a.g); }).slice(0, 6);
+      top.forEach(function (m) {
+        var li = el('li', {}, m.ind.label + (m.ind.survey === 'NFHS-5' ? ' (2019-21)' : '') + ': ');
+        li.appendChild(el('b', {}, shown(m.ind, m.cell) + ' against ' + CORE.show(m.ref, m.ind.unit)));
+        list.appendChild(li);
+      });
+      if (!top.length) list.appendChild(el('li', {}, 'No gap of 5 points or more.'));
+    });
+
+    var box = $('dTables'); box.textContent = '';
+    var q = st.q.trim().toLowerCase();
+    var groups = THEMES.filter(function (t) { return st.theme === 'all' ? t[0] !== 'youth' : t[0] === st.theme; });
+    if (q) groups = THEMES.filter(function (t) { return t[0] !== 'youth'; });
+    var count = 0;
+    groups.forEach(function (t) {
+      var list = D.indicators.filter(function (ind) {
+        if (q) return ind.theme === t[0] && ind.label.toLowerCase().indexOf(q) !== -1;
+        return t[0] === 'youth' ? ind.youth === 1 : ind.theme === t[0];
+      });
+      if (!list.length) return;
+      count += list.length;
+      box.appendChild(el('h3', {}, t[1]));
+      var tb = table(t[1] + ' table', ['Indicator', st.d, sname, 'India', 'Change since 2019-21', 'Gap to state']);
+      list.forEach(function (ind) {
+        var cell = cells[ind.code], tr = el('tr');
+        tr.appendChild(nameCell(ind));
+        tr.appendChild(td(st.d, shown(ind, cell)));
+        tr.appendChild(td(sname, CORE.show(bench(ind.code, sname)[0], ind.unit)));
+        tr.appendChild(td('India', CORE.show(bench(ind.code, 'India')[0], ind.unit)));
+        tr.appendChild(td(ind.survey === 'NFHS-5' ? '' : 'Change since 2019-21', changeText(ind, cell)));
+        tr.appendChild(gapCell(ind, cell, bench(ind.code, sname)[0]));
+        tb.body.appendChild(tr);
+      });
+      box.appendChild(tb.wrap);
+    });
+    if (!count) box.appendChild(el('p', {}, 'No indicator matches that search.'));
+  }
+
+  function renderCompare() {
+    var ind = byCode[st.i], sname = state().name;
+    $('cName').textContent = ind.label + (ind.survey === 'NFHS-5' ? ' (2019-21)' : ' (2023-24)');
+    var ref = $('cRef'); ref.textContent = '';
+    [[sname, bench(ind.code, sname)[0]], ['India', bench(ind.code, 'India')[0]]].forEach(function (r) {
+      var d = el('div'); d.appendChild(el('b', {}, CORE.show(r[1], ind.unit))); d.appendChild(el('span', {}, r[0])); ref.appendChild(d);
+    });
+    var rows = names().map(function (n) { var c = state().districts[n][ind.code]; return { n: n, c: c, v: CORE.read(c[0]).n }; });
+    if (st.sort === 'value') rows.sort(function (a, b) {
+      if (a.v === null) return 1;
+      if (b.v === null) return -1;
+      return b.v - a.v || a.n.localeCompare(b.n);
+    });
+    var max = Math.max.apply(null, rows.map(function (r) { return r.v || 0; })) || 1;
+    var tb = table('All districts table', ['District', 'Value', 'Gap to state', 'Change since 2019-21', '']);
+    rows.forEach(function (r) {
+      var tr = el('tr'), first = td('', '', 'name');
+      var b = el('button', { type: 'button', 'class': 'btn' }, r.n);
+      b.addEventListener('click', function () { st.d = r.n; st.view = 'district'; render(); window.scrollTo(0, 0); });
+      first.appendChild(b); tr.appendChild(first);
+      tr.appendChild(td('Value', shown(ind, r.c)));
+      tr.appendChild(gapCell(ind, r.c, bench(ind.code, sname)[0]));
+      tr.appendChild(td(ind.survey === 'NFHS-5' ? '' : 'Change since 2019-21', changeText(ind, r.c)));
+      var bc = td('', '', 'barcell');
+      if (r.v !== null) { var bar = el('div', { 'class': 'bar', 'aria-hidden': 'true' }); bar.style.width = (100 * r.v / max) + '%'; bc.appendChild(bar); }
+      tr.appendChild(bc);
+      tb.body.appendChild(tr);
+    });
+    $('cTable').textContent = ''; $('cTable').appendChild(tb.wrap);
+  }
+
+  function renderState() {
+    var sname = state().name;
+    $('sName').textContent = 'State figures for ' + sname;
+    var tb = table('State figures table', ['Indicator', sname + ' 2023-24', sname + ' 2019-21', 'India 2023-24', 'India 2019-21']);
+    var seen = {};
+    D.stateOnly.forEach(function (r) {
+      seen[r[0]] = seen[r[0]] || { label: r[1] };
+      seen[r[0]][r[2]] = [r[3], r[4]];
+    });
+    Object.keys(seen).sort(function (a, b) { return a - b; }).forEach(function (k) {
+      var x = seen[k], tr = el('tr');
+      var unit = /^Total fertility/.test(x.label) ? 'number' : 'pct';
+      tr.appendChild(td('', x.label, 'name'));
+      tr.appendChild(td('2023-24', CORE.show(x[sname][0], unit)));
+      tr.appendChild(td('2019-21', CORE.show(x[sname][1], unit)));
+      tr.appendChild(td('India 2023-24', CORE.show(x.India[0], unit)));
+      tr.appendChild(td('India 2019-21', CORE.show(x.India[1], unit)));
+      tb.body.appendChild(tr);
+    });
+    $('sTable').textContent = ''; $('sTable').appendChild(tb.wrap);
+  }
+
+  function fillDistricts() {
+    var sel = $('district'); sel.textContent = '';
+    names().forEach(function (n) { sel.appendChild(el('option', { value: n }, n)); });
+    if (names().indexOf(st.d) === -1) st.d = names()[0];
+  }
+  function fillStatic() {
+    var th = $('theme');
+    THEMES.forEach(function (t) { th.appendChild(el('option', { value: t[0] }, t[1])); });
+    th.appendChild(el('option', { value: 'all' }, 'All indicators'));
+    var ind = $('indicator');
+    THEMES.slice(1).forEach(function (t) {
+      var g = el('optgroup', { label: t[1] });
+      D.indicators.filter(function (x) { return x.theme === t[0]; }).forEach(function (x) {
+        g.appendChild(el('option', { value: x.code }, x.label + (x.survey === 'NFHS-5' ? ' (2019-21)' : '')));
+      });
+      ind.appendChild(g);
+    });
+  }
+  function press(segId, v) {
+    Array.prototype.forEach.call($(segId).children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === v)); });
+  }
+  function render() {
+    fillDistricts();
+    press('stateSeg', st.s); press('viewSeg', st.view); press('sortSeg', st.sort);
+    $('district').value = st.d; $('theme').value = st.theme; $('indicator').value = st.i;
+    $('vDistrict').hidden = st.view !== 'district';
+    $('vCompare').hidden = st.view !== 'compare';
+    $('vState').hidden = st.view !== 'state';
+    if (st.view === 'district') renderDistrict();
+    else if (st.view === 'compare') renderCompare();
+    else renderState();
+    var p = new URLSearchParams({ s: st.s, view: st.view });
+    if (st.view === 'district') p.set('d', st.d);
+    if (st.view === 'compare') p.set('i', st.i);
+    history.replaceState(null, '', '?' + p.toString());
+  }
+  function wire(segId, key) {
+    $(segId).addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (b) { st[key] = b.getAttribute('data-v'); render(); }
+    });
+  }
+  function download() {
+    var cells = state().districts[st.d], sname = state().name;
+    var out = [['District', 'Indicator', 'Survey', 'District value', 'Earlier district value', 'Small sample', sname, 'India']];
+    D.indicators.forEach(function (ind) {
+      var c = cells[ind.code];
+      out.push([st.d, ind.label, ind.survey, c[0], c[1], c[2] ? 'yes' : '', bench(ind.code, sname)[0], bench(ind.code, 'India')[0]]);
+    });
+    var text = '﻿' + out.map(function (r) { return r.map(CORE.csvCell).join(','); }).join('\n') + '\n';
+    var a = el('a', { download: st.d.replace(/ /g, '-').toLowerCase() + '-nfhs.csv' });
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(a.href);
+  }
+
+  var p = new URLSearchParams(location.search);
+  if (D.states[p.get('s')]) st.s = p.get('s');
+  if (['district', 'compare', 'state'].indexOf(p.get('view')) !== -1) st.view = p.get('view');
+  if (p.get('d') && D.states[st.s].districts[p.get('d')]) st.d = p.get('d');
+  if (byCode[p.get('i')]) st.i = p.get('i');
+  if (!D.states[st.s].districts[st.d]) st.d = names()[0];
+  fillStatic();
+  wire('stateSeg', 's'); wire('viewSeg', 'view'); wire('sortSeg', 'sort');
+  $('district').addEventListener('change', function () { st.d = this.value; render(); });
+  $('theme').addEventListener('change', function () { st.theme = this.value; st.q = ''; $('search').value = ''; render(); });
+  $('search').addEventListener('input', function () { st.q = this.value; renderDistrict(); });
+  $('indicator').addEventListener('change', function () { st.i = this.value; render(); });
+  $('dlDistrict').addEventListener('click', download);
+  $('print').addEventListener('click', function () { window.print(); });
+  render();
+})();
+</script>
+<script src="../js/dyslexia-font.js" defer></script>
+</body>
+</html>
