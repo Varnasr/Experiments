@@ -42,8 +42,11 @@ the Indian Youth Congress lockup.
 
 ## Limits
 
-- Punjab's NFHS-6 district figures have not been checked against the official
-  Punjab compendium. 30 of them, from 12 districts, match newspaper reports.
+- Punjab's NFHS-6 district figures (2,046 entries, blanks included) agree with
+  Saket Choudhary's separate extraction of the same fact sheets
+  (saket-choudhary.me/nfhs6), compared on 30 December 2026. 30 of them, from 12
+  districts, also match newspaper reports. They have not been compared with the
+  official PDFs.
 - No change since 2019-21 is shown for rotavirus vaccination or hygienic
   menstrual protection: the two rounds do not measure the same thing.
 - The district fact sheets give no confidence intervals. The page marks a gap
