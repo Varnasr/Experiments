@@ -13,6 +13,23 @@ India. An example made for the Indian Youth Congress.
 - 9 indicators printed for states and India only, such as women's paid work and
   spousal violence.
 
+## Views
+
+- One district: a map of the state coloured by each district's gap to the state,
+  six headline measures, the largest gaps, and every measure as a dot against
+  the state and India, or against the district's own 2019-21 figure.
+- All districts: the same map beside one bar per district.
+- State only: the figures the survey prints for states and not districts.
+
+## Map and logo
+
+`map.js` holds district outlines from OpenStreetMap (© OpenStreetMap
+contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)), taken
+from the vardhan-maps npm package 0.21.0 and simplified. The simplified outlines
+are offered under the same licence. They are not survey or official boundaries.
+Malerkotla (2021) has no separate figures and is left uncoloured. The logo is
+the Indian Youth Congress lockup.
+
 ## Sources
 
 | Figures | Source |
@@ -25,8 +42,10 @@ India. An example made for the Indian Youth Congress.
 
 ## Limits
 
-- Punjab's NFHS-6 district figures have not been compared with the official
-  Punjab compendium.
+- Punjab's NFHS-6 district figures have not been checked against the official
+  Punjab compendium. 30 of them, from 12 districts, match newspaper reports.
+- No change since 2019-21 is shown for rotavirus vaccination or hygienic
+  menstrual protection: the two rounds do not measure the same thing.
 - The district fact sheets give no confidence intervals. The page marks a gap
   only at 5 percentage points or more, and never for a small-sample figure.
 - NFHS-6 results are provisional.
@@ -36,6 +55,7 @@ India. An example made for the Indian Youth Congress.
 
 ```bash
 python3 district-explorer/tools/build.py   # data.js from data/*.csv
+python3 district-explorer/tools/build_map.py <unpacked vardhan-maps>   # map.js
 node district-explorer/tests/core.mjs
 ```
 

@@ -25,83 +25,139 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IYC District Explorer","url":"https://idealogworks.foo/district-explorer/","description":"District figures on health, education, women and children for Uttar Pradesh and Punjab, set against the state and India, from the National Family Health Survey.","image":"https://idealogworks.foo/og/district-explorer.jpg","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"author":{"@type":"Person","name":"Varna Sri Raman"},"isPartOf":{"@type":"WebSite","name":"Experiments","url":"https://idealogworks.foo/"}}</script>
 <style>.xshare{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.5rem .6rem;box-sizing:border-box;width:calc(100% - 2rem);max-width:960px;margin:2.5rem auto 1.5rem;padding:.85rem 1rem;background:#f5f1fa;border:1px solid #e6e3ec;border-radius:12px;font:600 15px/1.4 "Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#382280;text-align:center}.xshare .xshare-t{margin-right:.25rem;color:#382280}.xshare .xshare-l{display:inline-flex;align-items:center;min-height:36px;margin:0;padding:.3rem .95rem;border:1px solid #572e91;border-radius:99px;background:#fff;color:#382280;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer;box-shadow:none}.xshare .xshare-l:hover{background:#ece4f5}.xshare .xshare-l:focus-visible{outline:3px solid #ff9911;outline-offset:2px}.xshare [hidden]{display:none!important}@media print{.xshare{display:none}}</style>
 <!-- seo:end -->
-<link rel="icon" type="image/png" href="iyc-logo.png">
+<link rel="icon" type="image/png" href="iyc-mark.png">
 <style>
-  :root { --saffron:#f47621; --green:#0f6b2e; --green-soft:#eaf5ee; --ink:#1c2430; --dim:#475161; --line:#dfe3e8; --bg:#fbfbf9; --red:#a61b1b; --red-soft:#fdeeee; }
+  :root { --blue:#1356bf; --blue-deep:#0a3376; --blue-soft:#eef3fc; --orange:#f47621; --green:#1c924e; --behind:#b45309; --ink:#1c2430; --dim:#475161; --line:#dfe3ea; --bg:#f7f8fb; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size:17px; line-height:1.55; color:var(--ink); background:var(--bg); }
-  a { color:var(--green); }
-  .wrap { max-width:1080px; margin:0 auto; padding:0 1.1rem; }
-  .flag { height:6px; background:var(--saffron); }
-  header { background:#fff; border-bottom:4px solid var(--green); }
-  header nav { display:flex; align-items:center; gap:.9rem; padding:.55rem 0; font-size:.95rem; }
-  header nav a { min-height:40px; display:inline-flex; align-items:center; font-weight:600; text-decoration:none; }
+  body { font-family:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size:17px; line-height:1.5; color:var(--ink); background:var(--bg); }
+  a { color:var(--blue); }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 1.1rem; }
+  .flag { height:6px; background:var(--orange); }
+  header { background:var(--blue); color:#fff; border-bottom:6px solid var(--green); }
+  header nav { display:flex; align-items:center; gap:.9rem; padding:.4rem 0; font-size:.95rem; }
+  header nav a { min-height:40px; display:inline-flex; align-items:center; font-weight:600; text-decoration:none; color:#fff; }
   header nav a:hover { text-decoration:underline; }
   header nav a:nth-child(2) { margin-left:auto; }
-  .brand { display:flex; align-items:center; gap:1rem; padding:.3rem 0 1.1rem; }
-  .brand img { width:72px; height:72px; flex:0 0 auto; }
-  .brand p { font-weight:700; color:var(--dim); font-size:.95rem; }
-  .brand h1 { font-size:1.9rem; line-height:1.2; color:var(--ink); }
-  main { padding:1.2rem 0 2.5rem; }
-  .intro { max-width:72ch; color:var(--dim); margin-bottom:1rem; }
-  .controls { display:flex; flex-wrap:wrap; gap:1rem; align-items:flex-end; margin-bottom:1rem; }
+  .brand { padding:0 0 .9rem; }
+  .brand img { display:block; width:min(100%,340px); height:auto; }
+  .brand h1 { font-size:1.75rem; line-height:1.15; margin-top:.55rem; }
+  .brand p { font-size:.98rem; color:#dbe7fb; margin-top:.2rem; max-width:95ch; }
+  main { padding:1.1rem 0 2.5rem; }
+  .controls { display:flex; flex-wrap:wrap; gap:.9rem; align-items:flex-end; margin-bottom:1rem; }
   fieldset { border:0; }
-  legend, label { display:block; font-weight:700; font-size:.9rem; color:var(--dim); margin-bottom:.25rem; }
-  .seg { display:inline-flex; flex-wrap:wrap; border:1.5px solid var(--green); border-radius:10px; overflow:hidden; }
-  .seg button { font:inherit; font-weight:700; min-height:46px; padding:.4rem 1rem; border:0; background:#fff; color:var(--green); cursor:pointer; }
-  .seg button[aria-pressed="true"] { background:var(--green); color:#fff; }
-  select, input[type=search] { font:inherit; font-size:16px; min-height:46px; padding:.45rem .7rem; border:1.5px solid #9aa3ae; border-radius:10px; background:#fff; color:var(--ink); width:100%; }
-  .field { flex:1 1 230px; min-width:0; }
+  legend, label { display:block; font-weight:700; font-size:.88rem; color:var(--dim); margin-bottom:.2rem; }
+  .seg { display:inline-flex; flex-wrap:wrap; border:1.5px solid var(--blue); border-radius:10px; overflow:hidden; }
+  .seg button { font:inherit; font-weight:700; min-height:46px; padding:.35rem .95rem; border:0; background:#fff; color:var(--blue); cursor:pointer; }
+  .seg button[aria-pressed="true"] { background:var(--blue); color:#fff; }
+  select, input[type=search] { font:inherit; font-size:16px; min-height:46px; padding:.4rem .7rem; border:1.5px solid #9aa3ae; border-radius:10px; background:#fff; color:var(--ink); width:100%; }
+  .field { flex:1 1 220px; min-width:0; }
   .field.wide { flex:3 1 340px; }
-  button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible, .tscroll:focus-visible, summary:focus-visible { outline:3px solid var(--saffron); outline-offset:2px; }
-  h2 { font-size:1.45rem; margin:.6rem 0 .2rem; }
-  h3 { font-size:1.1rem; margin:1.6rem 0 .4rem; border-left:6px solid var(--saffron); padding-left:.6rem; }
-  .sub { color:var(--dim); font-size:.95rem; }
-  .cards { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1rem 0; }
-  .cards > section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:.9rem 1rem; min-width:0; }
-  .cards h3 { margin:0 0 .5rem; border:0; padding:0; font-size:1rem; }
-  .cards .behind { border-top:5px solid var(--red); }
-  .cards .ahead { border-top:5px solid var(--green); }
-  .cards li { margin:0 0 .5rem 1.1rem; font-size:.95rem; }
-  .cards li b { font-variant-numeric:tabular-nums; }
+  button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible, .tscroll:focus-visible, summary:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
+  h2 { font-size:1.45rem; line-height:1.25; }
+  h3 { font-size:1.15rem; line-height:1.3; }
+  .sub { color:var(--dim); font-size:.93rem; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:1rem 1.1rem; min-width:0; }
+  .top { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem; align-items:start; }
+  .mapcard { position:sticky; top:8px; }
+  .mapcard .field { margin-bottom:.7rem; }
+  .mapcard h2 { font-size:1.2rem; }
+  .mapbox { position:relative; margin:.5rem 0; }
+  .mapbox svg { display:block; width:100%; height:auto; max-height:72vh; }
+  .mapbox path.d { stroke:#fff; stroke-width:1.6; cursor:pointer; }
+  .mapbox path.none { fill:#eceef2; }
+  .mapbox path.d:hover { stroke:var(--ink); stroke-width:3; }
+  .mapbox path.sel { fill:none; stroke:var(--ink); stroke-width:5; pointer-events:none; }
+  .tip { position:absolute; z-index:2; pointer-events:none; background:var(--ink); color:#fff; border-radius:8px; padding:.35rem .6rem; font-size:.88rem; line-height:1.35; white-space:nowrap; transform:translate(-50%,-115%); }
+  .key { display:flex; flex-wrap:wrap; gap:.25rem .9rem; font-size:.85rem; color:var(--dim); list-style:none; }
+  .key li { display:flex; align-items:center; gap:.35rem; }
+  .sw { display:inline-block; width:15px; height:15px; border-radius:4px; flex:0 0 auto; }
+  .sw.hatch { background:repeating-linear-gradient(45deg,#b9c0ca 0 3px,#fff 3px 6px); }
+  .tiles { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem; margin:.8rem 0; }
+  .tile { border-radius:12px; padding:.55rem .7rem; background:var(--blue-soft); }
+  .tile b { display:block; font-size:2rem; line-height:1.1; }
+  .tile span { font-size:.82rem; line-height:1.3; display:block; color:var(--dim); }
+  .tile.behind { background:#fdf0e6; } .tile.behind b { color:var(--behind); }
+  .tile.ahead b { color:var(--blue); }
+  .tile.level { background:#f0f2f5; }
+  .meter { padding:.65rem 0; border-top:1px solid var(--line); }
+  .meter .head { display:flex; justify-content:space-between; align-items:baseline; gap:.8rem; }
+  .meter .head span { font-weight:600; font-size:.97rem; }
+  .meter .head b { font-size:1.45rem; font-variant-numeric:tabular-nums; }
+  .meter .foot { font-size:.83rem; color:var(--dim); }
+  .track { position:relative; height:22px; margin:.15rem 6px; }
+  .track::before { content:""; position:absolute; left:0; right:0; top:10px; height:2px; background:#e3e7ee; }
+  .track i { position:absolute; display:block; }
+  .fill { left:0; top:7px; height:8px; border-radius:0 4px 4px 0; background:var(--blue); }
+  .fill.small { opacity:.4; }
+  .st { top:1px; width:3px; height:20px; margin-left:-1.5px; background:var(--ink); }
+  .in { top:3px; width:0; height:16px; margin-left:-1px; border-left:2px dashed #6b7482; }
+  .dot { top:4px; width:14px; height:14px; margin-left:-7px; border-radius:99px; background:var(--blue); box-shadow:0 0 0 2px #fff; }
+  .dot.small { opacity:.4; }
+  .was { top:4px; width:14px; height:14px; margin-left:-7px; border-radius:99px; background:#fff; border:2.5px solid var(--blue); }
+  .link { top:9.5px; height:3px; background:#8db2ee; }
+  .behindword { color:var(--behind); font-weight:700; }
+  .aheadword { color:var(--blue); font-weight:700; }
+  .block { margin-top:1.4rem; }
+  .gaps { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:.7rem; }
+  .gap { padding:.45rem 0; border-top:1px solid var(--line); }
+  .gap .name { font-size:.93rem; line-height:1.35; }
+  .gap .barline { display:flex; align-items:center; gap:.55rem; margin-top:.2rem; }
+  .gap .bar { height:12px; border-radius:0 4px 4px 0; min-width:3px; flex:0 0 auto; }
+  .gap.behind .barline { flex-direction:row-reverse; }
+  .gap.behind .bar { background:var(--behind); border-radius:4px 0 0 4px; }
+  .gap.ahead .bar { background:var(--blue); }
+  .gap.behind .name, .gap.behind .nums { text-align:right; }
+  .gap .pts { font-weight:700; font-size:.93rem; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .gap .nums { font-size:.82rem; color:var(--dim); }
+  .rowhead { display:flex; flex-wrap:wrap; gap:.6rem 1.2rem; align-items:center; justify-content:space-between; margin:.4rem 0; }
+  .row { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,5fr) minmax(0,3fr); gap:.2rem 1rem; align-items:center; padding:.55rem 0; border-top:1px solid var(--line); }
+  .row .label { font-size:.95rem; line-height:1.35; }
+  .row .nums { text-align:right; font-variant-numeric:tabular-nums; font-size:.85rem; color:var(--dim); }
+  .row .nums b { display:block; font-size:1.15rem; color:var(--ink); }
+  .row .nums span { display:block; }
+  .scale { display:flex; justify-content:space-between; font-size:.75rem; color:var(--dim); margin:0 6px; font-variant-numeric:tabular-nums; }
+  .tag { display:inline-block; font-size:.72rem; font-weight:700; border:1px solid #8b94a0; color:var(--dim); border-radius:99px; padding:0 .4rem; margin-left:.3rem; white-space:nowrap; }
+  .note { display:block; font-size:.8rem; color:var(--dim); }
+  .grouphead { border-left:6px solid var(--orange); padding-left:.6rem; margin:1.3rem 0 .4rem; }
+  .rank { display:grid; grid-template-columns:minmax(0,9rem) minmax(0,1fr) 3.4rem; gap:.6rem; align-items:center; width:100%; min-height:34px; border:0; border-top:1px solid var(--line); background:none; font:inherit; font-size:.92rem; color:var(--ink); text-align:left; cursor:pointer; padding:.1rem 0; }
+  .rank:hover { background:var(--blue-soft); }
+  .rank .track { height:20px; margin:0; } .rank .track::before { display:none; }
+  .rank .fill { top:5px; height:10px; }
+  .rank .st { top:0; width:2px; } .rank .in { top:0; height:20px; }
+  .rank b { text-align:right; font-variant-numeric:tabular-nums; }
   .tscroll { overflow-x:auto; }
-  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); font-size:.95rem; }
-  th, td { text-align:right; padding:.5rem .6rem; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; vertical-align:top; }
-  th { font-size:.85rem; color:var(--dim); background:#f4f5f2; }
-  th:first-child, td:first-child { text-align:left; }
-  td.name { width:46%; }
-  .tag { display:inline-block; font-size:.75rem; font-weight:700; border:1px solid #8b94a0; color:var(--dim); border-radius:99px; padding:0 .45rem; margin-left:.35rem; white-space:nowrap; }
-  .better { color:var(--green); font-weight:700; }
-  .worse { color:var(--red); font-weight:700; }
-  .word { display:block; font-size:.75rem; font-weight:700; }
-  .barcell { width:28%; }
-  .bar { height:10px; border-radius:99px; background:var(--green); min-width:2px; }
-  .ref { display:flex; flex-wrap:wrap; gap:1.4rem; margin:.6rem 0 .8rem; }
-  .ref b { display:block; font-size:1.5rem; font-variant-numeric:tabular-nums; }
-  .ref span { font-size:.9rem; color:var(--dim); }
-  .actions { display:flex; flex-wrap:wrap; gap:.7rem; margin:.8rem 0; }
-  .btn { font:inherit; font-weight:700; min-height:46px; display:inline-flex; align-items:center; padding:.4rem 1.1rem; border-radius:99px; border:1.5px solid var(--green); background:#fff; color:var(--green); cursor:pointer; text-decoration:none; }
-  .notes { margin-top:2rem; border-top:1px solid var(--line); padding-top:1rem; font-size:.95rem; color:var(--dim); }
+  .actions { display:flex; flex-wrap:wrap; gap:.7rem; margin:1rem 0 0; }
+  .btn { font:inherit; font-weight:700; min-height:46px; display:inline-flex; align-items:center; padding:.4rem 1.1rem; border-radius:99px; border:1.5px solid var(--blue); background:#fff; color:var(--blue); cursor:pointer; }
+  .notes { margin-top:2rem; border-top:1px solid var(--line); padding-top:1rem; font-size:.93rem; color:var(--dim); }
   .notes h2 { font-size:1.15rem; color:var(--ink); }
   .notes ul { margin:.4rem 0 .8rem 1.2rem; }
   .notes li { margin-bottom:.35rem; }
-  details { margin:.6rem 0; } summary { cursor:pointer; font-weight:700; color:var(--green); min-height:40px; }
-  footer { border-top:5px solid var(--saffron); background:#fff; text-align:center; padding:1.2rem 1rem; font-size:.95rem; color:var(--dim); }
+  details { margin:.6rem 0; } summary { cursor:pointer; font-weight:700; color:var(--blue); min-height:40px; }
+  footer { border-top:6px solid var(--orange); background:#fff; text-align:center; padding:1.2rem 1rem; font-size:.93rem; color:var(--dim); }
   header nav #dys-font-btn { min-height:40px; border-radius:99px; }
   [hidden] { display:none !important; }
-  @media (max-width:700px) {
-    .brand img { width:56px; height:56px; }
-    .brand h1 { font-size:1.45rem; }
-    .cards { grid-template-columns:1fr; }
-    table.stack, table.stack tbody, table.stack tr, table.stack td { display:block; width:auto; }
-    table.stack thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-    table.stack tr { display:flex; flex-wrap:wrap; border-bottom:1px solid var(--line); padding:.4rem 0; }
-    table.stack td { border:0; padding:.15rem .7rem; text-align:left; }
-    table.stack td.name { width:100%; }
-    table.stack td.barcell { width:100%; }
-    table.stack td[data-label]::before { content:attr(data-label); display:block; font-size:.72rem; font-weight:700; color:var(--dim); }
+  @media (prefers-reduced-motion:no-preference) {
+    .fill, .gap .bar { animation:grow .5s ease-out both; transform-origin:left; }
+    .gap.behind .bar { transform-origin:right; }
+    .mapbox path.d { transition:fill .3s; }
+    @keyframes grow { from { transform:scaleX(0); } }
   }
-  @media print { header nav, .controls, .actions { display:none !important; } body { font-size:12px; } .flag { display:none; } }
+  @media (max-width:860px) {
+    .top { grid-template-columns:minmax(0,1fr); }
+    .mapcard { position:static; }
+    .gaps { grid-template-columns:minmax(0,1fr); }
+    .gap.behind .barline { flex-direction:row; }
+    .gap.behind .bar { border-radius:0 4px 4px 0; }
+    .gap.behind .name, .gap.behind .nums { text-align:left; }
+  }
+  @media (max-width:640px) {
+    .brand h1 { font-size:1.5rem; }
+    .row { grid-template-columns:minmax(0,1fr) auto; }
+    .row .plot { grid-column:1 / -1; grid-row:2; }
+    .rank { grid-template-columns:minmax(0,7rem) minmax(0,1fr) 3.2rem; }
+    .tiles b { font-size:1.6rem; }
+  }
+  @media print { header nav, .controls, .actions { display:none !important; } body { font-size:12px; background:#fff; } .flag { display:none; } .mapcard { position:static; } header { -webkit-print-color-adjust:exact; print-color-adjust:exact; } * { -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,16 +168,13 @@
 <header><div class="wrap">
   <nav data-dyslexia-slot><a href="../">Experiments</a><a href="https://github.com/Varnasr/Experiments/tree/main/district-explorer">Source</a></nav>
   <div class="brand">
-    <img src="iyc-logo.png" alt="Indian Youth Congress logo" width="72" height="72">
-    <div>
-      <p>Indian Youth Congress</p>
-      <h1>District explorer: Uttar Pradesh and Punjab</h1>
-    </div>
+    <img src="iyc-logo.png" alt="Indian Youth Congress" width="646" height="133">
+    <h1>District explorer: Uttar Pradesh and Punjab</h1>
+    <p>How each district's health, education, women's and children's figures compare with its state and with India. National Family Health Survey, 2023-24; rows marked 2019-21 come from the earlier round.</p>
   </div>
 </div></header>
 
 <main><div class="wrap">
-  <p class="intro">Pick a district to see how its health, education, women's and children's figures compare with its state and with India. Most figures come from the National Family Health Survey of 2023-24. Those marked 2019-21 are from the earlier survey, because the newer district sheets no longer print them.</p>
   <noscript><p>This page needs JavaScript. The figures are also in the CSV files linked in the source folder.</p></noscript>
 
   <div class="controls">
@@ -138,47 +191,76 @@
         <button type="button" data-v="state" aria-pressed="false">State only</button>
       </div>
     </fieldset>
+    <div class="field" id="districtField"><label for="district">District</label><select id="district"></select></div>
   </div>
 
-  <section id="vDistrict">
-    <div class="controls">
-      <div class="field"><label for="district">District</label><select id="district"></select></div>
-      <div class="field"><label for="theme">Theme</label><select id="theme"></select></div>
-      <div class="field"><label for="search">Search indicators</label><input type="search" id="search" placeholder="anaemia, internet, marriage"></div>
-    </div>
-    <h2 id="dName"></h2>
-    <p class="sub" id="dSample"></p>
-    <div class="cards" id="gaps">
-      <section class="behind"><h3>Largest gaps where the district is behind the state</h3><ul id="behind"></ul></section>
-      <section class="ahead"><h3>Largest gaps where the district is ahead of the state</h3><ul id="ahead"></ul></section>
-    </div>
-    <div class="actions">
-      <button type="button" class="btn" id="dlDistrict">Download this district (CSV)</button>
-      <button type="button" class="btn" id="print">Print or save as PDF</button>
-    </div>
-    <div id="dTables"></div>
-  </section>
+  <div class="top" id="vTop">
+    <section class="card mapcard" aria-labelledby="mapTitle">
+      <div class="field" id="indicatorField"><label for="indicator">Colour the map by</label><select id="indicator"></select></div>
+      <h2 id="mapTitle"></h2>
+      <p class="sub" id="mapSub"></p>
+      <div class="mapbox" id="mapBox"><div class="tip" id="tip" hidden></div></div>
+      <ul class="key" id="mapKey"></ul>
+    </section>
 
-  <section id="vCompare" hidden>
-    <div class="controls">
-      <div class="field wide"><label for="indicator">Indicator</label><select id="indicator"></select></div>
-      <fieldset><legend>Order</legend>
-        <div class="seg" id="sortSeg">
-          <button type="button" data-v="name" aria-pressed="true">A to Z</button>
-          <button type="button" data-v="value" aria-pressed="false">By value</button>
+    <section class="card" id="vDistrict">
+      <h2 id="dName"></h2>
+      <p class="sub" id="dSample"></p>
+      <div class="tiles" id="tiles"></div>
+      <p class="sub">Six measures at a glance. The blue bar is the district, the solid line the state, the dashed line India.</p>
+      <div id="meters"></div>
+    </section>
+
+    <section class="card" id="vCompare" hidden>
+      <div class="rowhead">
+        <h2 id="cName"></h2>
+        <div class="seg" id="sortSeg" role="group" aria-label="Order">
+          <button type="button" data-v="value" aria-pressed="true">By value</button>
+          <button type="button" data-v="name" aria-pressed="false">A to Z</button>
         </div>
-      </fieldset>
-    </div>
-    <h2 id="cName"></h2>
-    <div class="ref" id="cRef"></div>
-    <p class="sub">Sorting by value shows the spread. It is not a ranking: districts a few points apart may not differ, because each figure comes from a sample.</p>
-    <div id="cTable"></div>
-  </section>
+      </div>
+      <p class="sub" id="cRef"></p>
+      <p class="sub">The order shows the spread. It is not a ranking: districts a few points apart may not differ, because each figure comes from a sample.</p>
+      <div id="cList"></div>
+    </section>
+  </div>
 
-  <section id="vState" hidden>
+  <div id="vMore">
+    <section class="card block">
+      <h2>Where this district stands furthest from its state</h2>
+      <p class="sub">Gaps of 5 points or more, largest first. "Behind" means worse than the state on that measure, whichever direction is worse.</p>
+      <div class="gaps">
+        <div><h3 class="behindword">Behind the state</h3><div id="behind"></div></div>
+        <div><h3 class="aheadword">Ahead of the state</h3><div id="ahead"></div></div>
+      </div>
+    </section>
+
+    <section class="card block">
+      <h2>Every measure</h2>
+      <div class="controls">
+        <div class="field"><label for="theme">Theme</label><select id="theme"></select></div>
+        <div class="field"><label for="search">Search indicators</label><input type="search" id="search" placeholder="anaemia, internet, marriage"></div>
+        <fieldset><legend>Compare the district with</legend>
+          <div class="seg" id="modeSeg">
+            <button type="button" data-v="peers" aria-pressed="true">State and India</button>
+            <button type="button" data-v="time" aria-pressed="false">Itself in 2019-21</button>
+          </div>
+        </fieldset>
+      </div>
+      <ul class="key" id="rowKey"></ul>
+      <div id="dRows"></div>
+      <div class="actions">
+        <button type="button" class="btn" id="dlDistrict">Download this district (CSV)</button>
+        <button type="button" class="btn" id="print">Print or save as PDF</button>
+      </div>
+    </section>
+  </div>
+
+  <section id="vState" class="card" hidden>
     <h2 id="sName"></h2>
     <p class="sub">The survey prints these for states and for India, and not for districts.</p>
-    <div id="sTable"></div>
+    <ul class="key" id="sKey"></ul>
+    <div id="sRows"></div>
   </section>
 
   <div class="notes">
@@ -187,8 +269,8 @@
       <li>Figures are percentages unless the row says otherwise. NFHS-6 results are provisional.</li>
       <li>A value in brackets rests on 25 to 49 cases. "Too few" means fewer than 25 cases, so no figure is published.</li>
       <li>For Punjab's 2023-24 figures, a dagger (†) means the 2023-24 figure, the 2019-21 figure or both rest on a small sample.</li>
-      <li>A gap is marked "behind" or "ahead" only when it is at least 5 percentage points and the district figure is not from a small sample. The district fact sheets give no confidence intervals, so even a marked gap is a reason to look closer and not proof of a difference. Men's figures rest on much smaller samples than women's.</li>
-      <li>Indicators where higher is neither good nor bad, such as age structure or caesarean births, are never marked.</li>
+      <li>A gap is marked "behind" or "ahead", and coloured on the map, only when it is at least 5 percentage points and the district figure is not from a small sample. The district fact sheets give no confidence intervals, so even a marked gap is a reason to look closer and not proof of a difference. Men's figures rest on much smaller samples than women's.</li>
+      <li>Indicators where higher is neither good nor bad, such as age structure or caesarean births, are never marked. The map shows their values in shades of blue.</li>
     </ul>
     <details><summary>What some terms mean</summary>
       <ul>
@@ -201,8 +283,11 @@
     <h2>Sources</h2>
     <ul>
       <li>International Institute for Population Sciences, National Family Health Survey 2023-24 (NFHS-6), <a href="https://www.nfhsiips.in/nfhsuser/release-details.php">India, state and district fact sheets</a>, and NFHS-5 (2019-21) district fact sheets.</li>
-      <li>Punjab district figures for 2023-24 are taken from N. K. Patra's <a href="https://github.com/nabinpatra007/nfhs6-district-data-india">compilation of the district fact sheets</a>. These have not been compared with the official Punjab district compendium, so check a figure against the district fact sheet before quoting it.</li>
+      <li>Punjab district figures for 2023-24 are taken from N. K. Patra's <a href="https://github.com/nabinpatra007/nfhs6-district-data-india">compilation of the district fact sheets</a>. These have not been checked against the official Punjab district compendium. Thirty of them, from 12 districts, were checked against newspaper reports of the fact sheets and matched. Check a figure against the district fact sheet before quoting it.</li>
       <li>District figures for 2019-21 that are shown on their own are from <a href="https://github.com/sthejas87/nfhs5DistrictAmenityAnalysis">a compiled table of the NFHS-5 district fact sheets</a>; state and India figures for them are from <a href="https://github.com/pratapvardhan/NFHS-5">P. Vardhan's NFHS-5 tables</a>.</li>
+      <li>Checked on 30 December 2026: Uttar Pradesh district figures against a copy of the official district compendium, state and India figures against the official national fact sheets and survey data files, and the figures shown only for 2019-21 against the Ministry's 2019-21 district data file.</li>
+      <li>The 2019-21 figure beside a 2023-24 figure is the one the 2023-24 sheet prints. For unmet need for spacing, the second measles dose and mildly elevated blood pressure in women, it differs in some districts from what the 2019-21 survey first published.</li>
+      <li>District boundaries &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), via the vardhan-maps package, simplified. They are not survey or official boundaries. Malerkotla, created in 2021, has no separate figures here.</li>
       <li>Data files: <a href="data/uttar-pradesh.csv" download>Uttar Pradesh</a>, <a href="data/punjab.csv" download>Punjab</a>, <a href="data/indicators.csv" download>indicator list</a>, <a href="data/benchmarks.csv" download>state and India figures</a>.</li>
     </ul>
   </div>
@@ -213,10 +298,16 @@
 <footer>Indian Youth Congress district explorer. The figures are from the National Family Health Survey.</footer>
 
 <script src="data.js"></script>
+<script src="map.js"></script>
 <script id="core">
 /* Reading and comparing fact sheet values. No DOM here: tests/core.mjs runs it. */
 var CORE = (function () {
   var THRESHOLD = 5;
+  /* Printed beside each other on the sheets, but not the same measure. */
+  var NOT_COMPARABLE = {
+    'n6-53': 'No change is shown. The 2019-21 fact sheets warn against comparing rotavirus levels, because the vaccine was not yet given everywhere.',
+    'n6-89': 'No change is shown. 2019-21 counted locally prepared napkins as hygienic and 2023-24 does not.'
+  };
   function read(s) {
     if (s === undefined || s === null || s === '' || s === 'na' || s === 'n/a') return { n: null, small: false, few: false };
     if (s === '*') return { n: null, small: false, few: true };
@@ -241,6 +332,24 @@ var CORE = (function () {
     if (g === null || Math.abs(g) < THRESHOLD) return '';
     return g * ind.dir > 0 ? 'ahead' : 'behind';
   }
+  /* The map's colour class for a district on a measure with a better and a
+     worse direction. The same five points that mark a gap in words. */
+  var FAR = 15;
+  function gapClass(stateKey, ind, cell, stateValue) {
+    if (!cell || read(cell[0]).n === null) return 'none';
+    if (isSmall(stateKey, ind, cell)) return 'small';
+    var g = diff(cell[0], stateValue);
+    if (g === null) return 'none';
+    var good = g * ind.dir;
+    if (Math.abs(g) < THRESHOLD) return 'level';
+    if (good > 0) return Math.abs(g) >= FAR ? 'far-ahead' : 'ahead';
+    return Math.abs(g) >= FAR ? 'far-behind' : 'behind';
+  }
+  /* Which of five equal steps between lo and hi a value falls in. */
+  function band(v, lo, hi) {
+    if (hi <= lo) return 2;
+    return Math.max(0, Math.min(4, Math.floor((v - lo) / (hi - lo) * 5)));
+  }
   function show(s, unit) {
     var r = read(s);
     if (r.few) return 'Too few';
@@ -253,12 +362,12 @@ var CORE = (function () {
     var s = String(v === null || v === undefined ? '' : v);
     return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   }
-  return { THRESHOLD: THRESHOLD, read: read, diff: diff, isSmall: isSmall, verdict: verdict, show: show, csvCell: csvCell };
+  return { THRESHOLD: THRESHOLD, NOT_COMPARABLE: NOT_COMPARABLE, read: read, diff: diff, isSmall: isSmall, verdict: verdict, gapClass: gapClass, band: band, show: show, csvCell: csvCell };
 })();
 </script>
 <script>
 (function () {
-  var D = window.DISTRICT_DATA;
+  var D = window.DISTRICT_DATA, M = window.DISTRICT_MAP;
   var THEMES = [
     ['youth', 'Young people and women'], ['house', 'Households and registration'], ['education', 'Education and internet'],
     ['family', 'Marriage and family planning'], ['birth', 'Pregnancy, birth and after'], ['illness', 'Vaccines and child illness'],
@@ -266,7 +375,16 @@ var CORE = (function () {
     ['sugar', 'Blood sugar and blood pressure'], ['women', 'Women\'s assets and health'], ['tobacco', 'Tobacco and alcohol'],
     ['screening', 'Cancer screening']
   ];
-  var st = { s: 'uttar-pradesh', view: 'district', d: 'Agra', i: 'n6-12', sort: 'name', theme: 'youth', q: '' };
+  var HEADLINES = [
+    ['n6-12', 'Women with 10 or more years of schooling'], ['n6-14', 'Women who have used the internet'],
+    ['n6-16', 'Women aged 20-24 married before 18'], ['n6-68', 'Children under 5 who are stunted'],
+    ['n6-7', 'Households with health insurance'], ['n6-88', 'Women with a mobile phone they use']
+  ];
+  var GAP_FILL = { 'far-behind': '#b45309', behind: '#f0a368', level: '#dfe3ea', ahead: '#8db2ee', 'far-ahead': '#1356bf' };
+  var GAP_WORDS = { 'far-behind': 'Behind by 15 or more', behind: 'Behind by 5 to 15', level: 'Within 5 points', ahead: 'Ahead by 5 to 15', 'far-ahead': 'Ahead by 15 or more' };
+  var BLUES = ['#8db2ee', '#5f92e3', '#336fd1', '#1150ae', '#0a3376'];
+  var NS = 'http://www.w3.org/2000/svg';
+  var st = { s: 'uttar-pradesh', view: 'district', d: 'Agra', i: 'n6-12', sort: 'value', theme: 'youth', q: '', mode: 'peers' };
   var $ = function (id) { return document.getElementById(id); };
   var byCode = {};
   D.indicators.forEach(function (x) { byCode[x.code] = x; });
@@ -277,10 +395,20 @@ var CORE = (function () {
     if (text !== undefined) e.textContent = text;
     return e;
   }
+  function svg(tag, attrs) {
+    var e = document.createElementNS(NS, tag);
+    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    return e;
+  }
+  function add(parent) {
+    for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]);
+    return parent;
+  }
+  function empty(id) { var e = $(id); e.textContent = ''; return e; }
   function state() { return D.states[st.s]; }
   function names() { return Object.keys(state().districts).sort(); }
   function bench(code, area) { return (D.bench[code] || {})[area] || ['', '']; }
-  function themeName(k) { return THEMES.filter(function (t) { return t[0] === k; })[0][1]; }
+  function year(ind) { return ind.survey === 'NFHS-5' ? '2019-21' : '2023-24'; }
   function signed(g, unit) {
     if (g === null) return 'n/a';
     var a = unit === 'pct' ? Math.abs(g).toFixed(1) : Math.abs(g).toLocaleString('en-IN');
@@ -291,64 +419,188 @@ var CORE = (function () {
     if (CORE.isSmall(st.s, ind, cell) && !CORE.read(cell[0]).small) t += ' †';
     return t;
   }
-  function changeText(ind, cell) {
-    if (ind.survey === 'NFHS-5') return '';
-    var g = CORE.diff(cell[0], cell[1]);
-    if (g === null) return 'n/a';
-    var small = CORE.isSmall(st.s, ind, cell) || CORE.read(cell[1]).small;
-    return small ? '(' + signed(g, ind.unit) + ')' : signed(g, ind.unit);
-  }
-  function td(label, text, cls) {
-    var c = el('td', label ? { 'data-label': label } : {}, text);
-    if (cls) c.className = cls;
-    return c;
-  }
-  function table(caption, heads) {
-    var wrap = el('div', { 'class': 'tscroll', tabindex: '0', role: 'region', 'aria-label': caption });
-    var t = el('table', { 'class': 'stack' });
-    var tr = el('tr');
-    heads.forEach(function (h) { tr.appendChild(el('th', { scope: 'col' }, h)); });
-    var thead = el('thead'); thead.appendChild(tr); t.appendChild(thead);
-    var body = el('tbody'); t.appendChild(body); wrap.appendChild(t);
-    return { wrap: wrap, body: body };
-  }
-  function nameCell(ind) {
-    var c = td('', ind.label, 'name');
-    if (ind.survey === 'NFHS-5') c.appendChild(el('span', { 'class': 'tag' }, '2019-21'));
-    return c;
-  }
-  function gapCell(ind, cell, ref) {
-    var g = CORE.diff(cell[0], ref);
-    var v = CORE.verdict(st.s, ind, cell, ref);
-    var c = td('Gap to state', signed(g, ind.unit), v === 'behind' ? 'worse' : v === 'ahead' ? 'better' : '');
-    if (v) c.appendChild(el('span', { 'class': 'word' }, v));
-    return c;
+  function nameParts(ind, box) {
+    box.appendChild(document.createTextNode(ind.label));
+    if (ind.survey === 'NFHS-5') box.appendChild(el('span', { 'class': 'tag' }, '2019-21'));
+    return box;
   }
 
-  function renderDistrict() {
+  /* ---------------------------------------------------------------- tracks */
+  function scaleMax(ind, values) {
+    if (ind.unit === 'pct') return 100;
+    var m = Math.max.apply(null, values.map(function (v) { return v === null ? 0 : v; }));
+    return m > 0 ? m * 1.1 : 1;
+  }
+  function mark(cls, value, max) {
+    if (value === null) return null;
+    var m = el('i', { 'class': cls });
+    m.style.left = Math.min(100, Math.max(0, 100 * value / max)) + '%';
+    return m;
+  }
+  function fill(value, max, small) {
+    if (value === null) return null;
+    var f = el('i', { 'class': 'fill' + (small ? ' small' : '') });
+    f.style.width = Math.min(100, Math.max(0, 100 * value / max)) + '%';
+    return f;
+  }
+  function key(id, items) {
+    var ul = empty(id);
+    items.forEach(function (it) {
+      var li = el('li'), s = el('span', { 'class': 'sw' + (it[0] === 'hatch' ? ' hatch' : ''), 'aria-hidden': 'true' });
+      if (it[0] === 'dot') { s.style.background = '#1356bf'; s.style.borderRadius = '99px'; }
+      else if (it[0] === 'faded') { s.style.background = '#1356bf'; s.style.borderRadius = '99px'; s.style.opacity = '.4'; }
+      else if (it[0] === 'ring') { s.style.border = '2.5px solid #1356bf'; s.style.borderRadius = '99px'; }
+      else if (it[0] === 'solid') { s.style.background = '#1c2430'; s.style.width = '3px'; s.style.borderRadius = '0'; }
+      else if (it[0] === 'dashed') { s.style.width = '0'; s.style.borderLeft = '2px dashed #6b7482'; s.style.borderRadius = '0'; }
+      else if (it[0] !== 'hatch') s.style.background = it[0];
+      add(ul, add(li, s, document.createTextNode(it[1])));
+    });
+  }
+
+  /* ------------------------------------------------------------------- map */
+  function renderMap() {
+    var ind = byCode[st.i], sname = state().name, ref = bench(ind.code, sname)[0];
+    var geo = M[st.s], cells = state().districts;
+    var byGap = ind.dir !== 0 && ind.unit === 'pct';
+    var values = names().map(function (n) { return CORE.read(cells[n][ind.code][0]).n; }).filter(function (v) { return v !== null; });
+    var lo = Math.min.apply(null, values), hi = Math.max.apply(null, values);
+    $('mapTitle').textContent = ind.label + ', ' + year(ind);
+    $('mapSub').textContent = sname + ': ' + CORE.show(ref, ind.unit) + '. India: ' + CORE.show(bench(ind.code, 'India')[0], ind.unit) + '. '
+      + (byGap ? 'Colour shows the gap between each district and the state.' : 'Darker blue means a higher value; higher is neither good nor bad here.')
+      + ' Tap a district to open it.';
+
+    var root = svg('svg', { viewBox: '-4 -4 ' + (geo.w + 8) + ' ' + (geo.h + 8), role: 'img', 'aria-label': 'Map of ' + sname + ' by district: ' + ind.label + '. The same figures are listed under All districts.' });
+    var defs = svg('defs'), pat = svg('pattern', { id: 'hatch', width: 9, height: 9, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
+    add(pat, svg('rect', { width: 9, height: 9, fill: '#fff' }), svg('rect', { width: 4, height: 9, fill: '#b9c0ca' }));
+    add(root, add(defs, pat));
+    var used = {}, outline = null;
+    Object.keys(geo.d).forEach(function (n) {
+      var cell = cells[n] && cells[n][ind.code], kind, colour;
+      if (!cell) kind = 'none';
+      else if (byGap) { kind = CORE.gapClass(st.s, ind, cell, ref); colour = kind === 'small' ? 'url(#hatch)' : GAP_FILL[kind]; }
+      else {
+        var v = CORE.read(cell[0]).n;
+        if (v === null) kind = 'none';
+        else if (CORE.isSmall(st.s, ind, cell)) { kind = 'small'; colour = 'url(#hatch)'; }
+        else { var b = CORE.band(v, lo, hi); kind = 'b' + b; colour = BLUES[b]; }
+      }
+      used[kind] = (used[kind] || 0) + 1;
+      var path = svg('path', { d: geo.d[n], 'class': 'd' + (kind === 'none' ? ' none' : '') });
+      if (colour) path.setAttribute('fill', colour);
+      path.addEventListener('pointermove', function (e) { tip(e, n, cell ? shown(ind, cell) : 'no separate figures'); });
+      path.addEventListener('pointerleave', function () { $('tip').hidden = true; });
+      if (cell) path.addEventListener('click', function () { st.d = n; st.view = 'district'; render(); });
+      root.appendChild(path);
+      if (n === st.d && st.view === 'district') outline = svg('path', { d: geo.d[n], 'class': 'sel' });
+    });
+    if (outline) root.appendChild(outline);
+    var box = $('mapBox'), old = box.querySelector('svg');
+    if (old) box.removeChild(old);
+    box.insertBefore(root, box.firstChild);
+    $('tip').hidden = true;
+
+    var items = [];
+    if (byGap) {
+      ['far-behind', 'behind', 'level', 'ahead', 'far-ahead'].forEach(function (k) {
+        items.push([GAP_FILL[k], GAP_WORDS[k] + ' (' + (used[k] || 0) + ')']);
+      });
+    } else {
+      var step = (hi - lo) / 5;
+      BLUES.forEach(function (c, i) {
+        items.push([c, CORE.show(String(Math.round((lo + i * step) * 10) / 10), ind.unit) + ' to ' + CORE.show(String(Math.round((i === 4 ? hi : lo + (i + 1) * step) * 10) / 10), ind.unit)]);
+      });
+    }
+    if (used.small) items.push(['hatch', 'Small sample (' + used.small + ')']);
+    if (used.none) items.push(['#eceef2', 'No figure (' + used.none + ')']);
+    key('mapKey', items);
+  }
+  function tip(e, name, value) {
+    var t = $('tip'), box = $('mapBox').getBoundingClientRect();
+    t.textContent = name + ': ' + value;
+    t.hidden = false;
+    var half = t.offsetWidth / 2;
+    t.style.left = Math.min(box.width - half, Math.max(half, e.clientX - box.left)) + 'px';
+    t.style.top = (e.clientY - box.top) + 'px';
+  }
+
+  /* --------------------------------------------------------- one district */
+  function marked() {
     var cells = state().districts[st.d], sname = state().name;
+    return D.indicators.map(function (ind) {
+      var cell = cells[ind.code], ref = bench(ind.code, sname)[0];
+      return { ind: ind, cell: cell, ref: ref, v: CORE.verdict(st.s, ind, cell, ref), g: CORE.diff(cell[0], ref) };
+    });
+  }
+  function tile(cls, n, words) {
+    var t = el('div', { 'class': 'tile ' + cls });
+    return add(t, el('b', {}, String(n)), el('span', {}, words));
+  }
+  function renderDistrict() {
+    var cells = state().districts[st.d], sname = state().name, all = marked();
     $('dName').textContent = st.d + ', ' + sname;
     var sm = state().samples[st.d];
     $('dSample').textContent = sm ? 'NFHS-6 sample: ' + sm[0].toLocaleString('en-IN') + ' households, ' + sm[1].toLocaleString('en-IN') + ' women and ' + sm[2].toLocaleString('en-IN') + ' men.' : '';
 
-    var marked = D.indicators.map(function (ind) {
-      var cell = cells[ind.code];
-      var ref = bench(ind.code, sname)[0];
-      return { ind: ind, cell: cell, ref: ref, v: CORE.verdict(st.s, ind, cell, ref), g: CORE.diff(cell[0], ref) };
+    var can = all.filter(function (m) {
+      return m.ind.dir !== 0 && m.ind.unit === 'pct' && m.g !== null && !CORE.isSmall(st.s, m.ind, m.cell);
     });
-    ['behind', 'ahead'].forEach(function (k) {
-      var list = $(k); list.textContent = '';
-      var top = marked.filter(function (m) { return m.v === k; })
-        .sort(function (a, b) { return Math.abs(b.g) - Math.abs(a.g); }).slice(0, 6);
-      top.forEach(function (m) {
-        var li = el('li', {}, m.ind.label + (m.ind.survey === 'NFHS-5' ? ' (2019-21)' : '') + ': ');
-        li.appendChild(el('b', {}, shown(m.ind, m.cell) + ' against ' + CORE.show(m.ref, m.ind.unit)));
-        list.appendChild(li);
-      });
-      if (!top.length) list.appendChild(el('li', {}, 'No gap of 5 points or more.'));
+    var behind = can.filter(function (m) { return m.v === 'behind'; }), ahead = can.filter(function (m) { return m.v === 'ahead'; });
+    add(empty('tiles'),
+      tile('behind', behind.length, 'measures behind the state by 5 points or more'),
+      tile('level', can.length - behind.length - ahead.length, 'within 5 points of the state'),
+      tile('ahead', ahead.length, 'measures ahead by 5 points or more'));
+
+    var box = empty('meters');
+    HEADLINES.forEach(function (h) {
+      var ind = byCode[h[0]], cell = cells[h[0]], sref = bench(h[0], sname)[0], iref = bench(h[0], 'India')[0];
+      var v = CORE.read(cell[0]).n, small = CORE.isSmall(st.s, ind, cell), verdict = CORE.verdict(st.s, ind, cell, sref);
+      var m = el('div', { 'class': 'meter' });
+      var head = add(el('div', { 'class': 'head' }), el('span', {}, h[1]), el('b', {}, shown(ind, cell)));
+      var track = add(el('div', { 'class': 'track', 'aria-hidden': 'true' }), fill(v, 100, small), mark('st', CORE.read(sref).n, 100), mark('in', CORE.read(iref).n, 100));
+      var foot = el('div', { 'class': 'foot' }, 'State ' + CORE.show(sref, ind.unit) + ' · India ' + CORE.show(iref, ind.unit) + (small ? ' · small sample' : ''));
+      if (verdict) {
+        foot.appendChild(document.createTextNode(' · '));
+        foot.appendChild(el('span', { 'class': verdict + 'word' }, Math.abs(CORE.diff(cell[0], sref)).toFixed(1) + ' points ' + verdict));
+      }
+      add(box, add(m, head, track, foot));
     });
 
-    var box = $('dTables'); box.textContent = '';
+    ['behind', 'ahead'].forEach(function (k) {
+      var list = empty(k);
+      var top = (k === 'behind' ? behind : ahead).slice().sort(function (a, b) { return Math.abs(b.g) - Math.abs(a.g); }).slice(0, 8);
+      var max = Math.max.apply(null, behind.concat(ahead).map(function (m) { return Math.abs(m.g); }).concat([5]));
+      top.forEach(function (m) {
+        var g = el('div', { 'class': 'gap ' + k });
+        var bar = el('div', { 'class': 'bar', 'aria-hidden': 'true' });
+        bar.style.width = (70 * Math.abs(m.g) / max) + '%';
+        add(g, nameParts(m.ind, el('div', { 'class': 'name' })),
+          add(el('div', { 'class': 'barline' }), bar, el('span', { 'class': 'pts' }, Math.abs(m.g).toFixed(1) + ' points')),
+          el('div', { 'class': 'nums' }, shown(m.ind, m.cell) + ' against ' + CORE.show(m.ref, m.ind.unit) + ' for ' + sname));
+        list.appendChild(g);
+      });
+      if (!top.length) list.appendChild(el('p', { 'class': 'sub' }, 'No gap of 5 points or more.'));
+    });
+    renderRows();
+  }
+
+  function row(label, track, scale, value, lines) {
+    var r = el('div', { 'class': 'row' });
+    var plot = add(el('div', { 'class': 'plot' }), track, scale);
+    var nums = add(el('div', { 'class': 'nums' }), el('b', {}, value));
+    lines.forEach(function (l) { if (l) nums.appendChild(typeof l === 'string' ? el('span', {}, l) : l); });
+    return add(r, label, plot, nums);
+  }
+  function scaleLine(ind, max) {
+    if (ind.unit === 'pct') return null;
+    return add(el('div', { 'class': 'scale', 'aria-hidden': 'true' }), el('span', {}, '0'), el('span', {}, Math.round(max).toLocaleString('en-IN')));
+  }
+  function renderRows() {
+    var cells = state().districts[st.d], sname = state().name;
+    var time = st.mode === 'time';
+    key('rowKey', time
+      ? [['dot', st.d + ', 2023-24'], ['ring', st.d + ', 2019-21'], ['faded', 'Small sample']]
+      : [['dot', st.d], ['solid', sname], ['dashed', 'India'], ['faded', 'Small sample']]);
+    var box = empty('dRows');
     var q = st.q.trim().toLowerCase();
     var groups = THEMES.filter(function (t) { return st.theme === 'all' ? t[0] !== 'youth' : t[0] === st.theme; });
     if (q) groups = THEMES.filter(function (t) { return t[0] !== 'youth'; });
@@ -360,76 +612,100 @@ var CORE = (function () {
       });
       if (!list.length) return;
       count += list.length;
-      box.appendChild(el('h3', {}, t[1]));
-      var tb = table(t[1] + ' table', ['Indicator', st.d, sname, 'India', 'Change since 2019-21', 'Gap to state']);
+      box.appendChild(el('h3', { 'class': 'grouphead' }, t[1]));
       list.forEach(function (ind) {
-        var cell = cells[ind.code], tr = el('tr');
-        tr.appendChild(nameCell(ind));
-        tr.appendChild(td(st.d, shown(ind, cell)));
-        tr.appendChild(td(sname, CORE.show(bench(ind.code, sname)[0], ind.unit)));
-        tr.appendChild(td('India', CORE.show(bench(ind.code, 'India')[0], ind.unit)));
-        tr.appendChild(td(ind.survey === 'NFHS-5' ? '' : 'Change since 2019-21', changeText(ind, cell)));
-        tr.appendChild(gapCell(ind, cell, bench(ind.code, sname)[0]));
-        tb.body.appendChild(tr);
+        var cell = cells[ind.code], sref = bench(ind.code, sname)[0], iref = bench(ind.code, 'India')[0];
+        var v = CORE.read(cell[0]).n, was = CORE.read(cell[1]).n, s = CORE.read(sref).n, i = CORE.read(iref).n;
+        var small = CORE.isSmall(st.s, ind, cell);
+        var label = nameParts(ind, el('div', { 'class': 'label' }));
+        var track = el('div', { 'class': 'track', 'aria-hidden': 'true' });
+        var max = scaleMax(ind, [v, was, s, i]);
+        var lines = [];
+        if (time) {
+          var comparable = ind.survey !== 'NFHS-5' && !CORE.NOT_COMPARABLE[ind.code];
+          if (comparable && v !== null && was !== null) {
+            var link = el('i', { 'class': 'link' });
+            link.style.left = (100 * Math.min(v, was) / max) + '%';
+            link.style.width = (100 * Math.abs(v - was) / max) + '%';
+            add(track, link, mark('was', was, max));
+          }
+          if (ind.survey === 'NFHS-5') lines.push('No 2023-24 figure');
+          else if (!comparable) {
+            label.appendChild(el('span', { 'class': 'note' }, CORE.NOT_COMPARABLE[ind.code]));
+            lines.push('Change not compared');
+          } else {
+            var change = CORE.diff(cell[0], cell[1]);
+            var wobbly = small || CORE.read(cell[1]).small;
+            lines.push('2019-21: ' + CORE.show(cell[1], ind.unit));
+            if (change !== null) lines.push('Change ' + (wobbly ? '(' + signed(change, ind.unit) + ')' : signed(change, ind.unit)));
+          }
+        } else {
+          add(track, mark('st', s, max), mark('in', i, max));
+          lines.push('State ' + CORE.show(sref, ind.unit) + ' · India ' + CORE.show(iref, ind.unit));
+          var verdict = CORE.verdict(st.s, ind, cell, sref);
+          if (verdict) lines.push(el('span', { 'class': verdict + 'word' }, Math.abs(CORE.diff(cell[0], sref)).toFixed(1) + ' points ' + verdict));
+        }
+        add(track, mark('dot' + (small ? ' small' : ''), v, max));
+        box.appendChild(row(label, track, scaleLine(ind, max), shown(ind, cell), lines));
       });
-      box.appendChild(tb.wrap);
     });
     if (!count) box.appendChild(el('p', {}, 'No indicator matches that search.'));
   }
 
+  /* -------------------------------------------------------- all districts */
   function renderCompare() {
-    var ind = byCode[st.i], sname = state().name;
-    $('cName').textContent = ind.label + (ind.survey === 'NFHS-5' ? ' (2019-21)' : ' (2023-24)');
-    var ref = $('cRef'); ref.textContent = '';
-    [[sname, bench(ind.code, sname)[0]], ['India', bench(ind.code, 'India')[0]]].forEach(function (r) {
-      var d = el('div'); d.appendChild(el('b', {}, CORE.show(r[1], ind.unit))); d.appendChild(el('span', {}, r[0])); ref.appendChild(d);
-    });
+    var ind = byCode[st.i], sname = state().name, sref = bench(ind.code, sname)[0], iref = bench(ind.code, 'India')[0];
+    $('cName').textContent = 'All ' + names().length + ' districts';
+    $('cRef').textContent = 'Solid line: ' + sname + ' ' + CORE.show(sref, ind.unit) + '. Dashed line: India ' + CORE.show(iref, ind.unit) + '. Tap a row to open the district.';
     var rows = names().map(function (n) { var c = state().districts[n][ind.code]; return { n: n, c: c, v: CORE.read(c[0]).n }; });
     if (st.sort === 'value') rows.sort(function (a, b) {
       if (a.v === null) return 1;
       if (b.v === null) return -1;
       return b.v - a.v || a.n.localeCompare(b.n);
     });
-    var max = Math.max.apply(null, rows.map(function (r) { return r.v || 0; })) || 1;
-    var tb = table('All districts table', ['District', 'Value', 'Gap to state', 'Change since 2019-21', '']);
+    var s = CORE.read(sref).n, i = CORE.read(iref).n;
+    var max = scaleMax(ind, rows.map(function (r) { return r.v; }).concat([s, i]));
+    if (ind.unit === 'pct') max = Math.min(100, Math.ceil(Math.max.apply(null, rows.map(function (r) { return r.v || 0; }).concat([s || 0, i || 0])) / 10) * 10 || 100);
+    var list = empty('cList');
     rows.forEach(function (r) {
-      var tr = el('tr'), first = td('', '', 'name');
-      var b = el('button', { type: 'button', 'class': 'btn' }, r.n);
-      b.addEventListener('click', function () { st.d = r.n; st.view = 'district'; render(); window.scrollTo(0, 0); });
-      first.appendChild(b); tr.appendChild(first);
-      tr.appendChild(td('Value', shown(ind, r.c)));
-      tr.appendChild(gapCell(ind, r.c, bench(ind.code, sname)[0]));
-      tr.appendChild(td(ind.survey === 'NFHS-5' ? '' : 'Change since 2019-21', changeText(ind, r.c)));
-      var bc = td('', '', 'barcell');
-      if (r.v !== null) { var bar = el('div', { 'class': 'bar', 'aria-hidden': 'true' }); bar.style.width = (100 * r.v / max) + '%'; bc.appendChild(bar); }
-      tr.appendChild(bc);
-      tb.body.appendChild(tr);
+      var b = el('button', { type: 'button', 'class': 'rank' });
+      var track = add(el('span', { 'class': 'track', 'aria-hidden': 'true' }), fill(r.v, max, CORE.isSmall(st.s, ind, r.c)), mark('st', s, max), mark('in', i, max));
+      add(b, el('span', {}, r.n), track, el('b', {}, shown(ind, r.c)));
+      b.addEventListener('click', function () { st.d = r.n; st.view = 'district'; render(); $('dName').scrollIntoView(); });
+      list.appendChild(b);
     });
-    $('cTable').textContent = ''; $('cTable').appendChild(tb.wrap);
   }
 
+  /* ----------------------------------------------------------- state only */
   function renderState() {
     var sname = state().name;
     $('sName').textContent = 'State figures for ' + sname;
-    var tb = table('State figures table', ['Indicator', sname + ' 2023-24', sname + ' 2019-21', 'India 2023-24', 'India 2019-21']);
+    key('sKey', [['dot', sname + ', 2023-24'], ['ring', sname + ', 2019-21'], ['dashed', 'India, 2023-24']]);
     var seen = {};
     D.stateOnly.forEach(function (r) {
       seen[r[0]] = seen[r[0]] || { label: r[1] };
       seen[r[0]][r[2]] = [r[3], r[4]];
     });
+    var box = empty('sRows');
     Object.keys(seen).sort(function (a, b) { return a - b; }).forEach(function (k) {
-      var x = seen[k], tr = el('tr');
-      var unit = /^Total fertility/.test(x.label) ? 'number' : 'pct';
-      tr.appendChild(td('', x.label, 'name'));
-      tr.appendChild(td('2023-24', CORE.show(x[sname][0], unit)));
-      tr.appendChild(td('2019-21', CORE.show(x[sname][1], unit)));
-      tr.appendChild(td('India 2023-24', CORE.show(x.India[0], unit)));
-      tr.appendChild(td('India 2019-21', CORE.show(x.India[1], unit)));
-      tb.body.appendChild(tr);
+      var x = seen[k], unit = /^Total fertility/.test(x.label) ? 'number' : 'pct';
+      var ind = { unit: unit };
+      var v = CORE.read(x[sname][0]).n, was = CORE.read(x[sname][1]).n, i = CORE.read(x.India[0]).n;
+      var max = scaleMax(ind, [v, was, i]);
+      var track = el('div', { 'class': 'track', 'aria-hidden': 'true' });
+      if (v !== null && was !== null) {
+        var link = el('i', { 'class': 'link' });
+        link.style.left = (100 * Math.min(v, was) / max) + '%';
+        link.style.width = (100 * Math.abs(v - was) / max) + '%';
+        track.appendChild(link);
+      }
+      add(track, mark('in', i, max), mark('was', was, max), mark('dot', v, max));
+      box.appendChild(row(el('div', { 'class': 'label' }, x.label), track, scaleLine(ind, max), CORE.show(x[sname][0], unit),
+        ['2019-21: ' + CORE.show(x[sname][1], unit), 'India ' + CORE.show(x.India[0], unit) + ' (2019-21: ' + CORE.show(x.India[1], unit) + ')']));
     });
-    $('sTable').textContent = ''; $('sTable').appendChild(tb.wrap);
   }
 
+  /* ----------------------------------------------------------------- page */
   function fillDistricts() {
     var sel = $('district'); sel.textContent = '';
     names().forEach(function (n) { sel.appendChild(el('option', { value: n }, n)); });
@@ -449,21 +725,26 @@ var CORE = (function () {
     });
   }
   function press(segId, v) {
-    Array.prototype.forEach.call($(segId).children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === v)); });
+    Array.prototype.forEach.call($(segId).querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === v)); });
   }
   function render() {
     fillDistricts();
-    press('stateSeg', st.s); press('viewSeg', st.view); press('sortSeg', st.sort);
+    press('stateSeg', st.s); press('viewSeg', st.view); press('sortSeg', st.sort); press('modeSeg', st.mode);
     $('district').value = st.d; $('theme').value = st.theme; $('indicator').value = st.i;
+    $('vTop').hidden = st.view === 'state';
     $('vDistrict').hidden = st.view !== 'district';
     $('vCompare').hidden = st.view !== 'compare';
+    $('vMore').hidden = st.view !== 'district';
     $('vState').hidden = st.view !== 'state';
-    if (st.view === 'district') renderDistrict();
-    else if (st.view === 'compare') renderCompare();
-    else renderState();
+    $('districtField').hidden = st.view !== 'district';
+    if (st.view === 'state') renderState();
+    else {
+      renderMap();
+      if (st.view === 'district') renderDistrict(); else renderCompare();
+    }
     var p = new URLSearchParams({ s: st.s, view: st.view });
     if (st.view === 'district') p.set('d', st.d);
-    if (st.view === 'compare') p.set('i', st.i);
+    if (st.view !== 'state') p.set('i', st.i);
     history.replaceState(null, '', '?' + p.toString());
   }
   function wire(segId, key) {
@@ -477,9 +758,9 @@ var CORE = (function () {
     var out = [['District', 'Indicator', 'Survey', 'District value', 'Earlier district value', 'Small sample', sname, 'India']];
     D.indicators.forEach(function (ind) {
       var c = cells[ind.code];
-      out.push([st.d, ind.label, ind.survey, c[0], c[1], c[2] ? 'yes' : '', bench(ind.code, sname)[0], bench(ind.code, 'India')[0]]);
+      out.push([st.d, ind.label, ind.survey, c[0], CORE.NOT_COMPARABLE[ind.code] ? '' : c[1], c[2] ? 'yes' : '', bench(ind.code, sname)[0], bench(ind.code, 'India')[0]]);
     });
-    var text = '﻿' + out.map(function (r) { return r.map(CORE.csvCell).join(','); }).join('\n') + '\n';
+    var text = '\ufeff' + out.map(function (r) { return r.map(CORE.csvCell).join(','); }).join('\n') + '\n';
     var a = el('a', { download: st.d.replace(/ /g, '-').toLowerCase() + '-nfhs.csv' });
     a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
     document.body.appendChild(a); a.click(); a.remove();
@@ -493,10 +774,10 @@ var CORE = (function () {
   if (byCode[p.get('i')]) st.i = p.get('i');
   if (!D.states[st.s].districts[st.d]) st.d = names()[0];
   fillStatic();
-  wire('stateSeg', 's'); wire('viewSeg', 'view'); wire('sortSeg', 'sort');
+  wire('stateSeg', 's'); wire('viewSeg', 'view'); wire('sortSeg', 'sort'); wire('modeSeg', 'mode');
   $('district').addEventListener('change', function () { st.d = this.value; render(); });
   $('theme').addEventListener('change', function () { st.theme = this.value; st.q = ''; $('search').value = ''; render(); });
-  $('search').addEventListener('input', function () { st.q = this.value; renderDistrict(); });
+  $('search').addEventListener('input', function () { st.q = this.value; renderRows(); });
   $('indicator').addEventListener('change', function () { st.i = this.value; render(); });
   $('dlDistrict').addEventListener('click', download);
   $('print').addEventListener('click', function () { window.print(); });
