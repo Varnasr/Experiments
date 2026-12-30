@@ -89,6 +89,8 @@ eq('Uttar Pradesh: households in the sample add to the published total',
   Object.values(D.states['uttar-pradesh'].samples).reduce((a, s) => a + s[0], 0), 74705);
 
 // ------------------------------------------------------- reading and marking
+eq('indicators with no change shown', Object.keys(C.NOT_COMPARABLE), ['n6-53', 'n6-89']);
+eq('and both are on the page', Object.keys(C.NOT_COMPARABLE).map((c) => D.indicators.find((x) => x.code === c)?.label.match(/rotavirus|hygienic/)?.[0]), ['rotavirus', 'hygienic']);
 eq('bracketed value', C.read('(18.4)'), { n: 18.4, small: true, few: false });
 eq('suppressed value', C.read('*'), { n: null, small: false, few: true });
 eq('missing value', C.read('na'), { n: null, small: false, few: false });

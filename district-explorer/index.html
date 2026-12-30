@@ -73,6 +73,7 @@
   .tag { display:inline-block; font-size:.75rem; font-weight:700; border:1px solid #8b94a0; color:var(--dim); border-radius:99px; padding:0 .45rem; margin-left:.35rem; white-space:nowrap; }
   .better { color:var(--green); font-weight:700; }
   .worse { color:var(--red); font-weight:700; }
+  .note { display:block; font-size:.8rem; color:var(--dim); }
   .word { display:block; font-size:.75rem; font-weight:700; }
   .barcell { width:28%; }
   .bar { height:10px; border-radius:99px; background:var(--green); min-width:2px; }
@@ -201,8 +202,10 @@
     <h2>Sources</h2>
     <ul>
       <li>International Institute for Population Sciences, National Family Health Survey 2023-24 (NFHS-6), <a href="https://www.nfhsiips.in/nfhsuser/release-details.php">India, state and district fact sheets</a>, and NFHS-5 (2019-21) district fact sheets.</li>
-      <li>Punjab district figures for 2023-24 are taken from N. K. Patra's <a href="https://github.com/nabinpatra007/nfhs6-district-data-india">compilation of the district fact sheets</a>. These have not been compared with the official Punjab district compendium, so check a figure against the district fact sheet before quoting it.</li>
+      <li>Punjab district figures for 2023-24 are taken from N. K. Patra's <a href="https://github.com/nabinpatra007/nfhs6-district-data-india">compilation of the district fact sheets</a>. These have not been checked against the official Punjab district compendium. Thirty of them, from 12 districts, were checked against newspaper reports of the fact sheets and matched. Check a figure against the district fact sheet before quoting it.</li>
       <li>District figures for 2019-21 that are shown on their own are from <a href="https://github.com/sthejas87/nfhs5DistrictAmenityAnalysis">a compiled table of the NFHS-5 district fact sheets</a>; state and India figures for them are from <a href="https://github.com/pratapvardhan/NFHS-5">P. Vardhan's NFHS-5 tables</a>.</li>
+      <li>Checked on 30 December 2026: Uttar Pradesh district figures against a copy of the official district compendium, state and India figures against the official national fact sheets and survey data files, and the figures shown only for 2019-21 against the Ministry's 2019-21 district data file.</li>
+      <li>The 2019-21 figure beside a 2023-24 figure is the one the 2023-24 sheet prints. For unmet need for spacing, the second measles dose and mildly elevated blood pressure in women, it differs in some districts from what the 2019-21 survey first published.</li>
       <li>Data files: <a href="data/uttar-pradesh.csv" download>Uttar Pradesh</a>, <a href="data/punjab.csv" download>Punjab</a>, <a href="data/indicators.csv" download>indicator list</a>, <a href="data/benchmarks.csv" download>state and India figures</a>.</li>
     </ul>
   </div>
@@ -217,6 +220,11 @@
 /* Reading and comparing fact sheet values. No DOM here: tests/core.mjs runs it. */
 var CORE = (function () {
   var THRESHOLD = 5;
+  /* Printed beside each other on the sheets, but not the same measure. */
+  var NOT_COMPARABLE = {
+    'n6-53': 'No change is shown. The 2019-21 fact sheets warn against comparing rotavirus levels, because the vaccine was not yet given everywhere.',
+    'n6-89': 'No change is shown. 2019-21 counted locally prepared napkins as hygienic and 2023-24 does not.'
+  };
   function read(s) {
     if (s === undefined || s === null || s === '' || s === 'na' || s === 'n/a') return { n: null, small: false, few: false };
     if (s === '*') return { n: null, small: false, few: true };
@@ -253,7 +261,7 @@ var CORE = (function () {
     var s = String(v === null || v === undefined ? '' : v);
     return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   }
-  return { THRESHOLD: THRESHOLD, read: read, diff: diff, isSmall: isSmall, verdict: verdict, show: show, csvCell: csvCell };
+  return { THRESHOLD: THRESHOLD, NOT_COMPARABLE: NOT_COMPARABLE, read: read, diff: diff, isSmall: isSmall, verdict: verdict, show: show, csvCell: csvCell };
 })();
 </script>
 <script>
@@ -293,6 +301,7 @@ var CORE = (function () {
   }
   function changeText(ind, cell) {
     if (ind.survey === 'NFHS-5') return '';
+    if (CORE.NOT_COMPARABLE[ind.code]) return 'not compared';
     var g = CORE.diff(cell[0], cell[1]);
     if (g === null) return 'n/a';
     var small = CORE.isSmall(st.s, ind, cell) || CORE.read(cell[1]).small;
@@ -315,6 +324,7 @@ var CORE = (function () {
   function nameCell(ind) {
     var c = td('', ind.label, 'name');
     if (ind.survey === 'NFHS-5') c.appendChild(el('span', { 'class': 'tag' }, '2019-21'));
+    if (CORE.NOT_COMPARABLE[ind.code]) c.appendChild(el('span', { 'class': 'note' }, CORE.NOT_COMPARABLE[ind.code]));
     return c;
   }
   function gapCell(ind, cell, ref) {
@@ -477,7 +487,7 @@ var CORE = (function () {
     var out = [['District', 'Indicator', 'Survey', 'District value', 'Earlier district value', 'Small sample', sname, 'India']];
     D.indicators.forEach(function (ind) {
       var c = cells[ind.code];
-      out.push([st.d, ind.label, ind.survey, c[0], c[1], c[2] ? 'yes' : '', bench(ind.code, sname)[0], bench(ind.code, 'India')[0]]);
+      out.push([st.d, ind.label, ind.survey, c[0], CORE.NOT_COMPARABLE[ind.code] ? '' : c[1], c[2] ? 'yes' : '', bench(ind.code, sname)[0], bench(ind.code, 'India')[0]]);
     });
     var text = '﻿' + out.map(function (r) { return r.map(CORE.csvCell).join(','); }).join('\n') + '\n';
     var a = el('a', { download: st.d.replace(/ /g, '-').toLowerCase() + '-nfhs.csv' });
