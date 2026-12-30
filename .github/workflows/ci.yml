@@ -138,7 +138,7 @@ jobs:
       - name: Phonics lessons stay inside the letters taught
         run: node littlek/tests/sequence.mjs
 
-      # A Lab's eight suites, about a thousand lines of them, were in the
+      # A Lab's ten suites, about a thousand lines of them, were in the
       # repository and in no workflow, so nothing ran them. Most could not run
       # either: each carried its own copy of the browser lookup, all of them
       # searching a directory layout the sandbox does not use, and
@@ -161,3 +161,5 @@ jobs:
           node alab/tests/mind-render.mjs
           node alab/tests/contrast.mjs
           node alab/tests/chrome-height.mjs
+          node alab/tests/ar-spread.mjs
+          node alab/tests/lede-counts.mjs

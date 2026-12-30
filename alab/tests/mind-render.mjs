@@ -146,7 +146,10 @@ const SUBJECTS = [
   { id:'sst',  chapters:15, maps:15 },
   { id:'ct',   chapters:5,  maps:5  }
 ];
-const CHECKS = { sst:6, math:2, ct:1, sci:9, hin:9 };   /* check-the-book entries, by subject */
+const CHECKS = { sst:22, math:14, ct:5, sci:15, hin:19, eng:8, skt:19 };
+/* check-the-book entries, by subject. A subject absent from this table
+   means zero, so a subject that gains its first notes fails here until it
+   is added, which is how the Sanskrit and English passes were caught. */
 
 const measure = () => {
   const svgs = [...document.querySelectorAll('#learnList svg.mind')];

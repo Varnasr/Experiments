@@ -51,6 +51,18 @@ if (!BASE) {
 }
 const EXE = process.env.PW_CHROMIUM || chromiumPath();
 
+/* Chapters that offer practice and carry no written answer, with the
+   reason. An entry here that no longer needs to be fails, so the list
+   cannot outlive the gap.
+
+   Six chapters were on it from 24 December 2026, five in Hindi and one in
+   Sanskrit, because a written answer in either has to be composed and
+   marked in Devanagari with the grammar right and no native reader had
+   read what was on the page. The owner set that reason aside on 29
+   December 2026 and the six answers were written, so the table is empty.
+   Every chapter that offers practice now carries one. */
+const NO_WRITTEN = {};
+
 let chromium;
 try { ({ chromium } = await import('playwright-core')); }
 catch { console.error('playwright-core not installed. npm i playwright-core'); process.exit(2); }
@@ -59,7 +71,7 @@ const b = await chromium.launch(EXE ? { executablePath: EXE } : {});
 const p = await b.newPage();
 await p.goto(BASE, { waitUntil: 'load' });
 
-const r = await p.evaluate(() => {
+const r = await p.evaluate((NO_WRITTEN) => {
   const problems = [];
   const chapters = {};
   Object.keys(SUBJECTS).forEach(id => {
@@ -127,17 +139,24 @@ const r = await p.evaluate(() => {
     } else if (q.t === 'match') {
       if (!Array.isArray(q.pairs) || q.pairs.length < 2) problems.push(`${where}: match needs pairs`);
       else {
-        /* Repeated right-hand values are fine and often the point: a
-           categorisation match has several items in one category, and
-           the marking compares by value rather than by position, so
-           picking either copy is correct. What is not fine is a repeated
-           left-hand item, which the learner cannot tell apart, or a
-           single right-hand value, which makes the question free. */
+        /* This block used to allow a repeated right-hand value, on the
+           reasoning that a categorisation match puts several items in
+           one category and practice marks by value, so either copy
+           counts. That is true of practice and false of the printed
+           sheet, which nobody had looked at: there the same words appear
+           under two numbers, so two numbers are right for one letter,
+           and keyFor resolves the pairing with right.indexOf(text) and
+           prints only the first. Three questions were in that state
+           (sci 4, sst 1, eng 5) and are one-to-one pairings now. A
+           repeated left-hand item is the same fault from the other side.
+           Distinct rights also subsume the old check for a single
+           right-hand value across every pair, which is why it is gone. */
         const lefts = q.pairs.map(x => norm(x[0]));
+        const rights = q.pairs.map(x => norm(x[1]));
         if (new Set(lefts).size !== lefts.length)
           problems.push(`${where}: two left-hand items are identical`);
-        if (new Set(q.pairs.map(x => norm(x[1]))).size < 2)
-          problems.push(`${where}: every pair has the same answer, so there is nothing to match`);
+        if (new Set(rights).size !== rights.length)
+          problems.push(`${where}: two right-hand values are identical, so one letter has two correct numbers`);
       }
     } else if (q.t === 'short') {
       if (!q.a) problems.push(`${where}: short answer has no model answer`);
@@ -160,15 +179,77 @@ const r = await p.evaluate(() => {
     });
   });
 
-  return { total: BANK.length, perSubject, perChapter, problems };
-});
+  /* The written half. Every board paper here is answered in writing and
+     marked for method, so a chapter a learner can only tick their way
+     through is a chapter that prepares them for the wrong exam. This was
+     found three times by hand before it was checked: Maths held 250
+     questions and no written answer at all, English 145 with two, and AI
+     and Thinking one per chapter. Each looked complete in the practice
+     tab, because a worksheet of ticks still generates and still marks.
+     The floor is one written answer per chapter, which is low on
+     purpose: it catches an absence, not a shortage. */
+  const written = {}, ar = {}, arSub = {};
+  BANK.forEach(q => {
+    if (q.t === 'short') written[q.s + ':' + q.c] = (written[q.s + ':' + q.c] || 0) + 1;
+    if (q.t === 'ar') {
+      ar[q.s + ':' + q.c] = (ar[q.s + ':' + q.c] || 0) + 1;
+      arSub[q.s] = (arSub[q.s] || 0) + 1;
+    }
+  });
+  Object.keys(SUBJECTS).forEach(id => {
+    SUBJECTS[id].chapters.forEach(c => {
+      const k = id + ':' + c.n;
+      if (!c.bank) return;
+      if (!written[k] && !NO_WRITTEN[k])
+        problems.push(`${id} ch${c.n}: offers practice and has no written answer`);
+      if (written[k] && NO_WRITTEN[k])
+        problems.push(`${id} ch${c.n}: listed in NO_WRITTEN (${NO_WRITTEN[k]}) and now has ${written[k]}; take it off the list`);
+      /* The same floor for assertion and reason, and it has to be per
+         chapter. Counting per subject is what let this hide: on 29
+         December 2026 five Hindi chapters (12, 14, 16, 17, 18) and three
+         Sanskrit ones (16, 17, 19) offered practice and carried none,
+         while Hindi held fifteen spread over four options and passed
+         every check there was. A child revising one of those eight
+         chapters alone could never be shown the form, because practice
+         draws from the chapter. ar-spread.mjs still reads per subject,
+         because what it measures is whether all four options get used,
+         and that question only has enough questions behind it at the
+         level of a subject. */
+      if (!ar[k]) problems.push(`${id} ch${c.n}: offers practice and has no assertion and reason question`);
+      /* And a floor on how much practice a chapter offers at all.
+         Eighteen is not invented: on 29 December 2026 it was already the
+         lowest count in Science, Social Science and AI and Thinking, and
+         English and Maths sat at twenty, so five of the seven subjects
+         met it without being asked to. Hindi was under it in all
+         eighteen chapters and Sanskrit in eighteen of nineteen, so a
+         child revising a grammar chapter in either had two thirds of the
+         practice a Science chapter gave. Raising the floor means writing
+         questions in a language no native speaker here reads, which is
+         why it is a floor and not a target. */
+      if (perChapter[k] && perChapter[k] < 18)
+        problems.push(`${id} ch${c.n}: ${perChapter[k]} questions, under the floor of 18`);
+    });
+    /* And one for a subject with no chapter offering practice at all,
+       which the per-chapter floor above cannot reach. */
+    if (!arSub[id]) problems.push(`${id}: no assertion and reason question in the whole subject`);
+  });
+  Object.keys(NO_WRITTEN).forEach(k => {
+    const [id, n] = k.split(':');
+    if (!SUBJECTS[id] || !SUBJECTS[id].chapters.some(c => c.bank && String(c.n) === n))
+      problems.push(`NO_WRITTEN names ${k}, which offers no practice; take it off the list`);
+  });
+
+  return { total: BANK.length, perSubject, perChapter, written, problems };
+}, NO_WRITTEN);
 
 console.log('questions:', r.total);
 Object.keys(r.perSubject).sort().forEach(k => {
   const chs = Object.keys(r.perChapter).filter(x => x.startsWith(k + ':'));
   const counts = chs.map(x => r.perChapter[x]);
+  const wr = chs.reduce((a, x) => a + (r.written[x] || 0), 0);
   console.log(`  ${k.padEnd(5)} ${String(r.perSubject[k]).padStart(4)}  across ${chs.length} chapters,`
-            + ` fewest ${Math.min(...counts)}, most ${Math.max(...counts)}`);
+            + ` fewest ${Math.min(...counts)}, most ${Math.max(...counts)},`
+            + ` ${wr} written`);
 });
 r.problems.slice(0, 40).forEach(x => console.log('  FAIL ' + x));
 if (r.problems.length > 40) console.log(`  ... and ${r.problems.length - 40} more`);

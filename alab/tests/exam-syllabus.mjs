@@ -59,8 +59,7 @@ if (!BASE) {
   await new Promise(done => server.listen(0, '127.0.0.1', done));
   BASE = `http://127.0.0.1:${server.address().port}/alab/`;
 }
-const EXE = process.env.CHROME || process.env.PW_CHROMIUM || chromiumPath();
-
+const EXE = process.env.PW_CHROMIUM || chromiumPath();
 
 let pass = 0, fail = 0;
 const ok = (c, m) => { if(c){ pass++; console.log('ok   ' + m); } else { fail++; console.log('FAIL ' + m); } };
@@ -80,7 +79,7 @@ function makePdf(line){
   return Buffer.concat([head, z, tail]);
 }
 
-const b = await chromium.launch({ executablePath: EXE });
+const b = await chromium.launch(EXE ? { executablePath: EXE } : {});
 const ctx = await b.newContext({ viewport:{width:390, height:844} });
 const p = await ctx.newPage();
 const errors = [];
@@ -170,6 +169,16 @@ const vis = await p.evaluate(() => {
 });
 ok(JSON.stringify(vis) === '[2,3]', 'the chapter filter narrows to the syllabus (got ' + JSON.stringify(vis) + ')');
 
+/* And the button that does the narrowing is on screen, which is the half
+   chrome-height.mjs can no longer assert: it enters no exam, so there the
+   button is correctly hidden. Here there is a syllabus to filter by. */
+const filterShown = await p.evaluate(async () => {
+  setSubject('sci'); showView('learn');
+  await new Promise(r => setTimeout(r, 150));
+  return !document.querySelector('#examFilter').hidden;
+});
+ok(filterShown, 'with an exam entered, the exam filter is shown on Learn');
+
 const poolInside = await p.evaluate(() => {
   const set = examChapterSet('sci');
   return {inside:BANK.filter(q => q.s === 'sci' && set.has(q.c)).length,
@@ -250,6 +259,109 @@ await p.waitForTimeout(600);
 const refuse = await p.textContent('#exReadOut');
 ok(/did not give up readable text|Nothing to read/.test(refuse),
    'a PDF with no text says so instead of ticking nothing quietly: ' + JSON.stringify(refuse.trim().slice(0, 60)));
+
+/* What a printed sheet claims about itself. Both headings were literals:
+   every worksheet and every mock paper in every subject was headed
+   "CBSE Class VIII &middot; Science &middot; Semester 1", the paper said it
+   covered "Chapters 2, 3, 4, 5, 6.1 and 7" whatever it had drawn from, and
+   the worksheet read its chapter list out of CHAPTERS, the Science list, so
+   it dropped AI and Thinking chapter 1 and named six of Hindi's eighteen.
+   The questions underneath were always the right subject's, the marks always
+   added up, and nothing errored, which is why this survived: it is only
+   wrong on the page a child prints and writes on. */
+for(const id of ['sci', 'math', 'hin', 'ct', 'skt', 'eng', 'sst']){
+  const r = await p.evaluate((sub) => {
+    setSubject(sub); showView('practice'); makeWorksheet(); makePaper();
+    const head = sel => {
+      const o = document.querySelector(sel);
+      return { eyebrow: o.querySelector('.eyebrow').textContent.trim(),
+               sub: o.querySelector('.sheet-head .sup').textContent.replace(/\s+/g, ' ').trim(),
+               letters: [...o.querySelectorAll('.qsec h3')]
+                          .map(h => h.firstChild.textContent.trim().charAt(0)) };
+    };
+    const set = examChapterSet(sub);
+    return { name: SUBJECTS[sub].name, ws: head('#wsOut'), pp: head('#paperOut'),
+             set: set ? [...set] : null,
+             chapters: SUBJECTS[sub].chapters.filter(c => c.bank).map(c => c.n) };
+  }, id);
+  const named = new RegExp('\u00b7\\s*'
+    + r.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$');
+  ok(named.test(r.ws.eyebrow), `${id}: the worksheet names its own subject (${r.ws.eyebrow})`);
+  ok(named.test(r.pp.eyebrow), `${id}: the mock paper names its own subject (${r.pp.eyebrow})`);
+  /* The paper's line has to match what it drew from. With no exam entered it
+     draws from the whole book, so it says "All chapters" and nothing narrower.
+     Science used to be the exception here, and this asserted its line was the
+     exam set and named 6.1, because examChapterSet fell back to the six
+     chapters of the September 2026 paper. That fallback is gone.
+
+     Science is still the case that catches an unsorted or unguarded range:
+     SUBJECTS.sci.chapters runs 2 to 7 and then 1, 8 to 13, so a first-to-last
+     range over it printed "Chapters 2 to 13" over a paper that does draw from
+     chapter 1, and a range at all would hide the 6.1 that chapter 6 is scoped
+     to. Both were live for as long as the whole book was in scope, which was
+     about an hour. */
+  if(r.set === null){
+    ok(/^All chapters\b/.test(r.pp.sub),
+       `${id}: the paper covers the whole book and says so (${r.pp.sub})`);
+  } else {
+    const top = String(Math.max(...r.set));
+    ok(new RegExp('(\\b|to )' + top + '\\b').test(r.pp.sub),
+       `${id}: the paper's chapter line reaches the last chapter of its exam set ${top} (${r.pp.sub})`);
+  }
+  const run = r.pp.letters.join('');
+  ok(run === 'ABCDE'.slice(0, r.pp.letters.length),
+     `${id}: the paper's sections are lettered without a gap (${run})`);
+  const wrun = r.ws.letters.join('');
+  ok(wrun === 'ABCDE'.slice(0, r.ws.letters.length),
+     `${id}: the worksheet's sections are lettered without a gap (${wrun})`);
+
+  /* One chapter selected, and the sheet has to name that chapter. Reading the
+     selection out of the Science list printed nothing at all here for AI and
+     Thinking chapter 1, because CHAPTERS starts at 2. */
+  const one = await p.evaluate((sub) => {
+    setSubject(sub);
+    const first = SUBJECTS[sub].chapters.filter(c => c.bank)[0].n;
+    wSel.clear(); wSel.add(first);
+    makeWorksheet();
+    return { first, sub: document.querySelector('#wsOut .sheet-head .sup')
+                             .textContent.replace(/\s+/g, ' ').trim() };
+  }, id);
+  ok(new RegExp('Ch ' + one.first + '(\\D|$)').test(one.sub),
+     `${id}: a sheet for chapter ${one.first} alone names it (${one.sub.split('\u00b7')[0].trim()})`);
+}
+
+/* A match question is answered by writing a number against each letter, and
+   until 24 December 2026 the printed sheet gave it nowhere to go: the two
+   columns printed and the answer row did not exist. All 69 of them, in every
+   one of the seven subjects. Nothing errored, the columns rendered, the answer
+   key was right, and the marks added up, so only a child with a pencil would
+   have found it. Every match question is rendered here rather than waiting for
+   one to be drawn into a sheet. */
+{
+  const m = await p.evaluate(() => {
+    const d = document.createElement('div');
+    document.body.appendChild(d);
+    const bad = [];
+    const all = BANK.filter(q => q.t === 'match');
+    for(const q of all){
+      d.innerHTML = sheetQuestion(q, 1).html;
+      const rows = d.querySelectorAll('table tr').length - 1;
+      const slots = d.querySelectorAll('.mans i').length;
+      const labels = [...d.querySelectorAll('.mans span')]
+        .map(x => x.textContent.trim().split(' ')[0]).join('');
+      const want = q.pairs.map((_, i) => '(' + 'abcdef'[i] + ')').join('');
+      if(rows !== q.pairs.length || slots !== q.pairs.length || labels !== want){
+        bad.push(`${q.s || 'sci'}:${q.c} ${q.pairs.length} pairs, ${rows} rows, ${slots} slots, labels ${labels || 'none'}`);
+      }
+    }
+    d.remove();
+    return { total: all.length, bad };
+  });
+  ok(m.total > 0, 'the bank holds match questions to check (' + m.total + ')');
+  ok(m.bad.length === 0,
+     'every printed match question carries one labelled answer slot per pair ('
+     + (m.bad.length ? m.bad.slice(0, 4).join(' | ') : m.total + ' checked') + ')');
+}
 
 ok(errors.length === 0, 'no page errors throughout (' + errors.join(' | ') + ')');
 
