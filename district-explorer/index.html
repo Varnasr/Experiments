@@ -38,10 +38,10 @@
   header nav a { min-height:40px; display:inline-flex; align-items:center; font-weight:600; text-decoration:none; color:#fff; }
   header nav a:hover { text-decoration:underline; }
   header nav a:nth-child(2) { margin-left:auto; }
-  .brand { padding:.2rem 0 1.2rem; }
-  .brand img { display:block; width:min(100%,520px); height:auto; }
-  .brand h1 { font-size:2.1rem; line-height:1.15; margin-top:.9rem; }
-  .brand p { font-size:1.05rem; color:#dbe7fb; margin-top:.3rem; max-width:70ch; }
+  .brand { padding:0 0 .9rem; }
+  .brand img { display:block; width:min(100%,340px); height:auto; }
+  .brand h1 { font-size:1.75rem; line-height:1.15; margin-top:.55rem; }
+  .brand p { font-size:.98rem; color:#dbe7fb; margin-top:.2rem; max-width:95ch; }
   main { padding:1.1rem 0 2.5rem; }
   .controls { display:flex; flex-wrap:wrap; gap:.9rem; align-items:flex-end; margin-bottom:1rem; }
   fieldset { border:0; }
@@ -59,6 +59,8 @@
   .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:1rem 1.1rem; min-width:0; }
   .top { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem; align-items:start; }
   .mapcard { position:sticky; top:8px; }
+  .mapcard .field { margin-bottom:.7rem; }
+  .mapcard h2 { font-size:1.2rem; }
   .mapbox { position:relative; margin:.5rem 0; }
   .mapbox svg { display:block; width:100%; height:auto; max-height:72vh; }
   .mapbox path.d { stroke:#fff; stroke-width:1.6; cursor:pointer; }
@@ -190,11 +192,11 @@
       </div>
     </fieldset>
     <div class="field" id="districtField"><label for="district">District</label><select id="district"></select></div>
-    <div class="field wide" id="indicatorField"><label for="indicator">Colour the map by</label><select id="indicator"></select></div>
   </div>
 
   <div class="top" id="vTop">
     <section class="card mapcard" aria-labelledby="mapTitle">
+      <div class="field" id="indicatorField"><label for="indicator">Colour the map by</label><select id="indicator"></select></div>
       <h2 id="mapTitle"></h2>
       <p class="sub" id="mapSub"></p>
       <div class="mapbox" id="mapBox"><div class="tip" id="tip" hidden></div></div>
@@ -735,7 +737,6 @@ var CORE = (function () {
     $('vMore').hidden = st.view !== 'district';
     $('vState').hidden = st.view !== 'state';
     $('districtField').hidden = st.view !== 'district';
-    $('indicatorField').hidden = st.view === 'state';
     if (st.view === 'state') renderState();
     else {
       renderMap();
