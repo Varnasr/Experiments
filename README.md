@@ -50,6 +50,18 @@ the page's grouped-data answers with PIP's microdata figures.
 
 ---
 
+### IYC District Explorer
+
+Health, education, women's and children's figures for every district of Uttar
+Pradesh and Punjab from the NFHS district fact sheets, each set against the state
+and India, with a view of all districts for one indicator and CSV download. An
+example made for the Indian Youth Congress.
+
+**Directory:** `district-explorer/`
+**Stage:** Active
+
+---
+
 ### Survey Data Auditor
 
 Field-data quality checks in one HTML file: exact and near-duplicate interviews,
@@ -509,6 +521,7 @@ Experiments/
 ├── poverty-inequality/                 # Lorenz curves, FGT, Datt–Ravallion, live PIP
 ├── survey-audit/                       # field-data quality checks
 ├── compensation-calculator/            # MV Act fatal-claim awards, step by step
+├── district-explorer/                  # IYC district figures for UP and Punjab, NFHS
 ├── women-indicators/                   # NFHS women's indicators, live DHS API
 ├── heat-exposure/                      # WBGT, safe hours, wages lost, 35-year trend
 ├── wage-gap/                           # Oaxaca–Blinder decomposition

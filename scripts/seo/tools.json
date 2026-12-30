@@ -38,6 +38,13 @@
       "tagline": "Who pays a tax and who receives a transfer: Kakwani, Reynolds–Smolensky and reranking."
     },
     {
+      "dir": "district-explorer",
+      "card": "district",
+      "name": "IYC District Explorer",
+      "tagline": "Health, education, women and children in every district of Uttar Pradesh and Punjab.",
+      "contact": false
+    },
+    {
       "dir": "women-indicators",
       "card": "nfhs",
       "name": "Women in the NFHS",

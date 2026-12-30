@@ -1,0 +1,355 @@
+code,area,value,earlier
+n6-1,India,8.0,8.2
+n6-1,Uttar Pradesh,9.4,9.5
+n6-1,Punjab,6.1,6.5
+n6-2,India,25.5,26.5
+n6-2,Uttar Pradesh,29.9,31.0
+n6-2,Punjab,21.4,22.0
+n6-3,India,12.9,11.8
+n6-3,Uttar Pradesh,10.3,10.0
+n6-3,Punjab,14.4,13.7
+n6-4,India,98.3,96.8
+n6-4,Uttar Pradesh,95.8,91.0
+n6-4,Punjab,99.7,99.7
+n6-5,India,96.5,95.9
+n6-5,Uttar Pradesh,99.3,99.2
+n6-5,Punjab,99.4,98.8
+n6-6,India,94.2,94.3
+n6-6,Uttar Pradesh,86.5,92.2
+n6-6,Punjab,92.7,94.8
+n6-7,India,60.2,41.0
+n6-7,Uttar Pradesh,37.2,15.9
+n6-7,Punjab,49.2,25.2
+n6-8,India,98.2,95.7
+n6-8,Uttar Pradesh,98.4,96.6
+n6-8,Punjab,96.8,95.5
+n6-9,India,73.7,71.8
+n6-9,Uttar Pradesh,70.1,67.4
+n6-9,Punjab,79.9,77.2
+n6-10,India,18.8,14.0
+n6-10,Uttar Pradesh,20.1,12.2
+n6-10,Punjab,13.4,9.3
+n6-11,India,47.0,40.1
+n6-11,Uttar Pradesh,30.4,15.1
+n6-11,Punjab,57.6,40.3
+n6-12,India,46.4,41.0
+n6-12,Uttar Pradesh,42.5,39.3
+n6-12,Punjab,60.6,56.0
+n6-13,India,54.6,50.2
+n6-13,Uttar Pradesh,49.1,48.6
+n6-13,Punjab,64.3,58.7
+n6-14,India,64.3,33.3
+n6-14,Uttar Pradesh,70.0,30.6
+n6-14,Punjab,74.5,54.8
+n6-15,India,80.5,51.2
+n6-15,Uttar Pradesh,81.0,59.1
+n6-15,Punjab,87.3,78.2
+n6-16,India,20.1,23.3
+n6-16,Uttar Pradesh,13.7,15.8
+n6-16,Punjab,10.2,8.7
+n6-17,India,15.9,17.7
+n6-17,Uttar Pradesh,19.5,23.0
+n6-17,Punjab,7.7,11.4
+n6-19,India,6.7,6.8
+n6-19,Uttar Pradesh,3.5,2.9
+n6-19,Punjab,2.8,3.1
+n6-20,India,69.1,66.7
+n6-20,Uttar Pradesh,62.4,62.4
+n6-20,Punjab,69.5,66.6
+n6-21,India,52.7,56.4
+n6-21,Uttar Pradesh,33.2,44.5
+n6-21,Punjab,48.1,50.5
+n6-22,India,16.4,10.3
+n6-22,Uttar Pradesh,29.1,17.9
+n6-22,Punjab,21.4,16.1
+n6-23,India,36.5,37.9
+n6-23,Uttar Pradesh,17.0,16.9
+n6-23,Punjab,21.7,22.8
+n6-24,India,0.5,0.3
+n6-24,Uttar Pradesh,0.1,0.1
+n6-24,Punjab,0.6,0.5
+n6-25,India,8.5,9.4
+n6-25,Uttar Pradesh,10.8,12.8
+n6-25,Punjab,6.7,9.9
+n6-26,India,4.5,4.0
+n6-26,Uttar Pradesh,4.8,4.7
+n6-26,Punjab,2.8,3.7
+n6-27,India,4.0,5.4
+n6-27,Uttar Pradesh,6.0,8.1
+n6-27,Punjab,3.9,6.2
+n6-28,India,76.2,70.0
+n6-28,Uttar Pradesh,70.6,62.5
+n6-28,Punjab,79.1,68.5
+n6-29,India,95.9,92.6
+n6-29,Uttar Pradesh,96.9,94.4
+n6-29,Punjab,93.2,91.3
+n6-30,India,65.2,58.5
+n6-30,Uttar Pradesh,51.8,42.4
+n6-30,Punjab,72.0,59.7
+n6-31,India,93.8,92.0
+n6-31,Uttar Pradesh,93.0,92.1
+n6-31,Punjab,94.9,89.7
+n6-32,India,54.9,44.1
+n6-32,Uttar Pradesh,29.6,22.3
+n6-32,Punjab,70.9,55.4
+n6-33,India,37.8,26.0
+n6-33,Uttar Pradesh,17.7,9.7
+n6-33,Punjab,49.6,40.5
+n6-34,India,95.6,95.9
+n6-34,Uttar Pradesh,93.1,95.7
+n6-34,Punjab,96.2,96.9
+n6-35,India,90.6,88.6
+n6-35,Uttar Pradesh,85.9,83.4
+n6-35,Punjab,96.1,94.3
+n6-36,India,58.6,61.9
+n6-36,Uttar Pradesh,51.8,57.7
+n6-36,Punjab,48.9,53.9
+n6-37,India,91.3,89.4
+n6-37,Uttar Pradesh,87.6,84.8
+n6-37,Punjab,97.0,95.6
+n6-38,India,27.2,21.5
+n6-38,Uttar Pradesh,19.5,13.7
+n6-38,Punjab,46.6,38.5
+n6-39,India,54.1,47.4
+n6-39,Uttar Pradesh,47.3,39.4
+n6-39,Punjab,63.3,55.5
+n6-40,India,16.9,14.3
+n6-40,Uttar Pradesh,6.5,6.2
+n6-40,Punjab,34.2,29.9
+n6-41,India,82.8,78.0
+n6-41,Uttar Pradesh,76.7,72.0
+n6-41,Punjab,87.8,86.2
+n6-42,India,6.4,4.2
+n6-42,Uttar Pradesh,3.3,2.4
+n6-42,Punjab,3.6,1.3
+n6-43,India,85.3,79.1
+n6-43,Uttar Pradesh,78.7,70.2
+n6-43,Punjab,88.9,84.7
+n6-44,India,82.6,76.6
+n6-44,Uttar Pradesh,81.4,69.9
+n6-44,Punjab,77.7,76.2
+n6-45,India,87.1,83.8
+n6-45,Uttar Pradesh,88.6,78.4
+n6-45,Punjab,79.9,85.2
+n6-46,India,96.4,96.4
+n6-46,Uttar Pradesh,95.9,95.1
+n6-46,Punjab,97.9,96.3
+n6-47,India,95.0,95.2
+n6-47,Uttar Pradesh,94.3,93.2
+n6-47,Punjab,97.8,95.3
+n6-48,India,85.0,80.5
+n6-48,Uttar Pradesh,84.5,74.3
+n6-48,Punjab,80.4,79.7
+n6-49,India,89.2,87.0
+n6-49,Uttar Pradesh,88.1,81.3
+n6-49,Punjab,86.7,88.5
+n6-50,India,91.7,87.9
+n6-50,Uttar Pradesh,90.4,83.4
+n6-50,Punjab,92.3,88.1
+n6-51,India,71.8,58.6
+n6-51,Uttar Pradesh,72.6,58.8
+n6-51,Punjab,60.7,56.7
+n6-52,India,77.6,67.4
+n6-52,Uttar Pradesh,57.3,50.4
+n6-52,Punjab,80.8,85.8
+n6-53,India,85.4,36.4
+n6-53,Uttar Pradesh,85.9,49.1
+n6-53,Punjab,80.4,65.9
+n6-54,India,74.6,71.2
+n6-54,Uttar Pradesh,65.4,73.9
+n6-54,Punjab,78.1,69.9
+n6-55,India,95.6,94.5
+n6-55,Uttar Pradesh,94.8,94.4
+n6-55,Punjab,94.6,90.6
+n6-56,India,3.1,4.2
+n6-56,Uttar Pradesh,2.2,2.2
+n6-56,Punjab,4.6,8.0
+n6-57,India,7.9,7.3
+n6-57,Uttar Pradesh,13.0,5.6
+n6-57,Punjab,5.5,4.9
+n6-58,India,1.9,2.8
+n6-58,Uttar Pradesh,2.6,3.5
+n6-58,Punjab,0.5,2.5
+n6-59,India,68.8,69.0
+n6-59,Uttar Pradesh,64.6,63.0
+n6-59,Punjab,86.9,57.3
+n6-60,India,50.1,41.8
+n6-60,Uttar Pradesh,43.1,23.9
+n6-60,Punjab,38.2,53.1
+n6-61,India,55.8,63.7
+n6-61,Uttar Pradesh,34.6,59.7
+n6-61,Punjab,51.0,55.5
+n6-62,India,95.6,95.1
+n6-62,Uttar Pradesh,92.5,93.9
+n6-62,Punjab,92.8,89.7
+n6-63,India,85.3,82.8
+n6-63,Uttar Pradesh,82.9,82.0
+n6-63,Punjab,81.9,78.4
+n6-64,India,59.5,45.9
+n6-64,Uttar Pradesh,59.6,31.0
+n6-64,Punjab,58.2,46.2
+n6-65,India,15.1,10.8
+n6-65,Uttar Pradesh,18.1,5.8
+n6-65,Punjab,10.3,10.2
+n6-66,India,16.3,12.3
+n6-66,Uttar Pradesh,13.2,6.7
+n6-66,Punjab,13.8,15.4
+n6-67,India,15.3,11.0
+n6-67,Uttar Pradesh,17.1,5.9
+n6-67,Punjab,11.1,11.5
+n6-68,India,29.3,35.5
+n6-68,Uttar Pradesh,31.5,39.7
+n6-68,Punjab,20.4,24.5
+n6-69,India,19.0,19.3
+n6-69,Uttar Pradesh,19.2,17.3
+n6-69,Punjab,18.0,10.6
+n6-70,India,5.2,7.7
+n6-70,Uttar Pradesh,4.8,7.3
+n6-70,Punjab,4.4,3.6
+n6-71,India,31.8,32.1
+n6-71,Uttar Pradesh,34.5,32.1
+n6-71,Punjab,23.7,16.9
+n6-72,India,1.3,3.4
+n6-72,Uttar Pradesh,0.5,3.1
+n6-72,Punjab,1.8,4.1
+n6-73,India,19.7,18.7
+n6-73,Uttar Pradesh,22.2,19.0
+n6-73,Punjab,14.2,12.7
+n6-74,India,30.7,24.0
+n6-74,Uttar Pradesh,26.7,21.4
+n6-74,Punjab,44.7,40.8
+n6-75,India,7.5,6.1
+n6-75,Uttar Pradesh,7.5,4.7
+n6-75,Punjab,7.9,5.8
+n6-76,India,9.1,6.3
+n6-76,Uttar Pradesh,7.6,4.5
+n6-76,Punjab,12.3,8.0
+n6-77,India,17.8,13.5
+n6-77,Uttar Pradesh,15.5,10.0
+n6-77,Punjab,21.3,14.7
+n6-78,India,8.8,7.3
+n6-78,Uttar Pradesh,9.4,5.8
+n6-78,Punjab,9.1,6.2
+n6-79,India,10.9,7.1
+n6-79,Uttar Pradesh,9.5,5.0
+n6-79,Punjab,11.9,7.0
+n6-80,India,20.9,15.6
+n6-80,Uttar Pradesh,19.5,11.6
+n6-80,Punjab,22.3,14.1
+n6-81,India,9.4,12.4
+n6-81,Uttar Pradesh,5.7,11.5
+n6-81,Punjab,10.8,18.5
+n6-82,India,4.8,5.2
+n6-82,Uttar Pradesh,3.6,4.9
+n6-82,Punjab,6.5,8.6
+n6-83,India,19.4,21.3
+n6-83,Uttar Pradesh,12.1,18.3
+n6-83,Punjab,24.5,31.2
+n6-84,India,12.4,15.7
+n6-84,Uttar Pradesh,8.1,15.2
+n6-84,Punjab,13.6,24.5
+n6-85,India,3.3,5.7
+n6-85,Uttar Pradesh,2.4,5.2
+n6-85,Punjab,4.6,11.0
+n6-86,India,22.1,24.0
+n6-86,Uttar Pradesh,14.1,21.7
+n6-86,Punjab,26.3,37.7
+n6-87,India,89.0,78.6
+n6-87,Uttar Pradesh,83.5,75.4
+n6-87,Punjab,87.9,81.6
+n6-88,India,63.6,53.9
+n6-88,Uttar Pradesh,56.4,46.5
+n6-88,Punjab,72.6,61.2
+n6-89,India,79.2,77.6
+n6-89,Uttar Pradesh,69.2,72.9
+n6-89,Punjab,94.6,93.3
+n6-90,India,8.4,8.9
+n6-90,Uttar Pradesh,9.6,8.5
+n6-90,Punjab,0.5,0.4
+n6-91,India,36.3,38.0
+n6-91,Uttar Pradesh,45.2,44.0
+n6-91,Punjab,13.9,12.8
+n6-92,India,1.1,1.3
+n6-92,Uttar Pradesh,0.3,0.3
+n6-92,Punjab,0.3,0.3
+n6-93,India,18.9,18.7
+n6-93,Uttar Pradesh,18.7,14.5
+n6-93,Punjab,22.9,22.8
+n5-3,India,1020,
+n5-3,Uttar Pradesh,1017,
+n5-3,Punjab,938,
+n5-4,India,929,
+n5-4,Uttar Pradesh,941,
+n5-4,Punjab,904,
+n5-5,India,89.1,
+n5-5,Uttar Pradesh,79.5,
+n5-5,Punjab,97.7,
+n5-6,India,70.8,
+n5-6,Uttar Pradesh,47.3,
+n5-6,Punjab,91.2,
+n5-9,India,70.2,
+n5-9,Uttar Pradesh,68.8,
+n5-9,Punjab,86.6,
+n5-10,India,58.6,
+n5-10,Uttar Pradesh,49.5,
+n5-10,Punjab,76.7,
+n5-24,India,2.1,
+n5-24,Uttar Pradesh,1.5,
+n5-24,Punjab,3.1,
+n5-25,India,5.1,
+n5-25,Uttar Pradesh,4.4,
+n5-25,Punjab,1.5,
+n5-26,India,9.5,
+n5-26,Uttar Pradesh,19.1,
+n5-26,Punjab,22.2,
+n5-27,India,0.6,
+n5-27,Uttar Pradesh,1.2,
+n5-27,Punjab,0.1,
+n5-30,India,23.9,
+n5-30,Uttar Pradesh,25.1,
+n5-30,Punjab,21.7,
+n5-31,India,62.4,
+n5-31,Uttar Pradesh,70.6,
+n5-31,Punjab,78.2,
+n5-39,India,2916,
+n5-39,Uttar Pradesh,2300,
+n5-39,Punjab,3745,
+n5-44,India,3.2,
+n5-44,Uttar Pradesh,4.7,
+n5-44,Punjab,2.6,
+n5-62,India,60.6,
+n5-62,Uttar Pradesh,50.7,
+n5-62,Punjab,60.7,
+n5-63,India,30.5,
+n5-63,Uttar Pradesh,28.5,
+n5-63,Punjab,27.0,
+n5-64,India,68.9,
+n5-64,Uttar Pradesh,69.9,
+n5-64,Punjab,78.0,
+n5-80,India,56.7,
+n5-80,Uttar Pradesh,56.8,
+n5-80,Punjab,72.8,
+n5-81,India,67.1,
+n5-81,Uttar Pradesh,66.4,
+n5-81,Punjab,71.1,
+n5-82,India,57.2,
+n5-82,Uttar Pradesh,50.6,
+n5-82,Punjab,58.8,
+n5-83,India,52.2,
+n5-83,Uttar Pradesh,45.9,
+n5-83,Punjab,51.7,
+n5-84,India,57.0,
+n5-84,Uttar Pradesh,50.4,
+n5-84,Punjab,58.7,
+n5-85,India,59.1,
+n5-85,Uttar Pradesh,52.9,
+n5-85,Punjab,60.3,
+n5-98,India,1.9,
+n5-98,Uttar Pradesh,1.5,
+n5-98,Punjab,2.4,
+n5-99,India,0.9,
+n5-99,Uttar Pradesh,0.4,
+n5-99,Punjab,0.3,
+n5-100,India,0.9,
+n5-100,Uttar Pradesh,0.6,
+n5-100,Punjab,0.4,

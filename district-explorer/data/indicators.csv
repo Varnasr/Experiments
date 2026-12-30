@@ -1,0 +1,120 @@
+code,survey,theme,label,unit,direction,youth
+n6-1,NFHS-6,house,Population below age 5 years,pct,0,0
+n6-2,NFHS-6,house,Population below age 15 years,pct,0,0
+n6-3,NFHS-6,house,Population age 60 years and above,pct,0,0
+n6-4,NFHS-6,house,Population living in households with electricity,pct,1,0
+n6-5,NFHS-6,house,Population living in households with an improved drinking-water source,pct,1,0
+n6-6,NFHS-6,house,Households using iodized salt,pct,1,0
+n6-7,NFHS-6,house,Households with any usual member covered under a health insurance/financing scheme,pct,1,0
+n6-8,NFHS-6,house,Households with any usual member having a bank account/post office account,pct,1,0
+n6-9,NFHS-6,house,Female population age 6 years and above who ever attended school,pct,1,0
+n6-10,NFHS-6,house,Households with any usual female members owning a house and/or land (alone or jointly with others),pct,1,0
+n6-11,NFHS-6,house,Children age 2-4 years who attended pre-school,pct,1,0
+n6-12,NFHS-6,education,Women with 10 or more years of schooling,pct,1,1
+n6-13,NFHS-6,education,Men with 10 or more years of schooling,pct,1,1
+n6-14,NFHS-6,education,Women who have ever used the internet,pct,1,1
+n6-15,NFHS-6,education,Men who have ever used the internet,pct,1,1
+n6-16,NFHS-6,family,Women age 20-24 years married before age 18 years,pct,-1,1
+n6-17,NFHS-6,family,Men age 25-29 years married before age 21 years,pct,-1,1
+n6-18,NFHS-6,family,Three or more births in the 5 years preceding the survey,pct,-1,0
+n6-19,NFHS-6,family,Women age 15-19 years who were already mothers or pregnant at the time of the survey,pct,-1,1
+n6-20,NFHS-6,family,Current family planning use: any method,pct,0,0
+n6-21,NFHS-6,family,Current family planning use: any modern method,pct,1,0
+n6-22,NFHS-6,family,Current family planning use: any traditional method,pct,0,0
+n6-23,NFHS-6,family,Current family planning use: female sterilization,pct,0,0
+n6-24,NFHS-6,family,Current family planning use: male sterilization,pct,0,0
+n6-25,NFHS-6,family,Total unmet need,pct,-1,0
+n6-26,NFHS-6,family,Unmet need for spacing,pct,-1,0
+n6-27,NFHS-6,family,Unmet need for limiting,pct,-1,0
+n6-28,NFHS-6,birth,Mothers who had an antenatal check-up in the first trimester,pct,1,0
+n6-29,NFHS-6,birth,Mothers who had any antenatal care visits,pct,1,0
+n6-30,NFHS-6,birth,Mothers who had at least 4 antenatal care visits,pct,1,0
+n6-31,NFHS-6,birth,Mothers whose last birth was protected against neonatal tetanus,pct,1,0
+n6-32,NFHS-6,birth,Mothers who consumed iron folic acid for 100 days or more when they were pregnant,pct,1,0
+n6-33,NFHS-6,birth,Mothers who consumed iron folic acid for 180 days or more when they were pregnant,pct,1,0
+n6-34,NFHS-6,birth,Registered pregnancies for which the mother received a Mother and Child Protection (MCP) card,pct,1,0
+n6-35,NFHS-6,birth,Institutional births,pct,1,0
+n6-36,NFHS-6,birth,Institutional births in public facility,pct,0,0
+n6-37,NFHS-6,birth,Births attended by skilled health personnel,pct,1,0
+n6-38,NFHS-6,birth,Births delivered by caesarean section,pct,0,0
+n6-39,NFHS-6,birth,Births in a private health facility that were delivered by caesarean section,pct,0,0
+n6-40,NFHS-6,birth,Births in a public health facility that were delivered by caesarean section,pct,0,0
+n6-41,NFHS-6,birth,Mothers who received postnatal care from a doctor/nurse/LHV/ANM/midwife/other health personnel within 2 days of delivery,pct,1,0
+n6-42,NFHS-6,birth,Children born at home who were taken to a health facility for a check-up within 24 hours of birth,pct,1,0
+n6-43,NFHS-6,birth,Children who received postnatal care from a doctor/nurse/LHV/ANM/midwife/other health personnel within 2 days of delivery,pct,1,0
+n6-44,NFHS-6,illness,Children age 12-23 months fully vaccinated based on information from either vaccination card or mother's recall,pct,1,0
+n6-45,NFHS-6,illness,Children age 12-23 months fully vaccinated based on information from vaccination card only,pct,1,0
+n6-46,NFHS-6,illness,Children age 12-23 months who have received any vaccine,pct,1,0
+n6-47,NFHS-6,illness,Children age 12-23 months who have received BCG,pct,1,0
+n6-48,NFHS-6,illness,Children age 12-23 months who have received 3 doses of polio vaccine,pct,1,0
+n6-49,NFHS-6,illness,Children age 12-23 months who have received 3 doses of pentavalent vaccine,pct,1,0
+n6-50,NFHS-6,illness,Children age 12-23 months who have received the first dose of measles-containing vaccine (MCV),pct,1,0
+n6-51,NFHS-6,illness,Children age 24-35 months who have received a second dose of measles-containing vaccine (MCV),pct,1,0
+n6-52,NFHS-6,illness,Children age 12-23 months who have received birth dose of hepatitis B vaccine,pct,1,0
+n6-53,NFHS-6,illness,Children age 12-23 months who have received 3 doses of rotavirus vaccine,pct,1,0
+n6-54,NFHS-6,illness,Children age 9-35 months who received a vitamin A dose in the last 6 months,pct,1,0
+n6-55,NFHS-6,illness,Children age 12-23 months who received most of their vaccinations in a public health facility,pct,0,0
+n6-56,NFHS-6,illness,Children age 12-23 months who received most of their vaccinations in a private health facility,pct,0,0
+n6-57,NFHS-6,illness,Prevalence of diarrhoea in the 2 weeks preceding the survey,pct,-1,0
+n6-58,NFHS-6,illness,Prevalence of symptoms of acute respiratory infection (ARI) in the 2 weeks preceding the survey,pct,-1,0
+n6-59,NFHS-6,illness,Children with fever or symptoms of ARI in the 2 weeks preceding the survey taken to a health facility or health provider,pct,1,0
+n6-60,NFHS-6,child,Children under age 3 years breastfed within one hour of birth,pct,1,0
+n6-61,NFHS-6,child,Children under age 6 months exclusively breastfed,pct,1,0
+n6-62,NFHS-6,child,Children under age 6 months currently breastfeeding,pct,1,0
+n6-63,NFHS-6,child,Children under age 6 months exclusively breastfed or breastfeeding and consuming plain water/other milk only,pct,1,0
+n6-64,NFHS-6,child,Children age 6-8 months receiving solid or semi-solid food and breastmilk,pct,1,0
+n6-65,NFHS-6,child,Breastfeeding children age 6-23 months receiving an adequate diet,pct,1,0
+n6-66,NFHS-6,child,Non-breastfeeding children age 6-23 months receiving an adequate diet,pct,1,0
+n6-67,NFHS-6,child,Total children age 6-23 months receiving an adequate diet,pct,1,0
+n6-68,NFHS-6,child,Children under 5 years who are stunted (height-for-age),pct,-1,0
+n6-69,NFHS-6,child,Children under 5 years who are wasted (weight-for-height),pct,-1,0
+n6-70,NFHS-6,child,Children under 5 years who are severely wasted (weight-for-height),pct,-1,0
+n6-71,NFHS-6,child,Children under 5 years who are underweight (weight-for-age),pct,-1,0
+n6-72,NFHS-6,child,Children under 5 years who are overweight (weight-for-height),pct,-1,0
+n6-73,NFHS-6,adult,Women whose Body Mass Index (BMI) is below normal (BMI <18.5 kg/m2),pct,-1,0
+n6-74,NFHS-6,adult,Women who are overweight or obese (BMI ≥25.0 kg/m2),pct,-1,0
+n6-75,NFHS-6,sugar,Women: blood sugar level - high (141-160 mg/dl),pct,-1,0
+n6-76,NFHS-6,sugar,Women: blood sugar level - very high (>160 mg/dl),pct,-1,0
+n6-77,NFHS-6,sugar,Women: blood sugar level - high or very high (>140 mg/dl) or taking medicine to control blood sugar level,pct,-1,0
+n6-78,NFHS-6,sugar,Men: blood sugar level - high (141-160 mg/dl),pct,-1,0
+n6-79,NFHS-6,sugar,Men: blood sugar level - very high (>160 mg/dl),pct,-1,0
+n6-80,NFHS-6,sugar,Men: blood sugar level - high or very high (>140 mg/dl) or taking medicine to control blood sugar level,pct,-1,0
+n6-81,NFHS-6,sugar,Women: mildly elevated blood pressure (Systolic 140-159 mm of Hg and/or Diastolic 90-99 mm of Hg),pct,-1,0
+n6-82,NFHS-6,sugar,Women: moderately or severely elevated blood pressure (Systolic ≥160 mm of Hg and/or Diastolic ≥100 mm of Hg),pct,-1,0
+n6-83,NFHS-6,sugar,Women: elevated blood pressure (Systolic ≥140 mm of Hg and/or Diastolic ≥90 mm of Hg) or taking medicine to control blood pressure,pct,-1,0
+n6-84,NFHS-6,sugar,Men: mildly elevated blood pressure (Systolic 140-159 mm of Hg and/or Diastolic 90-99 mm of Hg),pct,-1,0
+n6-85,NFHS-6,sugar,Men: moderately or severely elevated blood pressure (Systolic ≥160 mm of Hg and/or Diastolic ≥100 mm of Hg),pct,-1,0
+n6-86,NFHS-6,sugar,Men: elevated blood pressure (Systolic ≥140 mm of Hg and/or Diastolic ≥90 mm of Hg) or taking medicine to control blood pressure,pct,-1,0
+n6-87,NFHS-6,women,Women having a bank or savings account that they themselves use,pct,1,1
+n6-88,NFHS-6,women,Women having a mobile phone that they themselves use,pct,1,1
+n6-89,NFHS-6,women,Women age 15-24 years who use hygienic methods of protection during their menstrual period,pct,1,1
+n6-90,NFHS-6,tobacco,Women age 15 years and above who use any kind of tobacco,pct,-1,0
+n6-91,NFHS-6,tobacco,Men age 15 years and above who use any kind of tobacco,pct,-1,0
+n6-92,NFHS-6,tobacco,Women age 15 years and above who consume alcohol,pct,-1,0
+n6-93,NFHS-6,tobacco,Men age 15 years and above who consume alcohol,pct,-1,0
+n5-3,NFHS-5,house,"Sex ratio of the total population (females per 1,000 males)",per1000f,0,0
+n5-4,NFHS-5,house,"Sex ratio at birth for children born in the last five years (females per 1,000 males)",per1000f,0,0
+n5-5,NFHS-5,house,Children under age 5 years whose birth was registered with the civil authority,pct,1,0
+n5-6,NFHS-5,house,Deaths in the last 3 years registered with the civil authority,pct,1,0
+n5-9,NFHS-5,house,Population living in households that use an improved sanitation facility,pct,1,0
+n5-10,NFHS-5,house,Households using clean fuel for cooking,pct,1,0
+n5-24,NFHS-5,family,Current family planning use: IUD/PPIUD,pct,0,0
+n5-25,NFHS-5,family,Current family planning use: Pill,pct,0,0
+n5-26,NFHS-5,family,Current family planning use: Condom,pct,0,0
+n5-27,NFHS-5,family,Current family planning use: Injectables,pct,0,0
+n5-30,NFHS-5,family,Health worker ever talked to female non-users about family planning,pct,1,0
+n5-31,NFHS-5,family,Current users ever told about side effects of current method,pct,1,0
+n5-39,NFHS-5,birth,Average out-of-pocket expenditure per delivery in a public health facility,rupees,-1,0
+n5-44,NFHS-5,birth,Home births that were conducted by skilled health personnel,pct,0,0
+n5-62,NFHS-5,illness,Children with diarrhoea in the 2 weeks preceding the survey who received oral rehydration salts (ORS),pct,1,0
+n5-63,NFHS-5,illness,Children with diarrhoea in the 2 weeks preceding the survey who received zinc,pct,1,0
+n5-64,NFHS-5,illness,Children with diarrhoea in the 2 weeks preceding the survey taken to a health facility or health provider,pct,1,0
+n5-80,NFHS-5,adult,Women who have high risk waist-to-hip ratio (≥0.85),pct,-1,0
+n5-81,NFHS-5,anaemia,Children age 6-59 months who are anaemic (<11.0 g/dl),pct,-1,0
+n5-82,NFHS-5,anaemia,Non-pregnant women age 15-49 years who are anaemic (<12.0 g/dl),pct,-1,0
+n5-83,NFHS-5,anaemia,Pregnant women age 15-49 years who are anaemic (<11.0 g/dl),pct,-1,0
+n5-84,NFHS-5,anaemia,All women age 15-49 years who are anaemic,pct,-1,0
+n5-85,NFHS-5,anaemia,All women age 15-19 years who are anaemic,pct,-1,1
+n5-98,NFHS-5,screening,Ever undergone a screening test for cervical cancer,pct,1,0
+n5-99,NFHS-5,screening,Ever undergone a breast examination for breast cancer,pct,1,0
+n5-100,NFHS-5,screening,Ever undergone an oral cavity examination for oral cancer,pct,1,0
