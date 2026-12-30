@@ -111,6 +111,23 @@ eq('bracketed value is not marked', C.verdict('uttar-pradesh', up1, ['(25.4)', '
 eq('flagged Punjab value is not marked', C.verdict('punjab', up1, ['25.4', '', 1], '37.2'), '');
 eq('a flag that is only for the earlier round leaves Uttar Pradesh marked',
   C.verdict('uttar-pradesh', up1, ['25.4', '(12.0)', 1], '37.2'), 'behind');
+eq('map class: far behind', C.gapClass('uttar-pradesh', up1, ['22.0', '', 0], '37.2'), 'far-behind');
+eq('map class: behind when higher is worse', C.gapClass('uttar-pradesh', down, ['43.0', '', 0], '37.2'), 'behind');
+eq('map class: within five points', C.gapClass('uttar-pradesh', up1, ['42.1', '', 0], '37.2'), 'level');
+eq('map class: ahead', C.gapClass('uttar-pradesh', up1, ['42.2', '', 0], '37.2'), 'ahead');
+eq('map class: small sample is hatched, not coloured', C.gapClass('punjab', up1, ['22.0', '', 1], '37.2'), 'small');
+eq('map class: suppressed', C.gapClass('uttar-pradesh', up1, ['*', '', 0], '37.2'), 'none');
+eq('value bands', [0, 19, 20, 99, 100].map((v) => C.band(v, 0, 100)), [0, 0, 1, 4, 4]);
+
+// ------------------------------------------------------------- the map
+const mapBox = { window: {} };
+vm.runInNewContext(read('map.js'), mapBox);
+for (const key of ['uttar-pradesh', 'punjab']) {
+  const paths = mapBox.window.DISTRICT_MAP[key].d;
+  eq(`${key}: every district has a shape`, Object.keys(D.states[key].districts).filter((n) => !paths[n]), []);
+  eq(`${key}: shapes without figures`, Object.keys(paths).filter((n) => !D.states[key].districts[n]), key === 'punjab' ? ['Malerkotla'] : []);
+}
+
 eq('show a suppressed value', C.show('*', 'pct'), 'Too few');
 eq('show a bracketed value', C.show('(18.4)', 'pct'), '(18.4)');
 eq('show rupees', C.show('4033', 'rupees'), '₹4,033');
